@@ -39,6 +39,15 @@ const nextConfig = {
       },
     ];
   },
+  // Dashboard je samostatné nasazení; zapne se až s proměnnou DASHBOARD_ORIGIN.
+  async rewrites() {
+    const origin = process.env.DASHBOARD_ORIGIN;
+    if (!origin) return [];
+    return [
+      { source: "/dashboard", destination: `${origin}/` },
+      { source: "/dashboard/:path*", destination: `${origin}/:path*` },
+    ];
+  },
   async headers() {
     return [
       {
