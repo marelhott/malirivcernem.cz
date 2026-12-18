@@ -130,7 +130,7 @@ export default function ProposalHomePage() {
         <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-[#f3ece4] lg:block lg:aspect-[16/9] lg:max-h-[calc(100svh-180px)] lg:min-h-[560px] lg:w-full">
           <HeroPhotos />
           <div className="pointer-events-none relative p-6 md:p-10 [&_a]:pointer-events-auto lg:flex lg:h-full lg:w-[52%] lg:flex-col lg:justify-center lg:p-10 lg:pr-0 xl:p-14 xl:pr-0">
-            <h1 id="hero-title" className="text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-balance md:text-[56px] lg:text-[46px] xl:text-[68px]">
+            <h1 id="hero-title" className="text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-balance md:text-[56px] lg:text-[42px] xl:text-[68px]">
               Vymalováno čistě. Často za jediný den.
             </h1>
             <p className="mt-5 max-w-[34ch] text-[17px] leading-relaxed text-[#3f3f46] lg:max-w-[29ch] xl:max-w-[32ch]">

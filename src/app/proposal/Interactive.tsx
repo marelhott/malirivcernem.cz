@@ -32,7 +32,7 @@ export function HeroPhotos() {
           {playing ? <PauseIcon className="h-4 w-4" aria-hidden="true" /> : <PlayIcon className="h-4 w-4" aria-hidden="true" />}
         </button>
         {heroPhotos.map((p, i) => (
-          <button key={p.src} type="button" onClick={() => { setIndex(i); setPlaying(false); }} aria-label={`Fotka ${i + 1}`} aria-pressed={i === index} className={`flex h-11 w-6 items-center justify-center last:mr-2 ${focus}`}>
+          <button key={p.src} type="button" onClick={() => { setIndex(i); setPlaying(false); }} aria-label={`Fotka ${i + 1}`} aria-pressed={i === index} className={`hidden h-11 w-11 items-center justify-center md:flex ${focus}`}>
             <span className={`h-2 rounded-full bg-white transition-all ${i === index ? "w-5" : "w-2 opacity-60"}`} />
           </button>
         ))}
@@ -50,9 +50,9 @@ const extras = [
 ] as const;
 
 export function Estimator() {
-  const [area, setArea] = useState(55);
+  const [area, setArea] = useState(45);
   const [repairType, setRepair] = useState<string>("Žádné");
-  const [on, setOn] = useState<Record<string, boolean>>({ material: true, covering: false, furnitureMoving: false, cleaning: false });
+  const [on, setOn] = useState<Record<string, boolean>>({ material: false, covering: false, furnitureMoving: false, cleaning: false });
   const price = calculatePaintingPrice({
     selectedWork: "Půdorys", totalArea: String(area), ceilingHeightForPrice: "250", repairType, paintType: "Bílá na bílou",
     material: on.material ? "Ano" : "Ne", covering: on.covering ? "Ano" : "Ne", furnitureMoving: on.furnitureMoving ? "Ano" : "Ne", cleaning: on.cleaning ? "Potřebuji" : "Nepotřebuji",
