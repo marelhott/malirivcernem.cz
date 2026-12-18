@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CountUp, Reveal } from "../proposal/motion";
-import { Compare, Estimator, HeroPhotos, Marquee, Projects } from "../proposal/Interactive";
+import { Compare, Estimator, HeroPhotos, Projects } from "../proposal/Interactive";
 import { focus, h2, lead, primary, secondary, wrap } from "../proposal/ui";
 import Image from "next/image";
 import { Link } from "react-router";
@@ -55,8 +55,6 @@ const history = [
   ["2026", "Online kalkulačka a digitální procesy."],
 ];
 
-const places = ["Byty", "Rodinné domy", "Kanceláře", "Chodby SVJ", "Restaurace", "Penziony", "Ordinace", "Kavárny", "Stěrky", "Praha 1–10", "Praha-západ", "Praha-východ"];
-
 const flatPrices = [
   ["1+kk", "od 5 500 Kč"],
   ["2+kk", "od 8 500 Kč"],
@@ -110,7 +108,7 @@ export default function ProposalHomePage() {
   }, []);
 
   return (
-    <div className="bg-white pt-[88px] text-[#101014]" style={{ fontFamily: "'Manrope', var(--font-sans)" }}>
+    <div className="overflow-x-clip bg-white pt-[88px] text-[#101014]" style={{ fontFamily: "'Manrope', var(--font-sans)" }}>
       <div className="border-y border-[#101014]/8 text-[13px] text-[#52525b]">
         <div className={`${wrap} flex min-h-11 items-center justify-between gap-4`}>
           <ul className="flex gap-6">
@@ -130,13 +128,14 @@ export default function ProposalHomePage() {
         <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-[#f3ece4] lg:block lg:aspect-[16/9] lg:max-h-[calc(100svh-180px)] lg:min-h-[560px] lg:w-full">
           <HeroPhotos />
           <div className="pointer-events-none relative p-6 md:p-10 [&_a]:pointer-events-auto lg:flex lg:h-full lg:w-[52%] lg:flex-col lg:justify-center lg:p-10 lg:pr-0 xl:p-14 xl:pr-0">
-            <h1 id="hero-title" className="text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-balance md:text-[56px] lg:text-[42px] xl:text-[68px]">
-              Vymalováno čistě. Často za jediný den.
+            <h1 id="hero-title" className="text-[34px] font-medium leading-[1.06] tracking-[-0.04em] text-balance md:text-[56px] lg:text-[42px] xl:text-[68px]">
+              <span className="proposal-paint" style={{ animationDelay: "150ms" }}>Vymalováno čistě.</span>{" "}
+              <span className="proposal-paint" style={{ animationDelay: "500ms" }}>Často za jediný den.</span>
             </h1>
-            <p className="mt-5 max-w-[34ch] text-[17px] leading-relaxed text-[#3f3f46] lg:max-w-[29ch] xl:max-w-[32ch]">
+            <p style={{ animationDelay: "950ms" }} className="proposal-rise mt-5 max-w-[34ch] text-[17px] leading-relaxed text-[#3f3f46] lg:max-w-[29ch] xl:max-w-[32ch]">
               Byty, domy a společné prostory v Praze. Zakryjeme nábytek, opravíme drobnosti a uklidíme po sobě.
             </p>
-            <div data-cta className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div data-cta style={{ animationDelay: "1100ms" }} className="proposal-rise mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/kalkulacka" className={primary}>Spočítat cenu</Link>
               <a href={`tel:${SITE.phoneE164}`} onClick={call("proposal_hero")} className={secondary}><PhoneIcon className="h-4 w-4" aria-hidden="true" />Zavolat</a>
             </div>
@@ -152,10 +151,8 @@ export default function ProposalHomePage() {
         </dl>
       </section>
 
-      <Marquee items={places} />
-
       <section className={`${wrap} py-14 md:py-24`} aria-labelledby="why-title">
-        <h2 id="why-title" className={`${h2} mb-8 md:mb-12`}>Proč si nás lidé objednávají</h2>
+        <Reveal from="wipe"><h2 id="why-title" className={`${h2} mb-8 md:mb-12`}>Proč si nás lidé objednávají</h2></Reveal>
         <ul className="grid gap-5 md:grid-cols-3">
           {reasons.map((r, i) => (
             <li key={r.title}>
@@ -172,12 +169,13 @@ export default function ProposalHomePage() {
 
       <section className={`${wrap} py-12 md:py-20`} aria-labelledby="services-title">
         <div className="mb-8 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between">
-          <h2 id="services-title" className={h2}>Co vymalujeme</h2>
+          <Reveal from="wipe"><h2 id="services-title" className={h2}>Co vymalujeme</h2></Reveal>
           <p className="max-w-[40ch] text-[15px] leading-relaxed text-[#52525b]">Ceny jsou orientační. Přesnou potvrdíme podle stavu zdí.</p>
         </div>
         <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
+          {services.map((s, i) => (
             <li key={s.slug}>
+              <Reveal delay={(i % 3) * 120}>
               <Link to={`/sluzby/${s.slug}`} className={`group block rounded-[20px] ${focus}`}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[#f5f6f8]">
                   <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
@@ -194,6 +192,7 @@ export default function ProposalHomePage() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1f2f4] transition-colors group-hover:bg-[#2563eb] group-hover:text-white" aria-hidden="true"><ArrowRightIcon className="h-4 w-4" /></span>
                 </div>
               </Link>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -201,14 +200,14 @@ export default function ProposalHomePage() {
 
       <section className={`${wrap} py-12 md:py-20`} aria-labelledby="compare-title">
         <Reveal>
-          <h2 id="compare-title" className={`${h2} mb-3`}>Před a po</h2>
+          <Reveal from="wipe"><h2 id="compare-title" className={`${h2} mb-3`}>Před a po</h2></Reveal>
           <p className={`${lead} mb-6`}>Vyberte zakázku a posuňte dělicí čáru.</p>
           <Compare />
         </Reveal>
       </section>
 
       <section className={`${wrap} py-12 md:py-20`} aria-labelledby="projects-title">
-        <h2 id="projects-title" className={`${h2} mb-3`}>Zakázky s cenou a dobou trvání</h2>
+        <Reveal from="wipe"><h2 id="projects-title" className={`${h2} mb-3`}>Zakázky s cenou a dobou trvání</h2></Reveal>
         <p className={`${lead} mb-6`}>Ať si uděláte představu, kolik to stálo a jak dlouho to trvalo.</p>
         <Projects />
       </section>
@@ -216,15 +215,17 @@ export default function ProposalHomePage() {
       <section className="bg-[#f5f6f8] py-14 md:py-24" aria-labelledby="price-title">
         <div className={`${wrap} grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20`}>
           <div>
-            <h2 id="price-title" className={h2}>Kolik stojí vymalovat byt</h2>
+            <Reveal from="wipe"><h2 id="price-title" className={h2}>Kolik stojí vymalovat byt</h2></Reveal>
             <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#52525b]">Cena závisí na velikosti, stavu zdí a přípravných pracích. V kalkulačce ji spočítáte pro svůj byt.</p>
             <Link to="/kalkulacka" className={`mt-6 ${primary}`}>Spočítat cenu</Link>
           </div>
           <dl className="rounded-[20px] bg-white px-5 md:px-8">
-            {flatPrices.map(([size, price]) => (
-              <div key={size} className="flex items-baseline justify-between gap-4 border-b border-[#101014]/10 py-5 last:border-b-0">
+            {flatPrices.map(([size, price], i) => (
+              <div key={size} className="border-b border-[#101014]/10 last:border-b-0">
+                <Reveal from="right" delay={i * 110} className="flex items-baseline justify-between gap-4 py-5">
                 <dt className="text-[17px]">{size}</dt>
                 <dd className="text-right text-[18px] font-semibold md:text-[22px]">{price}</dd>
+                </Reveal>
               </div>
             ))}
           </dl>
@@ -238,16 +239,18 @@ export default function ProposalHomePage() {
       </section>
 
       <section className={`${wrap} py-14 md:py-24`} aria-labelledby="steps-title">
-        <h2 id="steps-title" className={`${h2} mb-8 md:mb-12`}>Jak to probíhá</h2>
+        <Reveal from="wipe"><h2 id="steps-title" className={`${h2} mb-8 md:mb-12`}>Jak to probíhá</h2></Reveal>
         <ol>
           {steps.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[48px_1fr] gap-x-3 border-t border-[#101014]/10 py-7 md:grid-cols-[96px_2fr_3fr] md:gap-x-6 md:py-9">
+            <li key={s.title} className="border-t border-[#101014]/10">
+              <Reveal from="right" className="grid grid-cols-[48px_1fr] gap-x-3 py-7 md:grid-cols-[96px_2fr_3fr] md:gap-x-6 md:py-9">
               <span className="text-[22px] text-[#52525b]" aria-hidden="true">{`0${i + 1}`}</span>
               <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-balance md:text-[24px]">{s.title}</h3>
               <div className="col-start-2 mt-2 md:col-start-3 md:mt-0">
                 <p className="max-w-[60ch] text-[16px] leading-relaxed text-[#52525b]">{s.text}</p>
                 <p className="mt-3 text-[14px]"><strong className="font-semibold">Od vás:</strong> {s.you}</p>
               </div>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -257,15 +260,17 @@ export default function ProposalHomePage() {
         <div className={wrap}>
           <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-20">
             <div>
-              <h2 id="decor-title" className={h2}>Dekorativní a umělecká úprava stěn</h2>
+              <Reveal from="wipe"><h2 id="decor-title" className={h2}>Dekorativní a umělecká úprava stěn</h2></Reveal>
               <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-white/75">Když nechcete jen čistou výmalbu. Navrhneme a zrealizujeme výraznější řešení pro byty, domy, showroomy i reprezentativní prostory. Od 850 Kč/m².</p>
               <Link to="/sluzby/dekorativni-sterky" className={`mt-6 ${primary}`}>Chci vědět víc</Link>
             </div>
             <dl>
-              {techniques.map(([name, text]) => (
-                <div key={name} className="grid gap-1 border-b border-white/15 py-4 md:grid-cols-[2fr_3fr] md:gap-6">
+              {techniques.map(([name, text], i) => (
+                <div key={name} className="border-b border-white/15">
+                <Reveal from="right" delay={i * 90} className="grid gap-1 py-4 md:grid-cols-[2fr_3fr] md:gap-6">
                   <dt className="text-[18px] font-semibold">{name}</dt>
                   <dd className="text-[15px] leading-relaxed text-white/75">{text}</dd>
+                </Reveal>
                 </div>
               ))}
             </dl>
@@ -285,7 +290,7 @@ export default function ProposalHomePage() {
       </section>
 
       <section className={`${wrap} py-14 md:py-24`} aria-labelledby="team-title">
-        <h2 id="team-title" className={`${h2} mb-3`}>Kdo k vám přijde</h2>
+        <Reveal from="wipe"><h2 id="team-title" className={`${h2} mb-3`}>Kdo k vám přijde</h2></Reveal>
         <p className={`${lead} mb-8`}>Rodinná firma: Marek, jeho synové Albert a Vincent a blízcí přátelé Lenka a Pavel.</p>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {team.map(([file, name, role], i) => (
@@ -301,10 +306,12 @@ export default function ProposalHomePage() {
           ))}
         </ul>
         <ol className="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
-          {history.map(([year, text]) => (
-            <li key={year} className="border-t-2 border-[#101014] pt-4">
+          {history.map(([year, text], i) => (
+            <li key={year}>
+              <Reveal from="left" delay={i * 100} className="border-t-2 border-[#101014] pt-4">
               <p className="text-[26px] font-medium tracking-[-0.02em]">{year}</p>
               <p className="mt-1 text-[14px] leading-relaxed text-[#52525b]">{text}</p>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -312,21 +319,23 @@ export default function ProposalHomePage() {
       </section>
 
       <section className={`${wrap} py-12 md:py-20`} aria-labelledby="reviews-title">
-        <h2 id="reviews-title" className={`${h2} mb-8 md:mb-12`}>Co říkají klienti</h2>
+        <Reveal from="wipe"><h2 id="reviews-title" className={`${h2} mb-8 md:mb-12`}>Co říkají klienti</h2></Reveal>
         <ul className="grid gap-8 md:grid-cols-2">
-          {reviews.map((r) => (
+          {reviews.map((r, i) => (
             <li key={r.name}>
+              <Reveal from={i % 2 ? "right" : "left"} className="h-full">
               <figure className="flex h-full flex-col justify-between gap-6 border-t-2 border-[#101014] pt-5">
                 <blockquote className="text-[20px] leading-snug tracking-[-0.01em]">„{r.text}“</blockquote>
                 <figcaption className="text-[14px] text-[#52525b]"><strong className="block text-[#101014]">{r.name}</strong>{r.role}</figcaption>
               </figure>
+              </Reveal>
             </li>
           ))}
         </ul>
       </section>
 
       <section className={`${wrap} grid gap-8 py-12 md:py-20 lg:grid-cols-[2fr_3fr] lg:gap-20`} aria-labelledby="faq-title">
-        <h2 id="faq-title" className={h2}>Časté otázky</h2>
+        <Reveal from="wipe"><h2 id="faq-title" className={h2}>Časté otázky</h2></Reveal>
         <div>
           {faq.map(([q, a]) => (
             <details key={q} className="group border-b border-[#101014]/10">
@@ -341,14 +350,16 @@ export default function ProposalHomePage() {
       </section>
 
       <section className={`${wrap} pb-24 pt-8`} aria-labelledby="cta-title">
+        <Reveal>
         <div className="rounded-[24px] bg-[#101014] px-6 py-12 text-white md:px-14 md:py-16">
-          <h2 id="cta-title" className="max-w-[18ch] text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-balance md:text-[48px]">Pošlete nám, co chcete vymalovat</h2>
+          <Reveal from="wipe"><h2 id="cta-title" className="max-w-[18ch] text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-balance md:text-[48px]">Pošlete nám, co chcete vymalovat</h2></Reveal>
           <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-white/75">Ozveme se obvykle do 24 hodin a domluvíme termín.</p>
           <div data-cta className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/kalkulacka" className={primary}>Spočítat cenu</Link>
             <a href={`tel:${SITE.phoneE164}`} onClick={call("proposal_footer_cta")} className={secondary}>{SITE.phoneDisplay}</a>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section className={`${wrap} -mt-12 pb-24`} aria-label="Kontaktní údaje">

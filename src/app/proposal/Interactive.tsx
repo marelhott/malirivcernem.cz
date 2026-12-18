@@ -159,21 +159,3 @@ export function Projects() {
     </>
   );
 }
-
-export function Marquee({ items }: { items: string[] }) {
-  const [paused, setPaused] = useState(false);
-  return (
-    <div className="flex items-center gap-3 border-y border-[#101014]/8 py-3 pr-4">
-      <div className="flex-1 overflow-hidden" aria-hidden="true">
-        <div className="proposal-marquee flex w-max whitespace-nowrap text-[22px] font-medium tracking-[-0.02em] text-[#101014]/70 md:text-[28px]" style={{ animationPlayState: paused ? "paused" : undefined }}>
-          {[...items, ...items].map((item, i) => (
-            <span key={i} className="flex items-center gap-10 pr-10">{item}<span className="h-2 w-2 rounded-full bg-[#2563eb]" /></span>
-          ))}
-        </div>
-      </div>
-      <button type="button" onClick={() => setPaused((v) => !v)} aria-label={paused ? "Spustit běžící pás" : "Zastavit běžící pás"} className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#101014]/15 motion-reduce:hidden ${focus}`}>
-        {paused ? <PlayIcon className="h-4 w-4" aria-hidden="true" /> : <PauseIcon className="h-4 w-4" aria-hidden="true" />}
-      </button>
-    </div>
-  );
-}
