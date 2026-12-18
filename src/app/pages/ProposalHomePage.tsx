@@ -185,7 +185,7 @@ export default function ProposalHomePage() {
             </div>
           </div>
         </div>
-        <dl className="grid grid-cols-2 gap-y-8 pt-12 text-center md:grid-cols-4 md:pt-20">
+        <dl className="grid grid-cols-2 gap-y-8 pt-6 text-center md:grid-cols-4 md:pt-10">
           {([[30, "+", "let zkušeností"], [1000, "+", "hotových zakázek"], [98, " %", "spokojených klientů"], [24, " h", "do odpovědi na poptávku"]] as const).map(([to, suffix, label]) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="mt-2 text-[14px] text-[#52525b]">{label}</dt>
@@ -246,17 +246,12 @@ export default function ProposalHomePage() {
         </ul>
       </Band>
 
-      <Band labelledBy="compare-title">
-        <SectionHead id="compare-title" label="Proměny" title="Před" accent="a po" lead="Vyberte zakázku a posuňte dělicí čáru." />
-        <Reveal><Compare /></Reveal>
-      </Band>
-
-      <Band tint labelledBy="projects-title">
+      <Band labelledBy="projects-title">
         <SectionHead id="projects-title" label="Realizace" title="Zakázky s cenou a" accent="dobou trvání" lead="Ať si uděláte představu, kolik to stálo a jak dlouho to trvalo." />
         <Projects />
       </Band>
 
-      <Band labelledBy="price-title">
+      <Band tint labelledBy="price-title">
         <SectionHead id="price-title" label="Cena" title="Kolik stojí" accent="malování?" />
         <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
           <Reveal from="left" className="h-full">
@@ -282,7 +277,7 @@ export default function ProposalHomePage() {
             </div>
           </div>
         </div>
-        <div className="mt-16 md:mt-24">
+        <div className="mt-8 md:mt-12">
           <Reveal>
             <h3 className={`${display} mb-8 text-center text-[28px] font-bold tracking-[-0.03em] md:text-[36px]`}>Vyzkoušejte si to <em className={`${serif} text-[#2563eb]`}>hned</em></h3>
             <div className="rounded-[24px] shadow-[0_30px_70px_-35px_rgba(15,23,42,0.45)]"><Estimator /></div>
@@ -290,7 +285,7 @@ export default function ProposalHomePage() {
         </div>
       </Band>
 
-      <Band tint labelledBy="steps-title">
+      <Band labelledBy="steps-title">
         <SectionHead id="steps-title" label="Proces" title="Jak to" accent="funguje?" />
         <ol className="flex flex-wrap justify-center gap-6">
           {steps.map((s, i) => (
@@ -313,7 +308,12 @@ export default function ProposalHomePage() {
         </ol>
       </Band>
 
-      <section className="bg-[#101014] py-16 text-white md:py-28" aria-labelledby="decor-title">
+      <Band tint labelledBy="compare-title">
+        <SectionHead id="compare-title" label="Proměny" title="Před" accent="a po" lead="Vyberte zakázku a posuňte dělicí čáru." />
+        <Reveal><Compare /></Reveal>
+      </Band>
+
+      <section className="bg-[#101014] py-8 text-white md:py-14" aria-labelledby="decor-title">
         <div className={wrap}>
           <SectionHead dark id="decor-title" label="Nadstandard" title="Dekorativní a umělecká" accent="úprava stěn" lead="Když nechcete jen čistou výmalbu. Navrhneme a zrealizujeme výraznější řešení pro byty, domy, showroomy i reprezentativní prostory. Od 850 Kč/m²." />
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -398,7 +398,7 @@ export default function ProposalHomePage() {
         <Faq />
       </Band>
 
-      <section className={`${wrap} pb-16 pt-8`} aria-labelledby="cta-title">
+      <section className={`${wrap} pb-8 pt-4`} aria-labelledby="cta-title">
         <Reveal>
           <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#0f172a_0%,#1e3a8a_60%,#2563eb_130%)] px-6 py-14 text-center text-white md:px-14 md:py-24">
             <h2 id="cta-title" className={`${display} mx-auto max-w-[18ch] text-[clamp(34px,5vw,60px)] font-bold leading-[1.08] tracking-[-0.04em] text-balance`}>Pošlete nám, co chcete <em className={`${serif} text-[#bfd3ff]`}>vymalovat</em></h2>
@@ -411,7 +411,7 @@ export default function ProposalHomePage() {
         </Reveal>
       </section>
 
-      <section className={`${wrap} pb-24`} aria-label="Kontaktní údaje">
+      <section className={`${wrap} pb-12`} aria-label="Kontaktní údaje">
         <dl className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Telefon", SITE.phoneDisplay, `tel:${SITE.phoneE164}`],

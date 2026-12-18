@@ -21,7 +21,7 @@ export function SectionHead({ id, label, title, accent, lead, dark = false }: { 
 /** Pás sekce s jemným přechodem a barevnou září na pozadí. */
 export function Band({ id, labelledBy, tint = false, children }: { id?: string; labelledBy: string; tint?: boolean; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`relative overflow-hidden py-16 md:py-28 ${tint ? "bg-[linear-gradient(180deg,#ffffff_0%,#f1f5fe_45%,#ffffff_100%)]" : "bg-white"}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`relative overflow-hidden py-8 md:py-14 ${tint ? "bg-[linear-gradient(180deg,#ffffff_0%,#f1f5fe_45%,#ffffff_100%)]" : "bg-white"}`}>
       {tint && <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 hidden h-[420px] w-[520px] rounded-full bg-[#2563eb]/10 blur-[150px] md:block" />}
       {tint && <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-10 hidden h-[360px] w-[480px] rounded-full bg-[#7c3aed]/8 blur-[150px] md:block" />}
       <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">{children}</div>
