@@ -104,7 +104,7 @@ export function Compare() {
   const sizes = "(min-width: 1320px) 1240px, 100vw";
   return (
     <>
-      <div className="mb-5 flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap justify-center gap-2">
         {pairs.map((p, i) => <button key={p.name} type="button" aria-pressed={i === active} onClick={() => { setActive(i); setPos(50); }} className={chip(i === active)}>{p.name}</button>)}
       </div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#2563eb] md:aspect-[16/9]">
@@ -131,7 +131,7 @@ export function Projects() {
   const shown = all || category !== "Vše" ? filtered : filtered.slice(0, 6);
   return (
     <>
-      <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mb-10 flex flex-wrap justify-center gap-2">
         {categories.map((c) => <button key={c} type="button" aria-pressed={c === category} onClick={() => setCategory(c)} className={chip(c === category)}>{c}</button>)}
       </div>
       <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -152,7 +152,7 @@ export function Projects() {
           </li>
         ))}
       </ul>
-      <div className="mt-10 flex flex-wrap gap-3">
+      <div className="mt-12 flex flex-wrap justify-center gap-3">
         {category === "Vše" && filtered.length > 6 && <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className={secondary}>{all ? "Ukázat méně" : `Ukázat všech ${filtered.length}`}</button>}
         <Link to="/realizace" className={secondary}>Stránka realizací</Link>
       </div>
