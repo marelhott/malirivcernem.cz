@@ -48,8 +48,8 @@ const timeline = [
   { year: "~2015", title: "Založení firmy", desc: "Marek zakládá firmu Malíři v černém s vizí rodinného podniku a moderního přístupu k tradičnímu řemeslu." },
   { year: "2018", title: "Synové se přidávají", desc: "Albert a Vincent, Markovi synové, se postupně zapojují do firmy a přinášejí novou energii." },
   { year: "2020", title: "Rozšíření týmu", desc: "K rodinné firmě se přidávají blízcí přátelé – Lenka a Pavel. Tým roste a kapacita se zvyšuje." },
-  { year: "2023", title: "1000+ zakázek", desc: "Překonáváme hranici 1000 úspěšně dokončených zakázek. Důkaz poctivé manuální práce." },
-  { year: "2026", title: "Nová éra", desc: "Online kalkulačka, digitální procesy a neustálý růst. Firma funguje přes 10 let." },
+  { year: "2023", title: "1500+ zakázek", desc: "Překonáváme hranici 1500 úspěšně dokončených zakázek. Důkaz poctivé manuální práce." },
+  { year: "2026", title: "Nová éra", desc: "Online kalkulačka, digitální procesy a neustálý růst. Za námi je přes 30 let zkušeností." },
 ];
 
 const values = [
@@ -87,7 +87,7 @@ export default function AboutPage() {
         <div className="absolute w-[700px] h-[700px] -top-[200px] -right-[200px] rounded-full blur-[200px] animate-float-slow pointer-events-none" style={{ background: "rgba(37,99,235,0.10)" }} />
         <div className="absolute w-[400px] h-[400px] bottom-0 -left-[100px] rounded-full blur-[150px] animate-float-reverse pointer-events-none" style={{ background: "rgba(124,58,237,0.08)" }} />
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <SectionHead h1 id="page-title" label="O nás" title="Česká rodinná firma, která společně" accent="funguje už přes 10 let" lead={<>Naše firma se věnuje tradičnímu řemeslu. Zakladatel firmy, Marek, má s malbou jako takovou zkušenosti už přes 30 let. Jeho dva synové Albert a Vincent a blízcí přátelé se postupně přidali. Poctivá, manuální práce nás baví a důkazem toho je přes 1000 úspěšně dokončených zakázek.</>} />
+          <SectionHead h1 id="page-title" label="O nás" title="Česká rodinná firma, která společně" accent="má přes 30 let zkušeností" lead={<>Naše firma se věnuje tradičnímu řemeslu. Zakladatel firmy, Marek, má s malbou jako takovou zkušenosti už přes 30 let. Jeho dva synové Albert a Vincent a blízcí přátelé se postupně přidali. Poctivá, manuální práce nás baví a důkazem toho je přes 1500 úspěšně dokončených zakázek.</>} />
         </div>
       </section>
 
@@ -133,7 +133,7 @@ export default function AboutPage() {
       <section className="relative py-12 md:py-20 noise-overlay" ref={timelineRef} style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 50%, var(--s2) 100%)" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="about-path" label="Naše cesta" title="Přes 10 let" accent="vývoje" />
+            <SectionHead id="about-path" label="Naše cesta" title="Přes 30 let" accent="vývoje" />
           </Reveal>
           <div className="relative max-w-3xl mx-auto">
             <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[1px] bg-foreground/8">

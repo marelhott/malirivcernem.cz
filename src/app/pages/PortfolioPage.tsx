@@ -370,9 +370,9 @@ export default function PortfolioPage() {
             <SectionHead id="pf-numbers" label="V číslech" title="Co se opakuje napříč našimi" accent="realizacemi" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                { value: "1 200+", label: "Dokončených projektů" },
+                { value: "1 500+", label: "Dokončených projektů" },
                 { value: "98 %", label: "Spokojených klientů" },
-                { value: "15+", label: "Let zkušeností" },
+                { value: "30+", label: "Let zkušeností" },
                 { value: "85 000+", label: "Natřených m²" },
               ].map((item) => (
                 <div key={item.label} className="text-center p-6 rounded-[12px]" style={{ background: "#e9ecf2", border: "1px solid #d8dceb" }}>

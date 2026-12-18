@@ -52,7 +52,7 @@ const history = [
   ["~2015", "Vzniká rodinná firma Malíři v černém."],
   ["2018", "Přidávají se synové Albert a Vincent."],
   ["2020", "Tým doplňují Lenka a Pavel."],
-  ["2023", "Překonáváme 1000 dokončených zakázek."],
+  ["2023", "Překonáváme 1500 dokončených zakázek."],
   ["2026", "Online kalkulačka a digitální procesy."],
 ];
 
@@ -186,7 +186,7 @@ export default function HomePage() {
           </div>
         </div>
         <dl className="grid grid-cols-2 gap-y-8 pt-9 text-center md:grid-cols-4 md:pt-14">
-          {([[30, "+", "let zkušeností"], [1000, "+", "hotových zakázek"], [98, " %", "spokojených klientů"], [24, " h", "do odpovědi na poptávku"]] as const).map(([to, suffix, label]) => (
+          {([[30, "+", "let zkušeností"], [1500, "+", "hotových zakázek"], [98, " %", "spokojených klientů"], [24, " h", "do odpovědi na poptávku"]] as const).map(([to, suffix, label]) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="mt-2 text-[14px] text-[#52525b]">{label}</dt>
               <dd className={`${display} text-[clamp(40px,6vw,76px)] leading-none tracking-[-0.04em] text-[#2563eb]`}><CountUp to={to} suffix={suffix} /></dd>

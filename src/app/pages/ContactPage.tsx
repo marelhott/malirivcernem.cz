@@ -247,7 +247,7 @@ export default function ContactPage() {
                   <div className="p-8 rounded-[12px] mb-5" style={{ background: "#e9ecf2", border: "1px solid #d8dceb" }}>
                     <h4 className="font-[family-name:var(--font-display)] text-foreground mb-4" style={{ fontFamily: "'Sora', sans-serif", fontSize: "20px", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.03em" }}>Proč nás kontaktovat?</h4>
                     <div className="flex flex-col gap-3">
-                      {["Bezplatná konzultace a prohlídka", "Přesná kalkulace do 24 hodin", "Pojištění odpovědnosti do 5 mil. Kč", "Více než 1 000 dokončených zakázek"].map((item) => (
+                      {["Bezplatná konzultace a prohlídka", "Přesná kalkulace do 24 hodin", "Pojištění odpovědnosti do 5 mil. Kč", "Více než 1 500 dokončených zakázek"].map((item) => (
                         <div key={item} className="flex items-center gap-3">
                           <div className="w-5 h-5 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0"><CheckCircleIcon className="w-2.5 h-2.5 text-accent" strokeWidth={3} /></div>
                           <span className="font-sans" style={{ fontSize: "13px", color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 600 }}>{item}</span>

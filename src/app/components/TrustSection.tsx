@@ -4,14 +4,14 @@ import { Calendar, CheckCircle, Calculator, Eye } from "lucide-react";
 const trustItems = [
   {
     icon: Calendar,
-    number: "15+",
+    number: "30+",
     label: "let zkušeností",
     desc: "Na trhu od roku 2011",
     gradient: "from-accent/15 to-accent/5",
   },
   {
     icon: CheckCircle,
-    number: "1 000+",
+    number: "1 500+",
     label: "realizací",
     desc: "Byty, kanceláře, SVJ",
     gradient: "from-emerald-500/10 to-emerald-500/3",
