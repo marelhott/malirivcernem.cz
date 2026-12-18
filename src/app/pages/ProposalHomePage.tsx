@@ -125,7 +125,7 @@ function Faq() {
                 {open === i ? <MinusIcon className="h-4 w-4 shrink-0" aria-hidden="true" /> : <PlusIcon className="h-4 w-4 shrink-0" aria-hidden="true" />}
               </button>
             </h3>
-            <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} inert={open !== i} className={`grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none ${open === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+            <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className={`grid transition-[grid-template-rows,opacity,visibility] duration-500 motion-reduce:transition-none ${open === i ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}>
               <div className="overflow-hidden"><p className="pb-7 text-[15px] leading-relaxed text-[#3d3d47]">{a}</p></div>
             </div>
           </div>
