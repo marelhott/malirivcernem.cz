@@ -27,6 +27,8 @@ export function HeroPhotos() {
         <Image key={p.src} src={p.src} alt={i === index ? p.alt : ""} aria-hidden={i !== index} fill priority={i === 0} sizes="(min-width: 1320px) 1240px, 100vw"
           className={`object-cover object-[68%_50%] transition-[opacity,scale] duration-[1200ms] ease-out motion-reduce:transition-none ${i === index ? "scale-100 opacity-100" : "scale-[1.05] opacity-0"}`} />
       ))}
+      {/* závoj pod nadpisem, aby byl čitelný na všech fotkách */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(243,236,228,0.95)_0%,rgba(243,236,228,0.85)_34%,rgba(243,236,228,0)_56%)] lg:block" />
       <div className="absolute bottom-2 right-2 flex items-center rounded-full bg-black/45 md:bottom-4 md:right-4 backdrop-blur-sm">
         <button type="button" onClick={() => setPlaying((v) => !v)} aria-label={playing ? "Zastavit střídání fotek" : "Spustit střídání fotek"} className={`flex h-11 w-11 items-center justify-center rounded-full text-white ${focus}`}>
           {playing ? <PauseIcon className="h-4 w-4" aria-hidden="true" /> : <PlayIcon className="h-4 w-4" aria-hidden="true" />}
