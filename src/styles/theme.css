@@ -359,3 +359,9 @@
   -webkit-mask-composite: xor;
   pointer-events: none;
 }
+
+/* Návrh úvodní stránky: běžící pás s typy zakázek */
+@keyframes proposal-marquee { to { translate: -50% 0; } }
+.proposal-marquee { animation: proposal-marquee 45s linear infinite; }
+.proposal-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .proposal-marquee { animation: none; } }
