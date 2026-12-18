@@ -569,6 +569,10 @@ function portfolioDetailSeo(pathname: string): SeoPayload | null {
 
 export function resolveSeo(pathname: string): SeoPayload {
   if (pathname === "/") return homeSeo();
+  // Interní návrh nové úvodní stránky – neindexovat.
+  if (pathname === "/navrh") {
+    return { ...homeSeo(), title: "Návrh úvodní stránky | Malíři v černém", path: "/navrh", noindex: true, jsonLd: [] };
+  }
   const servicePage = servicePageSeo(pathname);
   if (servicePage) return servicePage;
   const portfolioPage = portfolioDetailSeo(pathname);
