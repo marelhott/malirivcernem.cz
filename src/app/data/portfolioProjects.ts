@@ -1,3 +1,4 @@
+import { webPrice } from "../../lib/pricing";
 export type PortfolioProject = {
   id: number;
   slug: string;
@@ -28,7 +29,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Praha 6 – Dejvice, Jugoslávských partyzánů",
     area: "32 m²",
     duration: "1 den",
-    price: "8 900 Kč",
+    price: webPrice(32),
     date: "Únor 2025",
     desc: "Kompletní výmalba garsonky v činžovním domě v atraktivní lokalitě Praha 6 – Dejvice. Výška stropů 2,8 m, klasická omítka.",
     longDesc:
@@ -60,7 +61,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Praha 2 – Vinohrady",
     area: "92 m²",
     duration: "4 dny",
-    price: "38 500 Kč",
+    price: webPrice(92, { ceilingHeightForPrice: "350" }),
     date: "Březen 2026",
     desc: "Kompletní výmalba bytu 3+kk v prvorepublikovém činžovním domě na Vinohradech. Stropy 3,2 m, štuková výzdoba.",
     longDesc:
@@ -95,7 +96,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Černošice u Prahy",
     area: "240 m²",
     duration: "6 dní",
-    price: "72 000 Kč",
+    price: webPrice(240),
     date: "Únor 2026",
     desc: "Kompletní výmalba dvoupatrového rodinného domu po rekonstrukci. 7 místností, schodiště, chodby.",
     longDesc:
@@ -128,7 +129,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Praha 3 – Žižkov",
     area: "680 m²",
     duration: "12 dní (etapově)",
-    price: "124 000 Kč",
+    price: webPrice(680),
     date: "Prosinec 2025",
     desc: "Malování společných prostor bytového domu — 6 pater schodiště, chodby, sklepy a vstupní vestibul.",
     longDesc:
@@ -160,7 +161,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Praha 8 – Karlín",
     area: "195 m²",
     duration: "5 dní (víkend + noční směny)",
-    price: "89 000 Kč",
+    price: webPrice(195),
     date: "Leden 2026",
     desc: "Open-space kanceláře technologické firmy. Realizace přes víkend s minimálním narušením provozu.",
     longDesc:
@@ -225,7 +226,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Hradec Králové",
     area: "85 m²",
     duration: "3 dny",
-    price: "42 000 Kč",
+    price: webPrice(85, { paintType: "Tónovaná barva na bílou" }),
     date: "Září 2023",
     desc: "Kompletní přemalování kavárny s důrazem na barevný koncept a odolnost nátěrů v provozu.",
     longDesc:
@@ -256,7 +257,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Jizerské hory",
     area: "750 m²",
     duration: "8 dní",
-    price: "140 000 Kč",
+    price: webPrice(750),
     date: "Říjen 2024",
     desc: "Kompletní prvomalba pensionu v Jizerských horách. Novostavba, vysoká savost podkladů.",
     longDesc:
@@ -296,7 +297,7 @@ export const portfolioProjects: PortfolioProject[] = [
     location: "Praha 4 – Nusle",
     area: "125 m²",
     duration: "3 dny (víkend)",
-    price: "52 000 Kč",
+    price: webPrice(125),
     date: "2024",
     desc: "Malování zubní kliniky s 5 ordinacemi. Antibakteriální nátěry, realizace přes víkend.",
     longDesc:

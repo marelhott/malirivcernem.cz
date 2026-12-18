@@ -183,7 +183,7 @@ export default function PortfolioPage() {
                         <div className="mt-1 text-[13px] font-semibold text-slate-800">{project.duration}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Cena</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Dle kalkulačky</div>
                         <div className="mt-1 text-[13px] font-semibold text-[#2563eb]">{project.price}</div>
                       </div>
                     </div>

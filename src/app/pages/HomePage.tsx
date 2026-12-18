@@ -1,3 +1,4 @@
+import { webPrice } from "@/lib/pricing";
 import { useEffect, useState } from "react";
 import { CountUp, Reveal } from "../design/motion";
 import { Compare, Estimator, HeroPhotos, Projects } from "../design/Interactive";
@@ -12,9 +13,9 @@ import { trackConversion } from "@/lib/analytics";
 const builder = (id: string) => `https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F${id}`;
 
 const services = [
-  { slug: "malovani-bytu", tag: "Rezidenční", title: "Malování bytů a domů", desc: "Kompletní malování bytů a rodinných domů – rychle, čistě a bez starostí.", price: "od 85 Kč/m²", image: "/YuSeW8kAj7srJw931dYFVht6BY.avif" },
-  { slug: "malovani-pred-prodejem", tag: "Osobní", title: "Malování před prodejem nebo pronájmem", desc: "Rychlé malování, které pomůže byt či dům připravit na prodej nebo nový pronájem.", price: "od 80 Kč/m²", image: builder("6f785ac818cd4504aa3ddbdcc553358c") },
-  { slug: "malovani-kancelari", tag: "Komerční", title: "Malování kanceláří a komerčních prostor", desc: "Profesionální malování kanceláří a dalších pracovních prostor, i mimo pracovní dobu.", price: "od 75 Kč/m²", image: "/optimized-safe/office.webp" },
+  { slug: "malovani-bytu", tag: "Rezidenční", title: "Malování bytů a domů", desc: "Kompletní malování bytů a rodinných domů – rychle, čistě a bez starostí.", price: "od 85 Kč/m² stěn", image: "/YuSeW8kAj7srJw931dYFVht6BY.avif" },
+  { slug: "malovani-pred-prodejem", tag: "Osobní", title: "Malování před prodejem nebo pronájmem", desc: "Rychlé malování, které pomůže byt či dům připravit na prodej nebo nový pronájem.", price: "od 85 Kč/m² stěn", image: builder("6f785ac818cd4504aa3ddbdcc553358c") },
+  { slug: "malovani-kancelari", tag: "Komerční", title: "Malování kanceláří a komerčních prostor", desc: "Profesionální malování kanceláří a dalších pracovních prostor, i mimo pracovní dobu.", price: "od 85 Kč/m² stěn", image: "/optimized-safe/office.webp" },
   { slug: "komercni-objekty", tag: "Komerční", title: "Malování restaurací, penzionů a menších hotelů", desc: "Malování pokojů i společných prostor s minimálním omezením provozu.", price: "cena podle prohlídky", image: builder("777a96af1fb9479da463a4976a62771f") },
   { slug: "malovani-svj", tag: "Odborné", title: "Malování společných prostor domů (SVJ)", desc: "Chodby, schodiště a další prostory bytových domů – od přípravy zdí až po finální úklid.", price: "cena podle prohlídky", image: builder("b9f6d6ba78a64aac8ceef99230e436ae") },
   { slug: "dekorativni-sterky", tag: "Design", title: "Dekorativní úprava zdí", desc: "Designové úpravy stěn – betonové stěrky, limewash i originální malby.", price: "od 850 Kč/m²", image: builder("ef84eec608ae45b68efe710c13fa7d1a") },
@@ -57,9 +58,9 @@ const history = [
 ];
 
 const flatPrices = [
-  ["1+kk", "od 5 500 Kč"],
-  ["2+kk", "od 8 500 Kč"],
-  ["3+kk nebo 3+1", "od 12 000 Kč"],
+  ["1+kk, 30 m²", webPrice(30)],
+  ["2+kk, 50 m²", webPrice(50)],
+  ["3+kk, 75 m²", webPrice(75)],
   ["4+kk a větší", "spočítáme individuálně"],
 ];
 
@@ -260,7 +261,7 @@ export default function HomePage() {
             </div>
           </Reveal>
           <div className="flex flex-col">
-            <p className="text-[16px] leading-relaxed text-[#3d3d47]">Cena malování závisí na velikosti bytu, stavu zdí a rozsahu přípravných prací. Pro představu uvádíme orientační ceny běžných zakázek.</p>
+            <p className="text-[16px] leading-relaxed text-[#3d3d47]">Cena malování závisí na velikosti bytu, stavu zdí a rozsahu přípravných prací. Ceny níže počítá naše kalkulačka: s barvou, posunem nábytku, zakrytím, úklidem a malými opravami, strop 250 cm.</p>
             <dl className="mt-6">
               {flatPrices.map(([size, price], i) => (
                 <div key={size} className="border-b border-[#dbdad9]">

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Link } from "react-router";
 import { PauseIcon, PlayIcon } from "@heroicons/react/24/solid";
-import { calculatePaintingPrice } from "@/lib/pricing";
+import { calculatePaintingPrice, DEFAULT_PRICING } from "@/lib/pricing";
 import { portfolioProjects } from "../data/portfolioProjects";
 import { chip, focus, primary, secondary } from "./ui";
 
@@ -53,8 +53,8 @@ const extras = [
 
 export function Estimator() {
   const [area, setArea] = useState(45);
-  const [repairType, setRepair] = useState<string>("Žádné");
-  const [on, setOn] = useState<Record<string, boolean>>({ material: false, covering: false, furnitureMoving: false, cleaning: false });
+  const [repairType, setRepair] = useState<string>(DEFAULT_PRICING.repairType);
+  const [on, setOn] = useState<Record<string, boolean>>({ material: true, covering: true, furnitureMoving: true, cleaning: true });
   const price = calculatePaintingPrice({
     selectedWork: "Půdorys", totalArea: String(area), ceilingHeightForPrice: "250", repairType, paintType: "Bílá na bílou",
     material: on.material ? "Ano" : "Ne", covering: on.covering ? "Ano" : "Ne", furnitureMoving: on.furnitureMoving ? "Ano" : "Ne", cleaning: on.cleaning ? "Potřebuji" : "Nepotřebuji",
@@ -146,7 +146,7 @@ export function Projects() {
               <h3 className="mt-4 text-[20px] font-semibold tracking-[-0.02em]">{p.title}</h3>
               <p className="mt-1 text-[14px] text-[#52525b]">{p.location}</p>
               <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-[#101014]/10 pt-3 text-[15px] font-semibold">
-                {[["Plocha", p.area], ["Trvání", p.duration], ["Cena", p.price]].map(([k, v]) => (
+                {[["Plocha", p.area], ["Trvání", p.duration], ["Dle kalkulačky", p.price]].map(([k, v]) => (
                   <div key={k}><dt className="text-[13px] font-normal text-[#52525b]">{k}</dt><dd>{v}</dd></div>
                 ))}
               </dl>

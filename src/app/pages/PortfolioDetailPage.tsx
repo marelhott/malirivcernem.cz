@@ -78,7 +78,7 @@ export default function PortfolioDetailPage({
                 <div className="flex flex-wrap gap-4 pt-2">
                   {[
                     { icon: MapPin, label: "Lokalita", value: project.location },
-                    { icon: Banknote, label: "Cena", value: project.price },
+                    { icon: Banknote, label: "Cena dle kalkulačky", value: project.price },
                     { icon: Calendar, label: "Termín", value: project.date },
                   ].map((item) => (
                     <div key={item.label} className="flex items-center gap-3">

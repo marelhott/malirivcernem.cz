@@ -44,3 +44,21 @@ export function calculatePaintingPrice(form: PricingInput): number {
 
   return Math.round(total);
 }
+
+/** Výchozí nastavení kalkulačky – to, co vidí zákazník po zadání plochy. Ceny na webu se počítají z něj. */
+export const DEFAULT_PRICING: Omit<PricingInput, "totalArea"> = {
+  selectedWork: "Půdorys",
+  ceilingHeightForPrice: "250",
+  repairType: "Malé",
+  material: "Ano",
+  paintType: "Bílá na bílou",
+  furnitureMoving: "Ano",
+  covering: "Ano",
+  cleaning: "Potřebuji",
+};
+
+/** Orientační cena pro podlahovou plochu, zaokrouhlená na stovky. */
+export function webPrice(floorArea: number, overrides: Partial<PricingInput> = {}): string {
+  const price = calculatePaintingPrice({ ...DEFAULT_PRICING, ...overrides, totalArea: String(floorArea) });
+  return `${(Math.round(price / 100) * 100).toLocaleString("cs-CZ")} Kč`;
+}
