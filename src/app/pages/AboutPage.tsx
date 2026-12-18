@@ -1,3 +1,4 @@
+import { SectionHead } from "../design/design";
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { HeartIcon, CogIcon, UserGroupIcon, CheckCircleIcon, SparklesIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
@@ -82,25 +83,16 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-32 pb-20 noise-overlay overflow-hidden" style={{ background: "linear-gradient(160deg, #ffffff 0%, #f4f8ff 52%, #ffffff 100%)" }}>
+      <section className="relative pt-32 pb-6 noise-overlay overflow-hidden" style={{ background: "linear-gradient(160deg, #ffffff 0%, #f4f8ff 52%, #ffffff 100%)" }}>
         <div className="absolute w-[700px] h-[700px] -top-[200px] -right-[200px] rounded-full blur-[200px] animate-float-slow pointer-events-none" style={{ background: "rgba(37,99,235,0.10)" }} />
         <div className="absolute w-[400px] h-[400px] bottom-0 -left-[100px] rounded-full blur-[150px] animate-float-reverse pointer-events-none" style={{ background: "rgba(124,58,237,0.08)" }} />
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-6 block" style={{ fontSize: "12px", fontWeight: 600 }}>O nás</span>
-            <h1 className="text-foreground mb-8" style={heroTitleStyle}>
-              Česká rodinná firma, která společně{" "}
-              <span style={heroAccentStyle}>funguje už přes 10 let</span>
-            </h1>
-            <p className="font-sans max-w-3xl" style={{ fontSize: "16px", lineHeight: 1.82, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>
-              Naše firma se věnuje tradičnímu řemeslu. Zakladatel firmy, Marek, má s malbou jako takovou zkušenosti už přes 30 let. Jeho dva synové Albert a Vincent a blízcí přátelé se postupně přidali. Poctivá, manuální práce nás baví a důkazem toho je přes 1000 úspěšně dokončených zakázek.
-            </p>
-          </motion.div>
+          <SectionHead h1 id="page-title" label="O nás" title="Česká rodinná firma, která společně" accent="funguje už přes 10 let" lead={<>Naše firma se věnuje tradičnímu řemeslu. Zakladatel firmy, Marek, má s malbou jako takovou zkušenosti už přes 30 let. Jeho dva synové Albert a Vincent a blízcí přátelé se postupně přidali. Poctivá, manuální práce nás baví a důkazem toho je přes 1000 úspěšně dokončených zakázek.</>} />
         </div>
       </section>
 
       {/* Team — matching the Figma design with 5 members in a row */}
-      <section className="relative py-24 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 100%)" }}>
+      <section className="relative py-12 md:py-20 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 100%)" }}>
         <div className="absolute top-0 right-0 w-[500px] h-[400px] rounded-full blur-[200px] pointer-events-none" style={{ background: "var(--orb-accent)" }} />
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
@@ -132,23 +124,16 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="text-center mt-20">
-              <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 700, lineHeight: 1.1 }}>
-                Jsme <span className="bg-gradient-to-r from-[#2563eb] to-[#7c3aed] bg-clip-text text-transparent">Malíři v černém.</span>
-              </h2>
-            </div>
+            <div className="mt-12 md:mt-16"><SectionHead id="about-team" label="Náš tým" title="Jsme Malíři" accent="v černém" /></div>
           </Reveal>
         </div>
       </section>
 
       {/* Timeline */}
-      <section className="relative py-24 noise-overlay" ref={timelineRef} style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 50%, var(--s2) 100%)" }}>
+      <section className="relative py-12 md:py-20 noise-overlay" ref={timelineRef} style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 50%, var(--s2) 100%)" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <div className="text-center mb-20">
-              <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Naše cesta</span>
-              <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.04em" }}>Přes 10 let <span style={{ fontFamily: "'Instrument Serif', serif", fontStyle: "italic", fontWeight: 400, color: "#2563eb" }}>vývoje</span></h2>
-            </div>
+            <SectionHead id="about-path" label="Naše cesta" title="Přes 10 let" accent="vývoje" />
           </Reveal>
           <div className="relative max-w-3xl mx-auto">
             <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[1px] bg-foreground/8">
@@ -174,13 +159,10 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="relative py-24 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 100%)" }}>
+      <section className="relative py-12 md:py-20 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 100%)" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <div className="text-center mb-16">
-              <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Hodnoty</span>
-              <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.04em" }}>Na čem <span style={{ fontFamily: "'Instrument Serif', serif", fontStyle: "italic", fontWeight: 400, color: "#2563eb" }}>stavíme</span></h2>
-            </div>
+            <SectionHead id="about-values" label="Hodnoty" title="Na čem" accent="stavíme" />
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {values.map((v, i) => (

@@ -1,1004 +1,434 @@
-import React, { useRef, useState, useEffect, useCallback } from "react";
+import { useEffect, useState } from "react";
+import { CountUp, Reveal } from "../design/motion";
+import { Compare, Estimator, HeroPhotos, Projects } from "../design/Interactive";
+import { focus, primary, secondary, wrap } from "../design/ui";
+import { Band, SectionHead, display, serif } from "../design/design";
 import Image from "next/image";
 import { Link } from "react-router";
-import { motion, useInView, AnimatePresence, useReducedMotion } from "motion/react";
-import {
-  ArrowRightIcon, ArrowDownIcon, ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon,
-  CalendarIcon, CheckIcon, CheckCircleIcon, EyeIcon, ChatBubbleLeftIcon, PhoneIcon, PaintBrushIcon, ShieldCheckIcon, ClockIcon,
-  WrenchIcon, HomeIcon, SparklesIcon, BuildingLibraryIcon, BoltIcon, CalculatorIcon, SwatchIcon
-} from "@heroicons/react/24/outline";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { ArrowRightIcon, BoltIcon, CalculatorIcon, ClockIcon, HomeIcon, MinusIcon, PaintBrushIcon, PhoneIcon, PlusIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { SITE } from "../seo/site";
+import { trackConversion } from "@/lib/analytics";
 
-const heroPhotos = [
-  "/optimized-safe/hero/hero-man-window.webp",
-  "/optimized-safe/hero/hero-woman-window.webp",
-  "/optimized-safe/hero/hero-team.webp",
-];
+const builder = (id: string) => `https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F${id}`;
 
-const IMG = {
-  apartment: "/YuSeW8kAj7srJw931dYFVht6BY.avif",
-  office: "/optimized-safe/office.webp",
-  microcement: "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2Fac74bb287f214990a9342caddd066a63",
-  roller: "https://images.unsplash.com/photo-1589307693556-7286ae38293c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3aGl0ZSUyMHdhbGwlMjBwYWludCUyMHJvbGxlciUyMGZyZXNoJTIwY29hdHxlbnwxfHx8fDE3NzEzMjcxNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-  commercial: "https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2Fb9f6d6ba78a64aac8ceef99230e436ae",
-  before: "https://images.unsplash.com/photo-1566503732592-748f40a6e997?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMHJvb20lMjBiZWZvcmUlMjByZW5vdmF0aW9uJTIwd2FsbHN8ZW58MXx8fHwxNzcxMzI3MTY2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-  after: "https://images.unsplash.com/photo-1741105820091-3d150a451cfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjbGVhbiUyMHdoaXRlJTIwcm9vbSUyMGFmdGVyJTIwcmVub3ZhdGlvbnxlbnwxfHx8fDE3NzEzMjcxNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-  howStep1: "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2Fe13cc55ca0b340e681ebe2d6bb1cc47a",
-  howStep2: "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2Fcb2bd2fa6599496e8a6ec9403b9d57d3",
-  howStep3: "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2F0081dd0e872544d6a42580af05fa2101",
-  decoArt1: "/optimized-safe/home/deco-1.webp",
-  decoArt2: "/optimized-safe/home/deco-2.webp",
-  decoArt3: "/optimized-safe/home/deco-3.webp",
-  decoArt4: "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2F45daeaf8447042f7babe540d7bf198f5",
-  decoArt5: "https://images.unsplash.com/photo-1748075823969-0f3b0870912a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxvcm5hbWVudGFsJTIwd2FsbCUyMHBhaW50aW5nJTIwY2xhc3NpY2FsJTIwYXJ0JTIwaW50ZXJpb3J8ZW58MXx8fHwxNzcxMzQwODk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-};
-
-function useMobileViewport() {
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1023px), (hover: none) and (pointer: coarse)");
-    const syncViewport = () => setIsMobileViewport(mediaQuery.matches);
-    syncViewport();
-    mediaQuery.addEventListener("change", syncViewport);
-    return () => mediaQuery.removeEventListener("change", syncViewport);
-  }, []);
-
-  return isMobileViewport;
-}
-
-function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1023px), (hover: none) and (pointer: coarse)");
-    const syncViewport = () => setIsMobileViewport(mediaQuery.matches);
-    syncViewport();
-    mediaQuery.addEventListener("change", syncViewport);
-    return () => mediaQuery.removeEventListener("change", syncViewport);
-  }, []);
-
-  if (prefersReducedMotion || isMobileViewport) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }} transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }} className={className}>
-      {children}
-    </motion.div>
-  );
-}
-
-function GradientMesh({ variant = "hero" }: { variant?: string }) {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none hidden md:block">
-      {variant === "hero" && (
-        <>
-          <div className="absolute w-[700px] h-[700px] -top-[200px] -right-[200px] rounded-full blur-[200px] animate-float-slow" style={{ background: "var(--orb-navy)" }} />
-          <div className="absolute w-[500px] h-[500px] top-[40%] -left-[150px] rounded-full blur-[180px] animate-float-reverse" style={{ background: "var(--orb-accent)" }} />
-          <div className="absolute w-[400px] h-[400px] bottom-0 right-[30%] rounded-full blur-[160px] animate-pulse-glow" style={{ background: "var(--orb-olive)" }} />
-          <div className="absolute w-[300px] h-[300px] top-[20%] left-[40%] rounded-full blur-[140px] animate-float-slow" style={{ background: "var(--orb-copper)" }} />
-        </>
-      )}
-      {variant === "dark" && (
-        <>
-          <div className="absolute w-[600px] h-[400px] top-0 left-1/4 rounded-full blur-[200px] animate-float-slow" style={{ background: "var(--orb-accent)" }} />
-          <div className="absolute w-[400px] h-[300px] bottom-0 right-0 rounded-full blur-[150px] animate-float-reverse" style={{ background: "var(--orb-navy)" }} />
-        </>
-      )}
-    </div>
-  );
-}
-
-/* ───────── HERO (Light bg, text left, photo right – Paintly style) ───────── */
-function HeroSection() {
-  const [photoIndex, setPhotoIndex] = useState(0);
-  const [isDesktopViewport, setIsDesktopViewport] = useState(false);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 1024px)");
-    const mobileQuery = window.matchMedia("(max-width: 1023px), (hover: none) and (pointer: coarse)");
-    const syncViewport = () => {
-      setIsDesktopViewport(mediaQuery.matches);
-      setIsMobileViewport(mobileQuery.matches);
-    };
-    syncViewport();
-    mediaQuery.addEventListener("change", syncViewport);
-    mobileQuery.addEventListener("change", syncViewport);
-    return () => {
-      mediaQuery.removeEventListener("change", syncViewport);
-      mobileQuery.removeEventListener("change", syncViewport);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isDesktopViewport || isMobileViewport || prefersReducedMotion) return;
-    const interval = setInterval(() => {
-      setPhotoIndex((prev) => (prev + 1) % heroPhotos.length);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, [isDesktopViewport, isMobileViewport, prefersReducedMotion]);
-
-  const reassurancePoints = [
-    "Nezávazná kalkulace online",
-    "Zakrytí i finální úklid podle potřeby",
-    "Praha a okolí, často hotovo za 1 den",
-  ];
-
-  return (
-    <section
-      className="relative flex items-start overflow-hidden bg-background pb-0 md:pb-0"
-      style={{ minHeight: "max(520px, calc(100dvh - 320px))" }}
-    >
-      <div className="pointer-events-none absolute top-[18%] left-[6%] hidden h-[360px] w-[360px] rounded-full bg-[#2563eb]/[0.08] blur-[170px] md:block" />
-      <div className="pointer-events-none absolute bottom-[6%] left-[28%] hidden h-[260px] w-[260px] rounded-full bg-[#ec4899]/[0.06] blur-[130px] md:block" />
-      <div className="pointer-events-none absolute top-[14%] right-[20%] hidden h-[240px] w-[240px] rounded-full bg-[#14b8a6]/[0.05] blur-[120px] md:block" />
-
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 w-full mt-[76px] md:mt-[76px] pt-0 md:pt-[12px] pb-4 md:pb-6">
-        <motion.div
-          initial={isMobileViewport ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: isMobileViewport ? 0 : 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[28px] md:rounded-[36px] border border-white/45 shadow-[0_28px_80px_rgba(15,23,42,0.14)]"
-        >
-          <div className="relative min-h-[620px] md:min-h-[720px]">
-            <AnimatePresence initial={false} mode="sync">
-              <motion.div
-                key={heroPhotos[photoIndex]}
-                className="absolute inset-0"
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                <Image
-                  src={heroPhotos[photoIndex]}
-                  alt="Profesionální malování interiéru v Praze"
-                  fill
-                  priority={photoIndex === 0}
-                  sizes="(max-width: 1023px) 100vw, 1400px"
-                  className="object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.90)_0%,rgba(255,255,255,0.82)_28%,rgba(255,255,255,0.18)_58%,rgba(15,23,42,0.12)_100%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.84)_34%,rgba(255,255,255,0.22)_62%,rgba(15,23,42,0.14)_100%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0)_18%,rgba(15,23,42,0.08)_100%)]" />
-
-            <div className="relative z-10 flex min-h-[620px] md:min-h-[720px] items-end md:items-center">
-              <div className="w-full max-w-[760px] px-6 py-8 sm:px-8 md:px-12 md:py-12 lg:px-14">
-                <motion.div initial={isMobileViewport ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: isMobileViewport ? 0 : 0.9, ease: [0.16, 1, 0.3, 1] }}>
-                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/88 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-[0_8px_28px_rgba(15,23,42,0.06)] backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
-                    Malování bytů, domů i společných prostor v Praze
-                  </div>
-                  <h1
-                    className="tracking-[-0.045em] text-[#09090b]"
-                    style={{ fontSize: "clamp(32px, 4vw, 64px)", fontWeight: 600, lineHeight: 1.12, fontFamily: "'Sora', sans-serif" }}
-                  >
-                    Malujeme interiéry v Praze a okolí – rychle, čistě a bez starostí.
-                    <br />
-                    <span style={{ display: "block", marginTop: "12px", color: "#2563eb", fontFamily: "'Sora', sans-serif", fontWeight: 400, fontStyle: "italic", fontSize: "clamp(24px, 3vw, 36px)", lineHeight: 1.22 }}>
-                      Zakryjeme nábytek, opravíme drobné nedostatky a po práci uklidíme. Běžný byt zvládneme často za jediný den.
-                    </span>
-                  </h1>
-                </motion.div>
-
-                <motion.div initial={isMobileViewport ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: isMobileViewport ? 0 : 0.8, delay: isMobileViewport ? 0 : 0.3 }} className="mt-10 flex flex-wrap items-center gap-4">
-                  <Link
-                    to="/kalkulacka"
-                    className="group inline-flex items-center gap-3 px-9 py-4 rounded-full text-white transition-all duration-300 hover:shadow-xl hover:shadow-[#c9982d]/30 hover:scale-[1.02]"
-                    style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%)", fontSize: "15px", fontWeight: 700, boxShadow: "0 18px 38px rgba(37,99,235,.18)" }}
-                  >
-                    Spočítat cenu online
-                    <ArrowRightIcon className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </motion.div>
-
-                <motion.div initial={isMobileViewport ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: isMobileViewport ? 0 : 0.8, delay: isMobileViewport ? 0 : 0.7 }} className="mt-10 flex items-center gap-2 flex-wrap">
-                  <span className="text-foreground/55 font-sans" style={{ fontSize: "12px", fontFamily: "'Manrope', var(--font-sans)" }}>
-                    nebo nás kontaktujte přímo:
-                  </span>
-                  <a
-                    href="tel:+420732333550"
-                    className="inline-flex items-center gap-2 text-foreground font-[family-name:var(--font-display)] hover:text-accent transition-colors duration-300"
-                    style={{ fontSize: "17px", fontWeight: 700, fontFamily: "'Manrope', var(--font-sans)" }}
-                  >
-                    <PhoneIcon className="w-4 h-4 text-accent" />
-                    +420 732 333 550
-                  </a>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── TRUST — 3 feature cards (Figma-style) ───────── */
-// Helper to get Heroicon component by name
-const getHeroIcon = (iconName: string) => {
-  const icons: Record<string, React.ComponentType<{className?: string}>> = {
-    paintbrush: PaintBrushIcon,
-    shield: ShieldCheckIcon,
-    clock: ClockIcon,
-  };
-  return icons[iconName.toLowerCase()] || null;
-};
-
-const featureCards = [
-  {
-    iconName: "paintbrush",
-    title: "Specializujeme se na interiéry",
-    desc: "Byty, domy, chodby SVJ i menší komerční prostory. Přijedeme připraveni na běžnou i náročnější zakázku.",
-    color: "#2563eb",
-  },
-  {
-    iconName: "shield",
-    title: "Cenu znáte předem",
-    desc: "Přes kalkulačku získáte rychlou orientační cenu. Když je zakázka specifická, vše si potvrdíme osobně bez zbytečných překvapení.",
-    color: "#7c3aed",
-  },
-  {
-    iconName: "clock",
-    title: "Rychlý nástup i víkendy",
-    desc: "Když spěcháte, hledáme nejbližší možný termín. Umíme se přizpůsobit domácnosti i provozu firmy bez zbytečného zdržení.",
-    color: "#0f766e",
-  },
-];
-
-function TrustSection() {
-  return (
-    <section className="relative py-20 md:py-28 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)" }}>
-      <GradientMesh variant="dark" />
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7">
-          {featureCards.map((card, index) => (
-            <Reveal key={card.title} delay={index * 0.1}>
-              <div className="group relative p-8 md:p-9 rounded-lg overflow-hidden transition-all duration-500 h-full flex flex-col text-left" style={{ background: "#ffffff", border: "1px solid rgba(15,23,42,0.08)" }}>
-                <div className="mb-6 h-6">
-                  {getHeroIcon(card.iconName) && React.createElement(getHeroIcon(card.iconName)!, { className: "w-6 h-6 text-[#9ca3af]" })}
-                </div>
-                <h3 className="mb-6 min-h-[60px]" style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: 500, lineHeight: 1.2, color: "#0f172a", letterSpacing: "-0.02em" }}>
-                  {card.title}
-                </h3>
-                <p className="font-sans text-[#3d3d47] flex-grow" style={{ fontSize: "15px", lineHeight: 1.6, color: "#3d3d47" }}>
-                  {card.desc}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── STATS COUNTERS ───────── */
-function useCounter(target: number, duration = 2000) {
-  const [count, setCount] = useState(target);
-  const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1023px), (hover: none) and (pointer: coarse)");
-    const syncViewport = () => setIsMobileViewport(mediaQuery.matches);
-    syncViewport();
-    mediaQuery.addEventListener("change", syncViewport);
-    return () => mediaQuery.removeEventListener("change", syncViewport);
-  }, []);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (prefersReducedMotion || isMobileViewport) {
-      setCount(target);
-      return;
-    }
-    let startTime: number;
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = (timestamp - startTime) / duration;
-      if (progress < 1) {
-        setCount(Math.floor(target * progress));
-        requestAnimationFrame(animate);
-      } else {
-        setCount(target);
-      }
-    };
-    requestAnimationFrame(animate);
-  }, [duration, inView, isMobileViewport, prefersReducedMotion, target]);
-
-  return { count, ref };
-}
-
-const statsData = [
-  { label: "let zkušeností", target: 30, suffix: "+" },
-  { label: "hotových projektů", target: 1000, suffix: "+" },
-  { label: "spokojených klientů", target: 98, suffix: "%" },
-  { label: "reakce na poptávku", target: 24, suffix: " h" },
-];
-
-function StatCounter({ stat }: { stat: typeof statsData[0] }) {
-  const { count, ref } = useCounter(stat.target);
-  return (
-    <div ref={ref} className="text-center">
-      <div className="font-[family-name:var(--font-display)]" style={{ fontSize: "clamp(48px, 7vw, 80px)", fontWeight: 400, color: "var(--accent)", lineHeight: 1.0, fontFamily: "'Sora', sans-serif" }}>
-        {count}{stat.suffix}
-      </div>
-      <p className="text-foreground/60 font-sans mt-2" style={{ fontSize: "13px", fontWeight: 500, letterSpacing: "0.02em" }}>{stat.label}</p>
-    </div>
-  );
-}
-
-function StatsSection() {
-  return (
-    <section className="relative py-8 md:py-12 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 100%)" }}>
-      <div className="absolute top-1/2 right-0 hidden md:block w-[400px] h-[400px] rounded-full blur-[200px] pointer-events-none" style={{ background: "var(--orb-accent)" }} />
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
-          {statsData.map((stat, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <StatCounter stat={stat} />
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── HOW IT WORKS ───────── */
-const howItWorksSteps = [
-  {
-    title: "Příprava a realizace",
-    desc: "Dorazíme v domluvený čas, zakryjeme nábytek, opravíme drobné nedostatky zdí a provedeme samotnou výmalbu bez chaosu kolem vás.",
-    image: IMG.howStep2,
-  },
-  {
-    title: "Kalkulačka a objednávka",
-    desc: "Vyplníte pár údajů, získáte orientační cenu a pošlete poptávku. Ozveme se vám telefonicky nebo e-mailem, obvykle do 24 hodin.",
-    image: IMG.howStep1,
-  },
-  {
-    title: "Kontrola a fakturace",
-    desc: "Společně projdeme výsledek, doladíme případné detaily a až pak zakázku uzavřeme. Vše probíhá férově a s jasnou cenou.",
-    image: IMG.howStep3,
-  },
-];
-
-function HowItWorksSection() {
-  const isMobileViewport = useMobileViewport();
-
-  return (
-    <section className="relative py-16 md:py-22 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)" }}>
-      <div className="absolute top-0 left-1/4 w-[500px] h-[400px] rounded-full blur-[200px] pointer-events-none" style={{ background: "var(--orb-olive)" }} />
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <Reveal>
-          <div className="text-center mb-11 -mt-6 md:-mt-8">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Proces</span>
-            <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(34px, 4.6vw, 58px)", fontWeight: 700, lineHeight: 1.0, letterSpacing: "-0.04em" }}>
-              Jak to <em style={{ fontFamily: "'Instrument Serif', serif", fontWeight: "normal", fontStyle: "italic", color: "#2563eb" }}>funguje?</em>
-            </h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ background: "#1a1a1a" }} />
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {howItWorksSteps.map((step, i) => (
-            <Reveal key={step.title} delay={i * 0.12}>
-              <div className="group overflow-hidden rounded-[16px] transition-all duration-500 hover:shadow-lg h-full flex flex-col" style={{ background: "rgba(10, 15, 25, 0.95)", backdropFilter: isMobileViewport ? "none" : "blur(12px)", border: "none", boxShadow: isMobileViewport ? "0 4px 16px rgba(0,0,0,0.18)" : "0 8px 24px rgba(0,0,0,0.5)" }}>
-                {!isMobileViewport && (
-                  <div className="aspect-[4/3] overflow-hidden relative">
-                    <ImageWithFallback src={step.image} alt={step.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                  </div>
-                )}
-                <div className="p-6 md:p-7 flex flex-col flex-1 text-center">
-                  {isMobileViewport && (
-                    <div className="mb-5 flex justify-center">
-                      <span
-                        className="inline-flex items-center justify-center rounded-full border"
-                        style={{
-                          width: "52px",
-                          height: "52px",
-                          fontSize: "18px",
-                          fontWeight: 700,
-                          color: "#f8fafc",
-                          borderColor: "rgba(148, 163, 184, 0.24)",
-                          background: "linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(15, 23, 42, 0.92))",
-                          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
-                        }}
-                      >
-                        0{i + 1}
-                      </span>
-                    </div>
-                  )}
-                  <h3 className="mb-5 text-white" style={{ fontFamily: "Manrope, sans-serif", fontSize: "clamp(20px, 1.5vw, 28px)", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.03em" }}>{step.title}</h3>
-                  <p className="font-sans flex-1 text-slate-300" style={{ fontSize: "14px", lineHeight: 1.6, fontFamily: "Manrope, sans-serif", fontWeight: 500 }}>{step.desc}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── SERVICE PREVIEW ───────── */
 const services = [
-  { title: "Malování bytů a domů", desc: "Kompletní malování bytů a rodinných domů – rychle, čistě a bez starostí.", image: IMG.apartment, slug: "malovani-bytu", tag: "Rezidenční" },
-  { title: "Malování před prodejem nebo pronájmem", desc: "Rychlé malování, které pomůže byt či dům připravit na prodej nebo nový pronájem.", image: "https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F6f785ac818cd4504aa3ddbdcc553358c", slug: "malovani-pred-prodejem", tag: "Osobní" },
-  { title: "Malování kanceláří a komerčních prostor", desc: "Profesionální malování kanceláří a dalších pracovních prostor, i mimo pracovní dobu.", image: IMG.office, slug: "malovani-kancelari", tag: "Komerční" },
-  { title: "Malování restaurací, penzionů a menších hotelů", desc: "Malování pokojů i společných prostor s minimálním omezením provozu.", image: "https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F777a96af1fb9479da463a4976a62771f", slug: "komercni-objekty", tag: "Komerční" },
-  { title: "Malování společných prostor domů (SVJ)", desc: "Chodby, schodiště a další prostory bytových domů – od přípravy zdí až po finální úklid.", image: IMG.commercial, slug: "malovani-svj", tag: "Odborné" },
-  { title: "Dekorativní úprava zdí", desc: "Designové úpravy stěn – betonové stěrky, limewash i originální malby", image: "https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2Fef84eec608ae45b68efe710c13fa7d1a", slug: "dekorativni-sterky", tag: "Design" },
+  { slug: "malovani-bytu", tag: "Rezidenční", title: "Malování bytů a domů", desc: "Kompletní malování bytů a rodinných domů – rychle, čistě a bez starostí.", price: "od 85 Kč/m²", image: "/YuSeW8kAj7srJw931dYFVht6BY.avif" },
+  { slug: "malovani-pred-prodejem", tag: "Osobní", title: "Malování před prodejem nebo pronájmem", desc: "Rychlé malování, které pomůže byt či dům připravit na prodej nebo nový pronájem.", price: "od 80 Kč/m²", image: builder("6f785ac818cd4504aa3ddbdcc553358c") },
+  { slug: "malovani-kancelari", tag: "Komerční", title: "Malování kanceláří a komerčních prostor", desc: "Profesionální malování kanceláří a dalších pracovních prostor, i mimo pracovní dobu.", price: "od 75 Kč/m²", image: "/optimized-safe/office.webp" },
+  { slug: "komercni-objekty", tag: "Komerční", title: "Malování restaurací, penzionů a menších hotelů", desc: "Malování pokojů i společných prostor s minimálním omezením provozu.", price: "cena podle prohlídky", image: builder("777a96af1fb9479da463a4976a62771f") },
+  { slug: "malovani-svj", tag: "Odborné", title: "Malování společných prostor domů (SVJ)", desc: "Chodby, schodiště a další prostory bytových domů – od přípravy zdí až po finální úklid.", price: "cena podle prohlídky", image: builder("b9f6d6ba78a64aac8ceef99230e436ae") },
+  { slug: "dekorativni-sterky", tag: "Design", title: "Dekorativní úprava zdí", desc: "Designové úpravy stěn – betonové stěrky, limewash i originální malby.", price: "od 850 Kč/m²", image: builder("ef84eec608ae45b68efe710c13fa7d1a") },
 ];
 
-const serviceIcons = {
-  "malovani-bytu": HomeIcon,
-  "malovani-pred-prodejem": BoltIcon,
-  "malovani-kancelari": BuildingLibraryIcon,
-  "komercni-objekty": ShieldCheckIcon,
-  "malovani-svj": PaintBrushIcon,
-  "dekorativni-sterky": SwatchIcon,
-} as const;
+const reasons = [
+  { title: "Specializujeme se na interiéry", text: "Byty, domy, chodby SVJ i menší komerční prostory. Přijedeme připraveni na běžnou i náročnější zakázku." },
+  { title: "Cenu znáte předem", text: "Přes kalkulačku získáte rychlou orientační cenu. Když je zakázka specifická, vše si potvrdíme osobně bez zbytečných překvapení." },
+  { title: "Rychlý nástup i víkendy", text: "Když spěcháte, hledáme nejbližší možný termín. Umíme se přizpůsobit domácnosti i provozu firmy bez zbytečného zdržení." },
+];
 
-function ServicePreview() {
-  const isMobileViewport = useMobileViewport();
+const details: Record<string, string[]> = {
+  "malovani-bytu": ["Zakrytí nábytku a podlah", "Tmelení, broušení, penetrace", "Poradenství s barvami zdarma"],
+  "malovani-pred-prodejem": ["Přemalování výrazných barev", "Drobné opravy a zatmelení", "Byt připravený na prohlídky"],
+  "malovani-kancelari": ["Plán s ohledem na provoz", "Korporátní barvy", "Pojištění odpovědnosti do 5 mil. Kč"],
+  "malovani-svj": ["Etapy v obydleném domě", "Koordinace s výborem", "Fotodokumentace"],
+  "komercni-objekty": ["Společné prostory i pokoje", "Etapová realizace", "Fotodokumentace"],
+  "dekorativni-sterky": ["Microcement a beton ciré", "Benátský štuk", "Vzorky a vizualizace zdarma"],
+};
 
+const techniques = [
+  ["Microcement", "Stěny, podlahy i koupelny bez spár."],
+  ["Benátský štuk", "Hladký, hluboký lesk ve více vrstvách."],
+  ["Betonový efekt", "Surový vzhled betonu bez bourání."],
+  ["Metalické povrchy", "Perleťové a kovové odstíny na akcentní stěnu."],
+  ["Malby a tapetové motivy", "Krajiny, květiny a originální motivy na míru."],
+];
+
+const team = [
+  ["marek", "Marek", "zakladatel"], ["albert", "Albert", "malíř"], ["vincent", "Vincent", "malíř"], ["lenka", "Lenka", "koordinace"], ["pavel", "Pavel", "malíř"],
+];
+
+const history = [
+  ["~1995", "Marek začíná s malbou."],
+  ["~2015", "Vzniká rodinná firma Malíři v černém."],
+  ["2018", "Přidávají se synové Albert a Vincent."],
+  ["2020", "Tým doplňují Lenka a Pavel."],
+  ["2023", "Překonáváme 1000 dokončených zakázek."],
+  ["2026", "Online kalkulačka a digitální procesy."],
+];
+
+const flatPrices = [
+  ["1+kk", "od 5 500 Kč"],
+  ["2+kk", "od 8 500 Kč"],
+  ["3+kk nebo 3+1", "od 12 000 Kč"],
+  ["4+kk a větší", "spočítáme individuálně"],
+];
+
+const steps = [
+  { title: "Spočítáte si cenu a pošlete poptávku", text: "V kalkulačce vyplníte pár údajů. Ozveme se telefonicky nebo e-mailem, obvykle do 24 hodin.", you: "Plochu, stav zdí a termín." },
+  { title: "Potvrdíme cenu a termín", text: "U specifických zakázek se přijedeme podívat. Probereme barvy a domluvíme, kdy začneme.", you: "Ukážete nám prostor." },
+  { title: "Zakryjeme a připravíme", text: "Zakryjeme nábytek a podlahy, opravíme praskliny a díry, podle potřeby napenetrujeme.", you: "Uklidíte osobní věci z polic a stěn." },
+  { title: "Vymalujeme", text: "Malujeme kvalitními barvami. Běžný byt zvládneme často za jeden den.", you: "Nic, jen počkáte." },
+  { title: "Uklidíme, projdeme a předáme", text: "Společně zkontrolujeme výsledek, doladíme detaily a až potom zakázku uzavřeme.", you: "Zkontrolujete a zaplatíte fakturu." },
+];
+
+const reviews = [
+  { text: "Profesionální přístup od začátku do konce. Precizně dodrželi termín a po sobě uklidili.", name: "Ing. Martin Krejčí", role: "předseda SVJ, Praha 7" },
+  { text: "Hledali jsme spolehlivou firmu pro celou kancelář. Skvělá práce – rychle, čistě a za férovou cenu.", name: "Petra Novotná", role: "office manager" },
+  { text: "Dekorativní stěrka v obýváku předčila naše očekávání. Výsledek vypadá jako z designového časopisu.", name: "Tomáš a Lucie Dvořákovi", role: "byt, Praha 5" },
+  { text: "Spolupracujeme opakovaně. Vždy precizní práce, dodržení harmonogramu a perfektní komunikace.", name: "Jakub Horák", role: "project manager, development" },
+];
+
+const decor = [
+  "/optimized-safe/home/deco-1.webp", "/optimized-safe/home/deco-2.webp", "/optimized-safe/home/deco-3.webp",
+  "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2F45daeaf8447042f7babe540d7bf198f5",
+];
+
+const link = (to: string, text: string) => <Link to={to} className="text-[#2563eb] underline underline-offset-4">{text}</Link>;
+
+const faq: [string, React.ReactNode][] = [
+  ["Musím před malováním vystěhovat nábytek?", "Nábytek většinou přesuneme doprostřed místnosti a vše pečlivě zakryjeme. Prosíme ale, aby před naším příjezdem byly z polic, skříněk a stěn uklizené osobní věci a dekorace. Díky tomu můžeme s přípravou prostoru začít hned a práce proběhne rychleji."],
+  ["Jak dlouho trvá výmalba bytu?", "Většinu bytů zvládneme vymalovat během jednoho až dvou dnů. Záleží na rozsahu zakázky. Rádi se přijedeme na byt podívat a vše s vámi probereme osobně."],
+  ["Jak rychle můžete nastoupit na zakázku?", "Termín závisí na aktuální vytíženosti, ale často dokážeme nabídnout i expresní termín."],
+  ["Co a kde nejčastěji malujeme?", <>Nejčastěji realizujeme {link("/sluzby/malovani-bytu", "malování bytů a pokojů")}, {link("/sluzby/malovani-kancelari", "malování kanceláří")}, zakázky pro {link("/sluzby/malovani-svj", "SVJ a bytové domy")} i {link("/sluzby/dekorativni-sterky", "dekorativní stěrky")}. Pracujeme v Praze 1 až 10, v Praze-západ a Praze-východ. Orientační cenu spočítá {link("/kalkulacka", "naše kalkulačka")} a hotové práce najdete v {link("/realizace", "ukázkách realizací")}.</>],
+  ["Používáte vlastní barvy?", "Ano, používáme kvalitní osvědčené barvy. Pokud máte vlastní preferenci, rádi se přizpůsobíme."],
+  ["Pomůžete mi s výběrem barev?", "Ano. Rádi vám pomůžeme vybrat vhodný odstín tak, aby v interiéru dobře fungoval. V případě zájmu dokážeme připravit také jednoduchou vizualizaci."],
+];
+
+const reasonIcons = [PaintBrushIcon, ShieldCheckIcon, ClockIcon];
+const stepImages = [
+  "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2Fe13cc55ca0b340e681ebe2d6bb1cc47a",
+  "/optimized-safe/hero/hero-woman-window.webp",
+  "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2Fcb2bd2fa6599496e8a6ec9403b9d57d3",
+  "/optimized-safe/hero/hero-man-window.webp",
+  "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2F0081dd0e872544d6a42580af05fa2101",
+];
+const faqPhoto = builder("9c2ece810aa148b88d5fdc4f6340d995");
+const pricePhoto = "https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2Fcba28610f57a4490a2d26303bb9db6f6";
+
+const call = (placement: string) => () => trackConversion("phone_clicked", { placement });
+
+function Faq() {
+  const [open, setOpen] = useState(0);
   return (
-    <section className="relative py-12 md:py-20 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)" }}>
-      <GradientMesh variant="dark" />
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <Reveal>
-          <div className="text-center mb-16 pt-2 md:pt-4 -mt-6 md:-mt-8">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Služby</span>
-            <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(32px, 5vw, 56px)", fontWeight: 700, lineHeight: 1.05 }}>
-              Co pro vás{" "}
-              <em style={{ fontFamily: "'Instrument Serif', serif", fontWeight: "normal", fontStyle: "italic", color: "#2563eb" }}>můžeme udělat</em>
-            </h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ background: "#1a1a1a" }} />
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
-              <Link to={`/sluzby/${s.slug}`} className="group block h-full no-underline">
-                {(() => {
-                  const ServiceIcon = serviceIcons[s.slug as keyof typeof serviceIcons] ?? PaintBrushIcon;
-
-                  return (
-                <div
-                  className="relative overflow-hidden rounded-[10px] transition-all duration-500 hover:shadow-lg flex flex-col lg:flex-row lg:items-stretch gap-8 lg:gap-12 h-full"
-                  style={{
-                    background: "#e9ecf2",
-                    padding: "24px",
-                    fontFamily: "Manrope, sans-serif",
-                    textDecoration: "none",
-                  }}
-                >
-                  {isMobileViewport && (
-                    <>
-                      <div
-                        className="absolute right-0 top-0 h-24 w-24 rounded-full pointer-events-none"
-                        style={{ background: "radial-gradient(circle at center, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0))", transform: "translate(28%, -28%)" }}
-                      />
-                      <div
-                        className="absolute left-5 top-5 h-10 w-10 rounded-full pointer-events-none"
-                        style={{ border: "1px solid rgba(15, 23, 42, 0.08)" }}
-                      />
-                    </>
-                  )}
-                  {/* Image */}
-                  {!isMobileViewport && (
-                    <div className="w-full lg:w-auto flex-shrink-0">
-                      <ImageWithFallback
-                        src={s.image}
-                        alt={s.title}
-                        className="w-full lg:w-[300px] h-[250px] lg:h-[300px] object-cover rounded-[12px] transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-
-                  {/* Text content */}
-                  <div className="flex flex-col gap-6 flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-3">
-                      <span
-                        className="w-fit px-3 py-1.5 rounded-full"
-                        style={{
-                          fontSize: "12px",
-                          fontWeight: 600,
-                          color: "white",
-                          background: "#2563eb"
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                      {isMobileViewport && (
-                        <span
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-full"
-                          style={{
-                            background: "rgba(15, 23, 42, 0.06)",
-                            color: "#0f172a",
-                            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8)",
-                          }}
-                        >
-                          <ServiceIcon className="h-5 w-5" />
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-4">
-                      <h3
-                        className="m-0"
-                        style={{
-                          fontSize: isMobileViewport ? "26px" : "32px",
-                          fontWeight: 600,
-                          letterSpacing: "-0.03em",
-                          color: "#101014",
-                          lineHeight: 1.1
-                        }}
-                      >
-                        {s.title}
-                      </h3>
-                      <p
-                        className="m-0"
-                        style={{
-                          fontSize: "16px",
-                          lineHeight: 1.6,
-                          color: "#3d3d47"
-                        }}
-                      >
-                        {s.desc}
-                      </p>
-                    </div>
-
-                    {/* More link */}
-                    <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white transition-all duration-300 hover:shadow-lg w-fit" style={{ background: "#334155" }}>
-                      <span style={{ fontSize: "14px", fontWeight: 600 }}>Více info</span>
-                      <ArrowRightIcon className="w-4 h-4" />
-                    </div>
-                  </div>
-                </div>
-                  );
-                })()}
-              </Link>
-            </Reveal>
-          ))}
+    <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+      <Reveal from="left">
+        <div className="relative aspect-[16/15] overflow-hidden rounded-[12px] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.45)]">
+          <Image src={faqPhoto} alt="Tým Malířů v černém" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── FAQ (Frequently Asked Questions) ───────── */
-const serviceAreaGroups = [
-  "Praha 1, Praha 2, Praha 3 a Praha 4",
-  "Praha 5, Praha 6, Praha 7 a Praha 8",
-  "Praha 9, Praha 10, Praha-západ a Praha-východ",
-];
-
-const faqItems: Array<{ title: string; desc: React.ReactNode }> = [
-  { title: "Musím před malováním vystěhovat nábytek?", desc: "Nábytek většinou přesuneme doprostřed místnosti a vše pečlivě zakryjeme. Prosíme ale, aby před naším příjezdem byly z polic, skříněk a stěn uklizené osobní věci a dekorace. Díky tomu můžeme s přípravou prostoru začít hned a práce proběhne rychleji." },
-  { title: "Jak dlouho trvá výmalba bytu?", desc: "Většinu bytů zvládneme vymalovat během jednoho až dvou dnů. Záleží na rozsahu zakázky. Rádi se přijedeme na byt podívat a vše s vámi probereme osobně." },
-  { title: "Jak rychle můžete nastoupit na zakázku?", desc: "Termín závisí na aktuální vytíženosti, ale často dokážeme nabídnout i expresní termín." },
-  {
-    title: "Co a kde nejčastěji malujeme?",
-    desc: (
-      <>
-        <p style={{ margin: 0 }}>
-          Nejčastěji realizujeme{" "}
-          <Link to="/sluzby/malovani-bytu" className="text-accent underline underline-offset-4">
-            malování bytů a pokojů
-          </Link>
-          ,{" "}
-          <Link to="/sluzby/malovani-kancelari" className="text-accent underline underline-offset-4">
-            malování kanceláří
-          </Link>
-          , zakázky pro{" "}
-          <Link to="/sluzby/malovani-svj" className="text-accent underline underline-offset-4">
-            SVJ a bytové domy
-          </Link>{" "}
-          i{" "}
-          <Link to="/sluzby/dekorativni-sterky" className="text-accent underline underline-offset-4">
-            dekorativní stěrky
-          </Link>
-          . Pokud hledáte orientační{" "}
-          <Link to="/kalkulacka" className="text-accent underline underline-offset-4">
-            cenu malování bytu v Praze
-          </Link>
-          , využijte naši kalkulačku a projděte si i{" "}
-          <Link to="/realizace" className="text-accent underline underline-offset-4">
-            ukázky realizací
-          </Link>
-          .
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {serviceAreaGroups.map((area) => (
-            <span
-              key={area}
-              className="rounded-full px-3 py-1.5 font-sans"
-              style={{
-                background: "rgba(15,23,42,0.04)",
-                color: "#526071",
-                fontSize: "12px",
-                fontWeight: 600,
-                lineHeight: 1.5,
-              }}
-            >
-              {area}
-            </span>
-          ))}
-        </div>
-      </>
-    ),
-  },
-  { title: "Používáte vlastní barvy?", desc: "Ano, používáme kvalitní osvědčené barvy. Pokud máte vlastní preferenci, rádi se přizpůsobíme." },
-  { title: "Pomůžete mi s výběrem barev?", desc: "Ano. Rádi vám pomůžeme vybrat vhodný odstín tak, aby v interiéru dobře fungoval. V případě zájmu dokážeme připravit také jednoduchou vizualizaci." },
-];
-
-function WhyUsSection() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
-  const prefersReducedMotion = useReducedMotion();
-  const isMobileViewport = useMobileViewport();
-
-  return (
-    <section id="faq" className="relative py-16 md:py-22 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)" }}>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <Reveal>
-          <div className="text-center mb-12 -mt-6 md:-mt-8">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Otázky & Odpovědi</span>
-            <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(40px, 5vw, 58px)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.03em" }}>
-              Často se nás <em style={{ fontFamily: "'Instrument Serif', serif", fontWeight: "normal", fontStyle: "italic", color: "#2563eb" }}>ptáte?</em>
-            </h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ background: "#1a1a1a" }} />
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-[60px]" style={{ alignItems: "start", fontFamily: "Manrope, sans-serif", maxWidth: "1280px", margin: "0 auto" }}>
-            {!isMobileViewport && (
-              <div style={{ width: "100%", height: "570px", overflow: "hidden", borderRadius: "10px" }}>
-                <ImageWithFallback
-                  src="https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F9c2ece810aa148b88d5fdc4f6340d995"
-                  alt="Často se nás ptáte"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            )}
-
-            <div style={{ width: "100%" }} className="md:col-span-1 col-span-1">
-              {faqItems.map((item, index) => (
-                <article
-                  key={index}
-                  style={{
-                    borderBottom: "1px solid #dbdad9",
-                  }}
-                >
-                  <button
-                    onClick={() => setActiveIndex((currentIndex) => (currentIndex === index ? null : index))}
-                    aria-expanded={activeIndex === index}
-                    aria-controls={`home-faq-answer-${index}`}
-                    style={{
-                      width: "100%",
-                      minHeight: "80px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: "20px",
-                      border: "none",
-                      background: "none",
-                      padding: "20px 0",
-                      cursor: "pointer",
-                      textAlign: "left",
-                    }}
-                  >
-                    <h3 style={{ margin: 0, color: "#0f172a", fontSize: "20px", lineHeight: "28px", fontWeight: 700, letterSpacing: "-0.03em", flex: 1 }}>
-                      {item.title}
-                    </h3>
-                    {/* Toggle */}
-                    <span
-                      style={{
-                        position: "relative",
-                        width: "12px",
-                        height: "12px",
-                        flex: "0 0 auto",
-                        display: "block",
-                      }}
-                    >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                        {activeIndex === index ? (
-                          <>
-                            <line x1="2" y1="12" x2="22" y2="12" strokeLinecap="round" />
-                          </>
-                        ) : (
-                          <>
-                            <line x1="12" y1="2" x2="12" y2="22" strokeLinecap="round" />
-                            <line x1="2" y1="12" x2="22" y2="12" strokeLinecap="round" />
-                          </>
-                        )}
-                      </svg>
-                    </span>
-                  </button>
-
-                  {activeIndex === index && (
-                    prefersReducedMotion ? (
-                      <div id={`home-faq-answer-${index}`} className="overflow-hidden">
-                        {typeof item.desc === "string" ? (
-                          <p style={{ width: "100%", margin: 0, paddingBottom: "30px", color: "#3d3d47", fontSize: "15px", lineHeight: 1.6, letterSpacing: "-0.02em" }}>
-                            {item.desc}
-                          </p>
-                        ) : (
-                          <div style={{ width: "100%", paddingBottom: "30px", color: "#526071", fontSize: "15px", lineHeight: 1.75, letterSpacing: "-0.02em", fontWeight: 500 }}>
-                            {item.desc}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <motion.div
-                        id={`home-faq-answer-${index}`}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        {typeof item.desc === "string" ? (
-                          <p style={{ width: "100%", margin: 0, paddingBottom: "30px", color: "#3d3d47", fontSize: "15px", lineHeight: 1.6, letterSpacing: "-0.02em" }}>
-                            {item.desc}
-                          </p>
-                        ) : (
-                          <div style={{ width: "100%", paddingBottom: "30px", color: "#526071", fontSize: "15px", lineHeight: 1.75, letterSpacing: "-0.02em", fontWeight: 500 }}>
-                            {item.desc}
-                          </div>
-                        )}
-                      </motion.div>
-                    )
-                  )}
-                </article>
-              ))}
+      </Reveal>
+      <Reveal from="right">
+        {faq.map(([q, a], i) => (
+          <div key={q} className="border-b border-[#dbdad9]">
+            <h3>
+              <button type="button" id={`faq-q-${i}`} aria-expanded={open === i} aria-controls={`faq-a-${i}`} onClick={() => setOpen(open === i ? -1 : i)} className={`flex min-h-20 w-full items-center justify-between gap-5 py-5 text-left text-[18px] font-bold tracking-[-0.03em] text-[#0f172a] md:text-[20px] ${focus}`}>
+                {q}
+                {open === i ? <MinusIcon className="h-4 w-4 shrink-0" aria-hidden="true" /> : <PlusIcon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+              </button>
+            </h3>
+            <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className={`grid transition-[grid-template-rows,opacity,visibility] duration-500 motion-reduce:transition-none ${open === i ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}>
+              <div className="overflow-hidden"><p className="pb-7 text-[15px] leading-relaxed text-[#3d3d47]">{a}</p></div>
             </div>
           </div>
-        </Reveal>
-      </div>
-    </section>
+        ))}
+      </Reveal>
+    </div>
   );
 }
 
-/* ───────── PRICING SECTION ───────── */
-const priceItems = [
-  { title: "1+kk", price: "od 5500 Kč", icon: "home" },
-  { title: "2+kk", price: "od 8500 Kč", icon: "home" },
-  { title: "3+kk / 3+1", price: "od 12000 Kč", icon: "home" },
-  { title: "4+kk a větší", price: "individuální kalkulace", icon: "home" },
-];
-
-function PricingSection() {
-  const isMobileViewport = useMobileViewport();
-
-  const getPriceIcon = (iconType: string) => {
-    return <HomeIcon className="w-10 h-10" />;
-  };
-
-  return (
-    <section className="relative py-16 md:py-22 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)" }}>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <Reveal>
-          <div className="text-center mb-16">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Cena</span>
-            <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(40px, 5vw, 58px)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.03em" }}>
-              Kolik stojí <em style={{ fontFamily: "'Instrument Serif', serif", fontWeight: "normal", fontStyle: "italic", color: "#2563eb" }}>malování?</em>
-            </h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ background: "#1a1a1a" }} />
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-[60px]" style={{ alignItems: "start", fontFamily: "Manrope, sans-serif", maxWidth: "1280px", margin: "0 auto" }}>
-            {!isMobileViewport && (
-              <div style={{ width: "100%", height: "570px", overflow: "hidden", borderRadius: "10px" }}>
-                <ImageWithFallback
-                  src="https://cdn.builder.io/api/v1/image/assets%2Fcb820ce0540248488dff0352bdbc18eb%2Fcba28610f57a4490a2d26303bb9db6f6"
-                  alt="Online kalkulačka ceny malování bytu a pokoje v Praze"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            )}
-
-            <div style={{ width: "100%", display: "flex", flexDirection: "column", minHeight: "auto", justifyContent: "space-between" }} className="md:h-[570px]">
-              <div>
-                <p style={{ fontSize: "16px", lineHeight: 1.72, color: "#3d3d47", fontWeight: 400, marginBottom: "30px" }}>
-                  Cena malování závisí na velikosti bytu, stavu zdí a rozsahu přípravných prací. Pro představu uvádíme orientační ceny běžných zakázek.
-                </p>
-
-                {priceItems.map((item, index) => (
-                  <article
-                    key={index}
-                    style={{
-                      borderBottom: "1px solid #dbdad9",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "100%",
-                        height: "80px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "20px",
-                        padding: "0",
-                        textAlign: "left",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: "20px", minWidth: 0, flex: 1 }}>
-                        <span style={{ width: "40px", height: "40px", flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "center", color: "#101014" }}>
-                          {getPriceIcon(item.icon)}
-                        </span>
-                        <div>
-                          <h3 style={{ margin: 0, color: "#101014", fontSize: "18px", lineHeight: "26px", fontWeight: 500, letterSpacing: "-0.2px" }}>
-                            {item.title}
-                          </h3>
-                        </div>
-                      </div>
-                      {/* Price */}
-                      <span style={{ fontSize: "16px", fontWeight: 500, color: "#2563eb", flex: "0 0 auto" }}>
-                        {item.price}
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <div style={{ textAlign: "center" }}>
-                <p style={{ fontSize: "16px", lineHeight: 1.6, color: "#3d3d47", marginBottom: "15px" }}>
-                  Přesnou cenu sami snadno spočítáte podle velikosti bytu a stavu zdí.
-                </p>
-                <Link to="/kalkulacka" className="inline-flex items-center gap-2 px-9 py-4 rounded-full text-white transition-all duration-300 hover:shadow-lg hover:shadow-accent/20" style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%)", fontSize: "15px", fontWeight: 700 }}>
-                  Spočítat cenu <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── DECORATIVE ART SECTION ───────── */
-const decoImages = [IMG.decoArt1, IMG.decoArt2, IMG.decoArt3, IMG.decoArt4];
-
-function DecorativeArtSection() {
-  const isMobileViewport = useMobileViewport();
-
-  if (isMobileViewport) {
-    return null;
-  }
-
-  return (
-    <section className="relative py-12 md:py-16 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)" }}>
-      <div className="absolute top-1/2 left-0 hidden md:block w-[500px] h-[400px] rounded-full blur-[200px] pointer-events-none" style={{ background: "var(--orb-navy)" }} />
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <Reveal>
-          <div className="text-center mb-10 -mt-5 md:-mt-6">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 600 }}>Nadstandard</span>
-            <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 700, lineHeight: 1.1 }}>
-              Dekorativní a umělecká{" "}
-              <em style={{ fontFamily: "'Instrument Serif', serif", fontWeight: "normal", fontStyle: "italic", color: "#2563eb" }}>úprava stěn</em>
-            </h2>
-            <p className="font-sans max-w-2xl mx-auto mt-4" style={{ fontSize: "15px", lineHeight: 1.72, color: "#3d3d47", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}>
-              Pokud nehledáte jen čistou výmalbu, umíme pro Vás navrhnout a zrealizovat i výraznější dekorativní řešení pro byty, domy, showroomy nebo reprezentativní prostory.
-            </p>
-            <Link to="/sluzby/dekorativni-sterky" className="group inline-flex items-center gap-2 mt-6 px-7 py-3 rounded-full text-white transition-all duration-300 hover:shadow-lg hover:shadow-accent/20" style={{ background: "linear-gradient(135deg, #2563eb, #4f46e5)", fontSize: "14px", fontWeight: 700, fontFamily: "'Manrope', var(--font-sans)" }}>
-              Chci vědět víc <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <div className="hidden md:grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mt-12">
-            {decoImages.map((img, i) => (
-              <div key={i} className="overflow-hidden rounded-xl">
-                <ImageWithFallback
-                  src={img}
-                  alt={`Dekorativní stěrka a umělecká úprava stěny ${i + 1}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  style={{ height: "clamp(260px, 32vw, 520px)" }}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── BEFORE / AFTER ───────── */
-/* ───────── TESTIMONIALS ───────── */
-const testimonials = [
-  { quote: "Profesionální přístup od začátku do konce. Precizně dodrželi termín a po sobě uklidili.", author: "Ing. Martin Krejčí", role: "Předseda SVJ, Praha 7", initials: "MK" },
-  { quote: "Hledali jsme spolehlivou firmu pro celou kancelář. Skvělá práce – rychle, čistě a za férovou cenu.", author: "Petra Novotná", role: "Office Manager, Tech startup", initials: "PN" },
-  { quote: "Dekorativní stěrka v obýváku předčila naše očekávání. Výsledek vypadá jako z designového časopisu.", author: "Tomáš a Lucie Dvořákovi", role: "Rezidenční klient, Praha 5", initials: "TD" },
-  { quote: "Spolupracujeme opakovaně. Vždy precizní práce, dodržení harmonogramu a perfektní komunikace.", author: "Jakub Horák", role: "Project Manager, Development s.r.o.", initials: "JH" },
-];
-
-function TestimonialsSection() {
-  return (
-    <section className="relative py-14 md:py-20 noise-overlay" style={{ background: "linear-gradient(180deg, #ffffff 0%, #f6f9ff 50%, #ffffff 100%)" }}>
-      <div className="absolute top-24 left-[12%] hidden md:block w-[360px] h-[240px] rounded-full blur-[140px] pointer-events-none" style={{ background: "rgba(37,99,235,0.10)" }} />
-      <div className="absolute bottom-12 right-[10%] hidden md:block w-[320px] h-[220px] rounded-full blur-[140px] pointer-events-none" style={{ background: "rgba(124,58,237,0.08)" }} />
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-        <Reveal>
-          <div className="text-center mb-10 -mt-6 md:-mt-8">
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-[0.18em] uppercase mb-4 block" style={{ fontSize: "12px", fontWeight: 700 }}>Reference</span>
-            <h2 className="font-[family-name:var(--font-display)] text-foreground" style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 700, lineHeight: 1.02, letterSpacing: "-0.045em" }}>
-              Co říkají <em style={{ fontFamily: "'Instrument Serif', serif", fontWeight: "normal", fontStyle: "italic", color: "#2563eb" }}>naši klienti</em>
-            </h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ background: "#1a1a1a" }} />
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] font-normal leading-7 text-[#4a4a4a]">
-              Lidé si nás objednávají hlavně proto, že dorazíme včas, pracujeme čistě a výsledek odpovídá tomu, co jsme slíbili.
-            </p>
-          </div>
-        </Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-          {testimonials.map((t, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <div className="p-6 md:p-7 rounded-lg h-full" style={{ background: "#ffffff", border: "1px solid rgba(15,23,42,0.08)" }}>
-                {/* Stars */}
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, j) => (
-                    <span key={j} style={{ fontSize: "18px", color: "#2563eb" }}>★</span>
-                  ))}
-                </div>
-                {/* Quote */}
-                <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#3d3d47", marginBottom: "20px" }}>
-                  {t.quote}
-                </p>
-                {/* Author */}
-                <div style={{ paddingTop: "16px", borderTop: "1px solid rgba(15,23,42,0.08)", display: "flex", alignItems: "center", gap: "12px" }}>
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "#e9ecf2" }}>
-                    <span style={{ fontFamily: "'Sora', sans-serif", fontSize: "12px", fontWeight: 700, color: "#0f172a" }}>{t.initials}</span>
-                  </div>
-                  <div>
-                    <div style={{ fontFamily: "'Sora', sans-serif", fontSize: "14px", fontWeight: 700, color: "#0f172a" }}>{t.author}</div>
-                    <div style={{ fontSize: "12px", color: "#7b8794" }}>{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+const card = "rounded-[16px] border border-[#0f172a]/8 bg-white shadow-[0_18px_50px_-34px_rgba(15,23,42,0.4)]";
 
 export default function HomePage() {
+  // Kulaté tlačítko se schová, dokud jsou vidět tlačítka v úvodu nebo v závěru, aby je nepřekrývalo.
+  const [ctaVisible, setCtaVisible] = useState(true);
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setCtaVisible(visible.size > 0);
+    });
+    document.querySelectorAll("[data-cta]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <>
-      <HeroSection />
-      <TrustSection />
-      <StatsSection />
-      <PricingSection />
-      <TestimonialsSection />
-      <HowItWorksSection />
-      <ServicePreview />
-      <WhyUsSection />
-      <DecorativeArtSection />
-    </>
+    <div className="overflow-x-clip bg-white pt-[88px] text-[#101014]" style={{ fontFamily: "'Manrope', var(--font-sans)" }}>
+      <div className="border-y border-[#101014]/8 text-[13px] text-[#52525b]">
+        <div className={`${wrap} flex min-h-11 items-center justify-between gap-4`}>
+          <ul className="flex gap-6">
+            <li>Praha a okolí</li>
+            <li className="hidden md:block">Víkendy po domluvě</li>
+            <li className="hidden lg:block">Po práci uklidíme</li>
+          </ul>
+          <p className="whitespace-nowrap">
+            <a href={`tel:${SITE.phoneE164}`} onClick={call("home_strip")} className={`inline-flex min-h-11 items-center font-semibold text-[#101014] ${focus}`}>{SITE.phoneDisplay}</a>
+            <span className="hidden sm:inline">, denně 7–22</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Úvod: nadpis stojí na prázdné stěně fotografie */}
+      <section className={`${wrap} pt-3 md:pt-5`} aria-labelledby="hero-title">
+        <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-[#f3ece4] shadow-[0_30px_70px_-40px_rgba(15,23,42,0.45)] lg:block lg:aspect-[16/9] lg:max-h-[calc(100svh-180px)] lg:min-h-[580px] lg:w-full">
+          <HeroPhotos />
+          <div className="pointer-events-none relative p-6 text-center md:p-10 [&_a]:pointer-events-auto lg:flex lg:h-full lg:w-[52%] lg:flex-col lg:justify-center lg:p-8 lg:pr-0 lg:text-left xl:p-14 xl:pr-0">
+            <h1 id="hero-title" className={`${display} text-[31px] font-bold leading-[1.08] tracking-[-0.04em] md:text-[56px] lg:text-[42px] xl:text-[64px]`}>
+              <span style={{ animationDelay: "50ms" }} className="hero-rise mb-5 block text-[11px] font-semibold uppercase leading-normal tracking-[0.16em] text-[#1d4ed8] md:text-[12px]">Malování bytů a domů v Praze</span>{" "}
+              <span className="hero-paint" style={{ animationDelay: "150ms" }}>Vymalováno čistě.</span>{" "}
+              <span className={`hero-paint ${serif} mt-1 text-[1.12em] text-[#2563eb]`} style={{ animationDelay: "500ms" }}>Často za jediný den.</span>
+            </h1>
+            <p style={{ animationDelay: "950ms" }} className="hero-rise mx-auto mt-5 max-w-[34ch] text-[17px] leading-relaxed text-[#3f3f46] lg:mx-0 lg:max-w-[29ch] xl:max-w-[36ch]">
+              Byty, domy a společné prostory v Praze. Zakryjeme nábytek, opravíme drobnosti a uklidíme po sobě.
+            </p>
+            <div data-cta style={{ animationDelay: "1100ms" }} className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <Link to="/kalkulacka" className={primary}>Spočítat cenu</Link>
+              <a href={`tel:${SITE.phoneE164}`} onClick={call("home_hero")} className={secondary}><PhoneIcon className="h-4 w-4" aria-hidden="true" />Zavolat</a>
+            </div>
+          </div>
+        </div>
+        <dl className="grid grid-cols-2 gap-y-8 pt-9 text-center md:grid-cols-4 md:pt-14">
+          {([[30, "+", "let zkušeností"], [1000, "+", "hotových zakázek"], [98, " %", "spokojených klientů"], [24, " h", "do odpovědi na poptávku"]] as const).map(([to, suffix, label]) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="mt-2 text-[14px] text-[#52525b]">{label}</dt>
+              <dd className={`${display} text-[clamp(40px,6vw,76px)] leading-none tracking-[-0.04em] text-[#2563eb]`}><CountUp to={to} suffix={suffix} /></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <Band labelledBy="why-title">
+        <SectionHead id="why-title" label="Proč my" title="Proč si nás lidé" accent="objednávají" />
+        <ul className="grid gap-6 md:grid-cols-3">
+          {reasons.map((r, i) => {
+            const Icon = reasonIcons[i];
+            return (
+              <li key={r.title}>
+                <Reveal delay={i * 120} className="h-full">
+                  <div className={`${card} group h-full p-7 text-center transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-30px_rgba(37,99,235,0.45)] motion-reduce:transition-none md:p-10`}>
+                    <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#eef4ff] text-[#2563eb] transition-colors group-hover:bg-[#2563eb] group-hover:text-white"><Icon className="h-7 w-7" aria-hidden="true" /></span>
+                    <h3 className={`${display} text-[22px] font-semibold tracking-[-0.02em] text-balance`}>{r.title}</h3>
+                    <p className="mt-4 text-[15px] leading-relaxed text-[#3d3d47]">{r.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+      </Band>
+
+      <Band tint labelledBy="services-title">
+        <SectionHead id="services-title" label="Služby" title="Co pro vás" accent="můžeme udělat" />
+        <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+          {services.map((s, i) => (
+            <li key={s.slug}>
+              <Reveal delay={(i % 2) * 140} className="h-full">
+                <Link to={`/sluzby/${s.slug}`} className={`group flex h-full flex-col gap-6 rounded-[16px] bg-[#e9ecf2] p-4 transition-shadow duration-300 hover:shadow-[0_28px_60px_-30px_rgba(15,23,42,0.5)] sm:p-6 xl:flex-row xl:gap-8 ${focus}`}>
+                  <div className="relative aspect-[4/3] shrink-0 overflow-hidden rounded-[12px] xl:aspect-auto xl:min-h-[340px] xl:w-[260px]">
+                    <Image src={s.image} alt="" fill sizes="(min-width: 1280px) 260px, (min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col items-start">
+                    <span className="rounded-full bg-[#2563eb] px-3 py-1.5 text-[12px] font-semibold text-white">{s.tag}</span>
+                    <h3 className="mt-4 text-[26px] font-semibold leading-[1.12] tracking-[-0.03em]">{s.title}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#3d3d47]">{s.desc}</p>
+                    <ul className="mt-4 space-y-1.5 text-[14px]">
+                      {details[s.slug].map((d) => (
+                        <li key={d} className="flex gap-2"><span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563eb]" />{d}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-3 pt-5">
+                      <span className="text-[17px] font-semibold">{s.price}</span>
+                      <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#334155] px-5 text-[14px] font-semibold text-white transition-colors group-hover:bg-[#2563eb]">Více info <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band labelledBy="projects-title">
+        <SectionHead id="projects-title" label="Realizace" title="Zakázky s cenou a" accent="dobou trvání" lead="Ať si uděláte představu, kolik to stálo a jak dlouho to trvalo." />
+        <Projects />
+      </Band>
+
+      <Band tint labelledBy="price-title">
+        <SectionHead id="price-title" label="Cena" title="Kolik stojí" accent="malování?" />
+        <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
+          <Reveal from="left" className="h-full">
+            <div className="relative aspect-[4/3] h-full w-full overflow-hidden rounded-[12px] lg:aspect-auto lg:min-h-[560px]">
+              <Image src={pricePhoto} alt="Výpočet ceny malování na kalkulačce" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <div className="flex flex-col">
+            <p className="text-[16px] leading-relaxed text-[#3d3d47]">Cena malování závisí na velikosti bytu, stavu zdí a rozsahu přípravných prací. Pro představu uvádíme orientační ceny běžných zakázek.</p>
+            <dl className="mt-6">
+              {flatPrices.map(([size, price], i) => (
+                <div key={size} className="border-b border-[#dbdad9]">
+                  <Reveal from="right" delay={i * 110} className="flex min-h-20 items-center justify-between gap-4 py-4">
+                    <dt className="flex items-center gap-4 text-[18px] font-medium"><HomeIcon className="h-9 w-9 shrink-0" aria-hidden="true" />{size}</dt>
+                    <dd className="text-right text-[18px] font-semibold text-[#2563eb] md:text-[22px]">{price}</dd>
+                  </Reveal>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 text-center">
+              <p className="mb-4 text-[16px] text-[#3d3d47]">Přesnou cenu si spočítáte podle velikosti bytu a stavu zdí.</p>
+              <Link to="/kalkulacka" className={primary}>Spočítat cenu <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
+        <div className="mt-12 md:mt-16">
+          <Reveal>
+            <h3 className={`${display} mb-8 text-center text-[28px] font-bold tracking-[-0.03em] md:text-[36px]`}>Vyzkoušejte si to <em className={`${serif} text-[#2563eb]`}>hned</em></h3>
+            <div className="rounded-[24px] shadow-[0_30px_70px_-35px_rgba(15,23,42,0.45)]"><Estimator /></div>
+          </Reveal>
+        </div>
+      </Band>
+
+      <Band labelledBy="steps-title">
+        <SectionHead id="steps-title" label="Proces" title="Jak to" accent="funguje?" />
+        <ol className="flex flex-wrap justify-center gap-6">
+          {steps.map((s, i) => (
+            <li key={s.title} className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+              <Reveal delay={(i % 3) * 130} className="h-full">
+                <div className="group flex h-full flex-col overflow-hidden rounded-[16px] bg-[#0a0f19] text-center text-white shadow-[0_20px_44px_-20px_rgba(0,0,0,0.6)]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image src={stepImages[i]} alt="" fill sizes="(min-width: 1024px) 440px, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.03em] text-balance">{s.title}</h3>
+                    <p className="mt-4 flex-1 text-[14px] leading-relaxed text-slate-300">{s.text}</p>
+                    <p className="mt-5 border-t border-white/15 pt-4 text-[14px]"><strong className="font-semibold text-[#8fb4ff]">Od vás:</strong> {s.you}</p>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </Band>
+
+      <Band tint labelledBy="compare-title">
+        <SectionHead id="compare-title" label="Proměny" title="Před" accent="a po" lead="Vyberte zakázku a posuňte dělicí čáru." />
+        <Reveal><Compare /></Reveal>
+      </Band>
+
+      <section className="bg-[#101014] py-12 text-white md:py-20" aria-labelledby="decor-title">
+        <div className={wrap}>
+          <SectionHead dark id="decor-title" label="Nadstandard" title="Dekorativní a umělecká" accent="úprava stěn" lead="Když nechcete jen čistou výmalbu. Navrhneme a zrealizujeme výraznější řešení pro byty, domy, showroomy i reprezentativní prostory. Od 850 Kč/m²." />
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {decor.map((src, i) => (
+              <li key={src}>
+                <Reveal delay={i * 100}>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[16px] lg:aspect-[3/5]">
+                    <Image src={src} alt={`Ukázka dekorativní úpravy stěny ${i + 1}`} fill sizes="(min-width: 768px) 340px, 50vw" className="object-cover transition-transform duration-700 hover:scale-[1.05] motion-reduce:transition-none" />
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <dl className="mt-10 flex flex-wrap justify-center gap-4">
+            {techniques.map(([name, text], i) => (
+              <div key={name} className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]">
+                <Reveal delay={(i % 3) * 100} className="h-full">
+                  <div className="h-full rounded-[16px] border border-white/15 bg-white/[0.04] p-6 text-center">
+                    <dt className={`${display} text-[18px] font-semibold`}>{name}</dt>
+                    <dd className="mt-2 text-[14px] leading-relaxed text-white/75">{text}</dd>
+                  </div>
+                </Reveal>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 text-center"><Link to="/sluzby/dekorativni-sterky" className={primary}>Chci vědět víc</Link></div>
+        </div>
+      </section>
+
+      <Band labelledBy="team-title">
+        <SectionHead id="team-title" label="Náš tým" title="Kdo k vám" accent="přijde" lead="Rodinná firma: Marek, jeho synové Albert a Vincent a blízcí přátelé Lenka a Pavel." />
+        <ul className="grid grid-cols-2 gap-4 text-center sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+          {team.map(([file, name, role], i) => (
+            <li key={file}>
+              <Reveal delay={i * 90}>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-[16px] bg-[#f5f6f8]">
+                  <Image src={`/optimized-safe/team/${file}.webp`} alt="" fill sizes="(min-width: 1024px) 260px, 50vw" className="object-cover" />
+                </div>
+                <p className={`${display} mt-4 text-[18px] font-semibold`}>{name}</p>
+                <p className="text-[14px] text-[#52525b]">{role}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        <ol className="mt-14 grid gap-x-5 gap-y-8 text-center sm:grid-cols-2 lg:grid-cols-6">
+          {history.map(([year, text], i) => (
+            <li key={year}>
+              <Reveal from="left" delay={i * 100} className="border-t-2 border-[#101014] pt-4">
+                <p className={`${display} text-[28px] tracking-[-0.03em] text-[#2563eb]`}>{year}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#52525b]">{text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10 text-center"><Link to="/o-nas" className={secondary}>Víc o nás</Link></div>
+      </Band>
+
+      <Band tint labelledBy="reviews-title">
+        <SectionHead id="reviews-title" label="Reference" title="Co říkají" accent="naši klienti" lead="Lidé si nás objednávají hlavně proto, že dorazíme včas, pracujeme čistě a výsledek odpovídá tomu, co jsme slíbili." />
+        <ul className="grid gap-6 md:grid-cols-2">
+          {reviews.map((r, i) => (
+            <li key={r.name}>
+              <Reveal from={i % 2 ? "right" : "left"} className="h-full">
+                <figure className={`${card} flex h-full flex-col justify-between gap-6 p-7 md:p-9`}>
+                  <div>
+                    <p className="mb-4 text-[18px] tracking-[0.2em] text-[#2563eb]" role="img" aria-label="Hodnocení 5 z 5">★★★★★</p>
+                    <blockquote className="text-[18px] leading-relaxed text-[#27272a]">„{r.text}“</blockquote>
+                  </div>
+                  <figcaption className="flex items-center gap-3 border-t border-[#0f172a]/8 pt-5 text-[13px] text-[#52525b]">
+                    <span aria-hidden="true" className={`${display} flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e9ecf2] text-[13px] font-bold text-[#0f172a]`}>{r.name.replace("Ing. ", "").split(" ").filter((w) => w.length > 1).slice(0, 2).map((w) => w[0]).join("")}</span>
+                    <span><strong className={`${display} block text-[14px] text-[#101014]`}>{r.name}</strong>{r.role}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band id="faq" labelledBy="faq-title">
+        <SectionHead id="faq-title" label="Otázky & odpovědi" title="Často se nás" accent="ptáte?" />
+        <Faq />
+      </Band>
+
+      <section className={`${wrap} pb-12 pt-6`} aria-labelledby="cta-title">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#0f172a_0%,#1e3a8a_60%,#2563eb_130%)] px-6 py-14 text-center text-white md:px-14 md:py-24">
+            <h2 id="cta-title" className={`${display} mx-auto max-w-[18ch] text-[clamp(34px,5vw,60px)] font-bold leading-[1.08] tracking-[-0.04em] text-balance`}>Pošlete nám, co chcete <em className={`${serif} text-[#bfd3ff]`}>vymalovat</em></h2>
+            <p className="mx-auto mt-5 max-w-[46ch] text-[16px] leading-relaxed text-white/80">Ozveme se obvykle do 24 hodin a domluvíme termín.</p>
+            <div data-cta className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link to="/kalkulacka" className={primary}>Spočítat cenu</Link>
+              <a href={`tel:${SITE.phoneE164}`} onClick={call("home_footer_cta")} className={secondary}>{SITE.phoneDisplay}</a>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className={`${wrap} pb-16`} aria-label="Kontaktní údaje">
+        <dl className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Telefon", SITE.phoneDisplay, `tel:${SITE.phoneE164}`],
+            ["E-mail", SITE.email, `mailto:${SITE.email}`],
+            ["Pracovní doba", "Po–Ne 7:00–22:00", ""],
+            ["Kde působíme", "Praha, Praha-západ a Praha-východ", ""],
+          ].map(([k, v, href]) => (
+            <div key={k} className="border-t border-[#101014]/10 pt-4">
+              <dt className="text-[14px] text-[#52525b]">{k}</dt>
+              <dd className="text-[17px] font-semibold break-words">{href ? <a href={href} className={`inline-flex min-h-11 items-center ${focus}`}>{v}</a> : v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {!ctaVisible && <Link to="/kalkulacka" aria-label="Spočítat cenu v kalkulačce" className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#101014] text-white shadow-lg ${focus}`}>
+        <CalculatorIcon className="h-6 w-6" aria-hidden="true" />
+      </Link>}
+    </div>
   );
 }

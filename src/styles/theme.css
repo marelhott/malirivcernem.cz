@@ -360,14 +360,14 @@
   pointer-events: none;
 }
 
-/* Návrh úvodní stránky: nájezd úvodního nadpisu */
+/* Úvodní stránka: nájezd úvodního nadpisu */
 @media (prefers-reduced-motion: no-preference) {
-  .proposal-paint { display: block; text-wrap: balance; animation: proposal-paint 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .proposal-rise { animation: proposal-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-paint { display: block; text-wrap: balance; animation: hero-paint 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-rise { animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
-@keyframes proposal-paint {
+@keyframes hero-paint {
   from { translate: -56px 0; opacity: 0; clip-path: inset(-20% 100% -20% 0); }
   30% { opacity: 1; }
   to { translate: 0 0; opacity: 1; clip-path: inset(-20% -5% -20% 0); }
 }
-@keyframes proposal-rise { from { translate: 0 24px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes hero-rise { from { translate: 0 24px; opacity: 0; } to { translate: 0 0; opacity: 1; } }

@@ -1,3 +1,4 @@
+import { SectionHead } from "../design/design";
 import { useState, useRef, useMemo } from "react";
 import React from "react";
 import { motion, useInView } from "motion/react";
@@ -111,16 +112,10 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="relative pt-32 pb-20 noise-overlay overflow-hidden" style={{ background: "linear-gradient(160deg, #ffffff 0%, #f4f8ff 50%, #ffffff 100%)" }}>
+      <section className="relative pt-32 pb-6 noise-overlay overflow-hidden" style={{ background: "linear-gradient(160deg, #ffffff 0%, #f4f8ff 50%, #ffffff 100%)" }}>
         <div className="absolute w-[600px] h-[600px] -top-[200px] -right-[100px] rounded-full blur-[200px] pointer-events-none z-[2]" style={{ background: "rgba(37,99,235,0.10)" }} />
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-6 block" style={{ fontSize: "12px", fontWeight: 600 }}>Kontakt</span>
-            <h1 className="text-foreground mb-6" style={heroTitleStyle}>
-              Ozvěte se <span style={heroAccentStyle}>nám</span>
-            </h1>
-            <p className="font-sans max-w-xl" style={{ fontSize: "16px", lineHeight: 1.75, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>Máte dotaz, chcete nezávaznou nabídku nebo se prostě jen potřebujete poradit? Pomáháme s malováním bytů, pokojů, kanceláří, SVJ i dekorativních stěrek v Praze a okolí.</p>
-          </motion.div>
+          <SectionHead h1 id="page-title" label="Kontakt" title="Ozvěte se" accent="nám" lead={<>Máte dotaz, chcete nezávaznou nabídku nebo se prostě jen potřebujete poradit? Pomáháme s malováním bytů, pokojů, kanceláří, SVJ i dekorativních stěrek v Praze a okolí.</>} />
         </div>
       </section>
 

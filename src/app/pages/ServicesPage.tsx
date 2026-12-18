@@ -1,3 +1,4 @@
+import { SectionHead } from "../design/design";
 import React, { useRef } from "react";
 import { Link } from "react-router";
 import { motion, useInView } from "motion/react";
@@ -259,7 +260,7 @@ export default function ServicesPage() {
     <>
       {/* ── HERO ── */}
       <section
-        className="relative pt-32 pb-20 noise-overlay overflow-hidden"
+        className="relative pt-32 pb-6 noise-overlay overflow-hidden"
         style={{
           background:
             "linear-gradient(160deg, #ffffff 0%, #f4f8ff 46%, #ffffff 100%)",
@@ -275,42 +276,15 @@ export default function ServicesPage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span
-              className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-6 block"
-              style={{ fontSize: "12px", fontWeight: 600 }}
-            >
-              Naše služby
-            </span>
-            <h1
-              className="text-[#09090b] mb-6"
-              style={heroTitleStyle}
-            >
-              Vyberte si službu
-              <br />
-              <span style={heroAccentStyle}>
-                podle typu zakázky
-              </span>
-            </h1>
-            <p
-              className="font-sans max-w-xl"
-              style={{ fontSize: "16px", lineHeight: 1.75, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}
-            >
-              Ať řešíte běžné malování bytu, přípravu nemovitosti před prodejem,
+          <SectionHead h1 id="page-title" label="Naše služby" title="Vyberte si službu" accent="podle typu zakázky" lead={<>Ať řešíte běžné malování bytu, přípravu nemovitosti před prodejem,
               kanceláře nebo společné prostory domu, tady rychle poznáte, co je
-              pro vás nejvhodnější a s jakou cenou zhruba počítat.
-            </p>
-          </motion.div>
+              pro vás nejvhodnější a s jakou cenou zhruba počítat.</>} />
         </div>
       </section>
 
       {/* ── SERVICES LIST ── */}
       <section
-        className="relative py-20 noise-overlay"
+        className="relative py-12 md:py-20 noise-overlay"
         style={{
           background:
             "linear-gradient(180deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%)",
@@ -532,26 +506,7 @@ export default function ServicesPage() {
       >
         <div className="max-w-[1000px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <div className="text-center mb-10">
-              <span
-                className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-4 block"
-                style={{ fontSize: "12px", fontWeight: 600 }}
-              >
-                FAQ
-              </span>
-              <h2
-                className="text-foreground"
-                style={sectionTitleStyle}
-              >
-                Časté dotazy ke službám
-              </h2>
-              <p
-                className="mx-auto mt-4 max-w-2xl font-sans text-slate-600"
-                style={{ fontSize: "15px", lineHeight: 1.75, fontWeight: 500 }}
-              >
-                To hlavní, co lidé řeší ještě před odesláním poptávky nebo před prvním telefonátem.
-              </p>
-            </div>
+            <SectionHead id="services-faq" label="FAQ" title="Časté dotazy" accent="ke službám" lead="To hlavní, co lidé řeší ještě před odesláním poptávky nebo před prvním telefonátem." />
           </Reveal>
           <div className="grid gap-4">
             {faqItems.map((item, i) => (

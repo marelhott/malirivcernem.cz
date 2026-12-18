@@ -5,13 +5,14 @@ export const display = "font-[family-name:var(--font-display)]";
 export const serif = "font-[family-name:var(--font-serif)] font-normal italic tracking-normal";
 
 /** Jednotná hlavička sekce: štítek, velký nadpis se serifovým zvýrazněním, linka a případný úvod. */
-export function SectionHead({ id, label, title, accent, lead, dark = false }: { id: string; label: string; title: string; accent: string; lead?: ReactNode; dark?: boolean }) {
+export function SectionHead({ id, label, title, accent, lead, dark = false, h1 = false }: { h1?: boolean; id: string; label: string; title: string; accent: string; lead?: ReactNode; dark?: boolean }) {
+  const H = h1 ? "h1" : "h2";
   return (
     <Reveal className="mb-10 text-center md:mb-16">
       <p className={`${display} mb-4 text-[12px] font-semibold uppercase tracking-[0.18em] ${dark ? "text-[#8fb4ff]" : "text-[#2563eb]"}`}>{label}</p>
-      <h2 id={id} className={`${display} mx-auto max-w-[20ch] text-[clamp(34px,5vw,60px)] font-bold leading-[1.06] tracking-[-0.04em] text-balance`}>
+      <H id={id} className={`${display} mx-auto max-w-[20ch] text-[clamp(34px,5vw,60px)] font-bold leading-[1.06] tracking-[-0.04em] text-balance`}>
         {title} <em className={`${serif} text-[1.08em] ${dark ? "text-[#8fb4ff]" : "text-[#2563eb]"}`}>{accent}</em>
-      </h2>
+      </H>
       <span aria-hidden="true" className={`mx-auto mt-5 block h-1 w-16 rounded-full ${dark ? "bg-white" : "bg-[#1a1a1a]"}`} />
       {lead && <p className={`mx-auto mt-5 max-w-[60ch] text-[16px] leading-relaxed ${dark ? "text-white/75" : "text-[#3d3d47]"}`}>{lead}</p>}
     </Reveal>

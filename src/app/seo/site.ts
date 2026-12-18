@@ -296,21 +296,20 @@ function articleSchema(title: string, description: string, path: string, image: 
 }
 
 function homeSeo(): SeoPayload {
+  // Musí odpovídat otázkám viditelným na úvodní stránce.
   const homeFaq = [
     {
-      question: "Kolik stojí malování bytu v Praze?",
+      question: "Musím před malováním vystěhovat nábytek?",
       answer:
-        "Cena malování bytu v Praze závisí na velikosti prostoru, stavu zdí, výšce stropu a doplňkových službách. Orientační cenu si můžete spočítat v online kalkulačce.",
+        "Nábytek většinou přesuneme doprostřed místnosti a vše pečlivě zakryjeme. Prosíme ale, aby před naším příjezdem byly z polic, skříněk a stěn uklizené osobní věci a dekorace.",
     },
     {
-      question: "Děláte i malování kanceláří a společných prostor domu?",
-      answer:
-        "Ano. Realizujeme malování kanceláří, komerčních prostor, restaurací, penzionů i společných prostor bytových domů a SVJ v Praze a okolí.",
+      question: "Jak dlouho trvá výmalba bytu?",
+      answer: "Většinu bytů zvládneme vymalovat během jednoho až dvou dnů. Záleží na rozsahu zakázky.",
     },
     {
-      question: "Zajišťujete i zakrytí, opravy zdí a úklid po malování?",
-      answer:
-        "Ano, podle rozsahu zakázky zajistíme zakrytí nábytku a podlah, opravy zdí, přípravu povrchů i finální úklid po malování.",
+      question: "Jak rychle můžete nastoupit na zakázku?",
+      answer: "Termín závisí na aktuální vytíženosti, ale často dokážeme nabídnout i expresní termín.",
     },
   ];
 
@@ -569,10 +568,6 @@ function portfolioDetailSeo(pathname: string): SeoPayload | null {
 
 export function resolveSeo(pathname: string): SeoPayload {
   if (pathname === "/") return homeSeo();
-  // Interní návrh nové úvodní stránky – neindexovat.
-  if (pathname === "/navrh") {
-    return { ...homeSeo(), title: "Návrh úvodní stránky | Malíři v černém", path: "/navrh", noindex: true, jsonLd: [] };
-  }
   const servicePage = servicePageSeo(pathname);
   if (servicePage) return servicePage;
   const portfolioPage = portfolioDetailSeo(pathname);

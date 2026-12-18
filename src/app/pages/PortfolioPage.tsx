@@ -1,3 +1,4 @@
+import { SectionHead } from "../design/design";
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Link } from "react-router";
@@ -121,36 +122,9 @@ export default function PortfolioPage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span
-              className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase mb-6 block"
-              style={{ fontSize: "12px", fontWeight: 600 }}
-            >
-              Portfolio
-            </span>
-            <h1
-              className="text-[#09090b] mb-6"
-              style={heroTitleStyle}
-            >
-              Vyberte si reference
-              <br />
-              <span style={heroAccentStyle}>
-                podle typu zakázky
-              </span>
-            </h1>
-            <p
-              className="font-sans max-w-xl mb-12"
-              style={{ fontSize: "16px", lineHeight: 1.75, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}
-            >
-              Projděte si skutečné realizace podle typu prostoru, lokality a
+          <SectionHead h1 id="page-title" label="Portfolio" title="Vyberte si reference" accent="podle typu zakázky" lead={<>Projděte si skutečné realizace podle typu prostoru, lokality a
               rozsahu. Rychle si uděláte představu, jak podobná zakázka může
-              vypadat časově, cenově i výsledkem.
-            </p>
-          </motion.div>
+              vypadat časově, cenově i výsledkem.</>} />
 
         </div>
       </section>
@@ -164,22 +138,7 @@ export default function PortfolioPage() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <div className="mb-8 flex items-end justify-between gap-6">
-              <div>
-                <span className="mb-3 inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">
-                  Výběr realizací
-                </span>
-                <h2
-                  style={{
-                    ...compactSectionTitleStyle,
-                    fontSize: "clamp(21px, 2.1vw, 33px)",
-                    lineHeight: 1.04,
-                  }}
-                >
-                  Tři typy zakázek, podle kterých se lidé rozhodují nejčastěji
-                </h2>
-              </div>
-            </div>
+            <SectionHead id="pf-featured" label="Výběr realizací" title="Tři typy zakázek, podle kterých se" accent="lidé rozhodují" />
           </Reveal>
 
           <div className="grid gap-5 lg:grid-cols-3">
@@ -245,20 +204,7 @@ export default function PortfolioPage() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <div className="mb-8 flex items-end justify-between gap-6">
-              <div>
-                <span className="mb-3 inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">
-                  Všechny reference
-                </span>
-                <h2 style={sectionTitleStyle}>
-                  Kompletní přehled realizací
-                </h2>
-              </div>
-              <div className="hidden text-right md:block">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Počet referencí</div>
-                <div className="mt-1 text-[30px] font-bold tracking-[-0.04em] text-slate-900">{filtered.length}</div>
-              </div>
-            </div>
+            <SectionHead id="pf-all" label="Všechny reference" title="Kompletní přehled" accent="realizací" lead={<>Počet referencí: {filtered.length}</>} />
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedProjects.map((project, index) => (
@@ -421,14 +367,7 @@ export default function PortfolioPage() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <div className="mb-8 text-center">
-              <span className="mb-3 inline-flex rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">
-                V číslech
-              </span>
-              <h2 style={{ ...sectionTitleStyle, fontSize: "clamp(24px, 3.4vw, 36px)", lineHeight: 1.05 }}>
-                Co se opakuje napříč našimi realizacemi
-              </h2>
-            </div>
+            <SectionHead id="pf-numbers" label="V číslech" title="Co se opakuje napříč našimi" accent="realizacemi" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { value: "1 200+", label: "Dokončených projektů" },

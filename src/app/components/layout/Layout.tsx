@@ -6,7 +6,6 @@ import {
   Bars3Icon, XMarkIcon, ArrowTopRightOnSquareIcon, PhoneIcon, EnvelopeIcon, MapPinIcon,
   ClockIcon, ChevronRightIcon
 } from "@heroicons/react/24/outline";
-import { Instagram, Facebook, Linkedin } from "lucide-react";
 import { SITE } from "../../seo/site";
 import { trackConversion } from "@/lib/analytics";
 
@@ -265,13 +264,6 @@ function Footer() {
             <p className="opacity-40 font-sans mb-6" style={{ fontSize: "14px", lineHeight: 1.7 }}>
               Malování bytů, pokojů, kanceláří a dekorativních stěrek v Praze a okolí. Precizní realizace, čistá práce a férová komunikace.
             </p>
-            <div className="flex gap-3">
-              {[Instagram, Facebook, Linkedin].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-                  <Icon size={14} className="opacity-60" />
-                </a>
-              ))}
-            </div>
           </div>
 
           <div>

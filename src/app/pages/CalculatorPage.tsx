@@ -1,3 +1,4 @@
+import { SectionHead } from "../design/design";
 import { ComponentType, SVGProps, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, useInView, AnimatePresence } from "motion/react";
 import {
@@ -410,28 +411,19 @@ export default function CalculatorPage() {
     <>
       {/* ─── HERO ─── */}
       <section
-        className="relative pt-32 pb-12 noise-overlay overflow-hidden"
+        className="relative pt-32 pb-6 noise-overlay overflow-hidden"
         style={{ background: "linear-gradient(160deg, var(--s1) 0%, var(--s3) 40%, var(--s1) 100%)" }}
       >
         <div className="absolute w-[600px] h-[600px] -top-[200px] left-1/3 rounded-full blur-[200px] pointer-events-none" style={{ background: "var(--orb-accent)" }} />
         <div className="absolute w-[400px] h-[400px] bottom-0 -right-[100px] rounded-full blur-[150px] pointer-events-none" style={{ background: "var(--orb-navy)" }} />
 
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="max-w-5xl">
-              <div className="mb-6">
-                <h1 className="text-foreground" style={{ ...heroTitleStyle, fontSize: "clamp(32px, 4vw, 56px)" }}>
-                Kalkulačka <span style={{ color: "#2563eb", fontWeight: 400 }}>|</span> <span style={heroAccentStyle}>Poptávka</span>
-                </h1>
-              </div>
-            </div>
-            <p className="font-sans max-w-4xl" style={{ fontSize: "16px", lineHeight: 1.7, color: "rgba(74, 74, 74, 1)" }}>
-              Online kalkulačka malování v Praze slouží pro rychlé orientační nacenění malování bytu, pokoje, kanceláře nebo společných prostor domu.
-            </p>
-            <p className="text-foreground/30 font-sans max-w-4xl mt-3 italic" style={{ fontSize: "13px", lineHeight: 1.6 }}>
+          <div>
+            <SectionHead h1 id="page-title" label="Online kalkulačka" title="Kalkulačka a" accent="poptávka" lead="Online kalkulačka malování v Praze slouží pro rychlé orientační nacenění malování bytu, pokoje, kanceláře nebo společných prostor domu." />
+            <p className="mx-auto max-w-3xl text-center font-sans text-[#52525b]" style={{ fontSize: "13px", lineHeight: 1.6 }}>
               Ceny jsou přibližné. Přesnou cenu upřesníme vždy až osobně na místě. Pokud jste s orientační cenou spokojeni, vyplňte prosím povinné údaje a klikněte na odeslat. Ozveme se vám nejpozději do 24 hodin a domluvíme podrobnosti.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
