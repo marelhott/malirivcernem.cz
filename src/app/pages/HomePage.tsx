@@ -171,7 +171,7 @@ export default function HomePage() {
         <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-[#f3ece4] shadow-[0_30px_70px_-40px_rgba(15,23,42,0.45)] lg:block lg:aspect-[16/9] lg:max-h-[calc(100svh-180px)] lg:min-h-[580px] lg:w-full">
           <HeroPhotos />
           <div className="pointer-events-none relative p-6 text-center md:p-10 [&_a]:pointer-events-auto lg:flex lg:h-full lg:w-[52%] lg:flex-col lg:justify-center lg:p-8 lg:pr-0 lg:text-left xl:p-14 xl:pr-0">
-            <h1 id="hero-title" className={`${display} text-[31px] font-bold leading-[1.08] tracking-[-0.04em] md:text-[56px] lg:text-[42px] xl:text-[64px]`}>
+            <h1 id="hero-title" className={`${display} text-[31px] font-bold leading-[1.08] tracking-[-0.04em] md:text-[56px] lg:text-[40px] xl:text-[54px]`}>
               <span style={{ animationDelay: "50ms" }} className="hero-rise mb-5 block text-[11px] font-semibold uppercase leading-normal tracking-[0.16em] text-[#1d4ed8] md:text-[12px]">Malování bytů a domů v Praze</span>{" "}
               <span className="hero-paint" style={{ animationDelay: "150ms" }}>Vymalováno čistě.</span>{" "}
               <span className={`hero-paint ${serif} mt-1 text-[1.12em] text-[#2563eb]`} style={{ animationDelay: "500ms" }}>Často za jediný den.</span>
