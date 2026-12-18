@@ -318,7 +318,7 @@ export default function PortfolioPage() {
                             className="text-foreground/30 block font-sans"
                             style={{ fontSize: "10px" }}
                           >
-                            CENA
+                            DLE KALKULAČKY
                           </span>
                           <span
                             className="text-accent font-[family-name:var(--font-display)]"

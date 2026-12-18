@@ -37,7 +37,7 @@ export const serviceDetails: ServiceDetail[] = [
       { step: "Realizace", desc: "Precizní provedení v dohodnutém termínu" },
       { step: "Předání", desc: "Kontrola, úklid a spokojenost" },
     ],
-    priceHint: "Od 85 Kč/m² — závisí na stavu povrchů a typu barvy",
+    priceHint: "Od 85 Kč/m² stěn — závisí na stavu povrchů a typu barvy",
     cta: "Poptat malování bytu",
   },
   {
@@ -61,7 +61,7 @@ export const serviceDetails: ServiceDetail[] = [
       { step: "Realizace", desc: "Efektivní provedení v dohodnutém okně" },
       { step: "Kontrola", desc: "Inspekce a dokumentace kvality" },
     ],
-    priceHint: "Od 75 Kč/m² — zvýhodněné ceny pro větší plochy",
+    priceHint: "Od 85 Kč/m² stěn — zvýhodněné ceny pro větší plochy",
     cta: "Poptat malování kanceláří",
   },
   {
