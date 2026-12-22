@@ -173,7 +173,7 @@ export default function ContactPage() {
                         </div>
                         <div>
                           <label htmlFor="contact-email" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>E-mail *</label>
-                          <input id="contact-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="vas@email.cz" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputClass} style={inputStyle} />
+                          <input id="contact-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder={tr("vas@email.cz")} value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputClass} style={inputStyle} />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">

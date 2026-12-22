@@ -784,7 +784,7 @@ export default function CalculatorPage() {
                         type="email"
                         maxLength={254}
                         autoComplete="email"
-                        placeholder="vas@email.cz"
+                        placeholder={tr("vas@email.cz")}
                         value={form.email}
                         onChange={(e) => validateEmail(e.target.value)}
                         className={emailErr ? inputError : inputNormal}
