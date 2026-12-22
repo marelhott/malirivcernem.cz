@@ -4,9 +4,9 @@ import { SERVICE_SLUGS } from "../../app/seo/site";
 
 export default ServiceDetailPage;
 
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => {
   return {
-    paths: SERVICE_SLUGS.map((slug) => ({ params: { slug } })),
+    paths: locales.flatMap((locale) => SERVICE_SLUGS.map((slug) => ({ params: { slug }, locale }))),
     fallback: false,
   };
 };

@@ -1,3 +1,4 @@
+import { getLocale, tr, perLocale } from "../../i18n";
 import { SectionHead } from "../design/design";
 import { useState, useRef, useMemo } from "react";
 import React from "react";
@@ -27,12 +28,12 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
   );
 }
 
-const contactInfo = [
-  { iconName: "phone", label: "Telefon", value: "+420 732 333 550", href: "tel:+420732333550", desc: "Po–Ne 7:00–22:00" },
-  { iconName: "mail", label: "E-mail", value: "info@malirivcernem.cz", href: "mailto:info@malirivcernem.cz", desc: "Obvykle odpovíme do 24 hodin" },
-  { iconName: "mappin", label: "Oblast působení", value: "Praha a okolí", href: null, desc: "Praha, Praha-západ a Praha-východ" },
-  { iconName: "clock", label: "Pracovní doba", value: "Po–Ne: 7:00 – 22:00", href: null, desc: "Víkendové termíny po domluvě" },
-];
+const contactInfo = perLocale(() => ([
+  { iconName: "phone", label: tr("Telefon"), value: "+420 732 333 550", href: "tel:+420732333550", desc: tr("Po–Ne 7:00–22:00") },
+  { iconName: "mail", label: "E-mail", value: "info@malirivcernem.cz", href: "mailto:info@malirivcernem.cz", desc: tr("Obvykle odpovíme do 24 hodin") },
+  { iconName: "mappin", label: tr("Oblast působení"), value: tr("Praha a okolí"), href: null, desc: tr("Praha, Praha-západ a Praha-východ") },
+  { iconName: "clock", label: tr("Pracovní doba"), value: tr("Po–Ne: 7:00 – 22:00"), href: null, desc: tr("Víkendové termíny po domluvě") },
+]));
 
 export default function ContactPage() {
   const submissionIdRef = useRef<string | null>(null);
@@ -66,20 +67,20 @@ export default function ContactPage() {
           "Content-Type": "application/json",
           "X-Idempotency-Key": submissionIdRef.current,
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, locale: getLocale() }),
       });
 
       const data = (await response.json()) as { ok?: boolean; message?: string };
       if (!response.ok || !data.ok) {
-        throw new Error(data.message || "Odeslání se nepodařilo.");
+        throw new Error((data.message && tr(data.message)) || tr("Odeslání se nepodařilo."));
       }
 
       setSubmitted(true);
-      setSubmitMsg({ text: data.message || "Zpráva byla úspěšně odeslána.", type: "success" });
+      setSubmitMsg({ text: (data.message && tr(data.message)) || tr("Zpráva byla úspěšně odeslána."), type: "success" });
       trackConversion("contact_form_submitted", { inquiryType: formData.type || "neuvedeno" });
       submissionIdRef.current = null;
     } catch {
-      setSubmitMsg({ text: "Zprávu se nepodařilo odeslat. Napište nám prosím přímo na info@malirivcernem.cz.", type: "error" });
+      setSubmitMsg({ text: tr("Zprávu se nepodařilo odeslat. Napište nám prosím přímo na info@malirivcernem.cz."), type: "error" });
     } finally {
       setSubmitting(false);
     }
@@ -115,7 +116,7 @@ export default function ContactPage() {
       <section className="relative pt-32 pb-6 noise-overlay overflow-hidden" style={{ background: "linear-gradient(160deg, #ffffff 0%, #f4f8ff 50%, #ffffff 100%)" }}>
         <div className="absolute w-[600px] h-[600px] -top-[200px] -right-[100px] rounded-full blur-[200px] pointer-events-none z-[2]" style={{ background: "rgba(37,99,235,0.10)" }} />
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <SectionHead h1 id="page-title" label="Kontakt" title="Ozvěte se" accent="nám" lead={<>Máte dotaz, chcete nezávaznou nabídku nebo se prostě jen potřebujete poradit? Pomáháme s malováním bytů, pokojů, kanceláří, SVJ i dekorativních stěrek v Praze a okolí.</>} />
+          <SectionHead h1 id="page-title" label={tr("Kontakt")} title={tr("Ozvěte se")} accent={tr("nám")} lead={<>{tr("Máte dotaz, chcete nezávaznou nabídku nebo se prostě jen potřebujete poradit? Pomáháme s malováním bytů, pokojů, kanceláří, SVJ i dekorativních stěrek v Praze a okolí.")}</>} />
         </div>
       </section>
 
@@ -146,13 +147,13 @@ export default function ContactPage() {
                   {submitted ? (
                     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-16">
                       <CheckCircleIcon className="w-12 h-12 text-[#2563eb] mx-auto mb-6" />
-                      <h3 className="font-[family-name:var(--font-display)] text-foreground mb-3" style={{ fontSize: "24px", fontWeight: 600 }}>Děkujeme za zprávu!</h3>
-                      <p className="font-sans max-w-md mx-auto" aria-live="polite" style={{ fontSize: "15px", lineHeight: 1.72, color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}>{submitMsg?.text || "Ozveme se vám co nejdříve v pracovní dny."}</p>
+                      <h3 className="font-[family-name:var(--font-display)] text-foreground mb-3" style={{ fontSize: "24px", fontWeight: 600 }}>{tr("Děkujeme za zprávu!")}</h3>
+                      <p className="font-sans max-w-md mx-auto" aria-live="polite" style={{ fontSize: "15px", lineHeight: 1.72, color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}>{submitMsg?.text || tr("Ozveme se vám co nejdříve v pracovní dny.")}</p>
                     </motion.div>
                   ) : (
                     <form onSubmit={handleSubmit}>
                       <div className="hidden" aria-hidden="true">
-                        <label htmlFor="contact-website">Webová stránka</label>
+                        <label htmlFor="contact-website">{tr("Webová stránka")}</label>
                         <input
                           id="contact-website"
                           type="text"
@@ -162,12 +163,12 @@ export default function ContactPage() {
                           onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                         />
                       </div>
-                      <h3 style={{ fontSize: "20px", fontWeight: 700, color: "#1a1a1a", fontFamily: "'Manrope', var(--font-sans)", marginBottom: "6px" }}>Napište nám</h3>
-                      <p style={{ fontSize: "14px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500, marginBottom: "24px" }}>Obvykle odpovíme do 24 hodin.</p>
+                      <h3 style={{ fontSize: "20px", fontWeight: 700, color: "#1a1a1a", fontFamily: "'Manrope', var(--font-sans)", marginBottom: "6px" }}>{tr("Napište nám")}</h3>
+                      <p style={{ fontSize: "14px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500, marginBottom: "24px" }}>{tr("Obvykle odpovíme do 24 hodin.")}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
-                          <label htmlFor="contact-name" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>Jméno *</label>
-                          <input id="contact-name" name="name" type="text" required maxLength={120} autoComplete="name" placeholder="Vaše jméno" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputClass} style={inputStyle} />
+                          <label htmlFor="contact-name" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{tr("Jméno *")}</label>
+                          <input id="contact-name" name="name" type="text" required maxLength={120} autoComplete="name" placeholder={tr("Vaše jméno")} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputClass} style={inputStyle} />
                         </div>
                         <div>
                           <label htmlFor="contact-email" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>E-mail *</label>
@@ -176,24 +177,24 @@ export default function ContactPage() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
-                          <label htmlFor="contact-phone" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>Telefon</label>
+                          <label htmlFor="contact-phone" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{tr("Telefon")}</label>
                           <input id="contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="+420 ..." value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className={inputClass} style={inputStyle} />
                         </div>
                         <div>
-                          <label htmlFor="contact-type" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>Typ poptávky</label>
+                          <label htmlFor="contact-type" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{tr("Typ poptávky")}</label>
                           <select id="contact-type" name="type" value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })} className={`${inputClass} appearance-none cursor-pointer`} style={inputStyle}>
-                            <option value="">Vyberte...</option>
-                            <option value="byt">Malování bytu</option>
-                            <option value="kancelar">Malování kanceláří</option>
-                            <option value="sterky">Dekorativní stěrky</option>
-                            <option value="svj">SVJ / Developers</option>
-                            <option value="jine">Jiné</option>
+                            <option value="">{tr("Vyberte...")}</option>
+                            <option value="byt">{tr("Malování bytu")}</option>
+                            <option value="kancelar">{tr("Malování kanceláří")}</option>
+                            <option value="sterky">{tr("Dekorativní stěrky")}</option>
+                            <option value="svj">{tr("SVJ / Developers")}</option>
+                            <option value="jine">{tr("Jiné")}</option>
                           </select>
                         </div>
                       </div>
                       <div className="mb-8">
-                        <label htmlFor="contact-message" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>Zpráva *</label>
-                        <textarea id="contact-message" name="message" required maxLength={3000} rows={5} placeholder="Popište váš projekt..." value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`${inputClass} resize-none`} style={inputStyle} />
+                        <label htmlFor="contact-message" className="block text-foreground/50 font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{tr("Zpráva *")}</label>
+                        <textarea id="contact-message" name="message" required maxLength={3000} rows={5} placeholder={tr("Popište váš projekt...")} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`${inputClass} resize-none`} style={inputStyle} />
                       </div>
                       {submitMsg && (
                         <div
@@ -221,7 +222,7 @@ export default function ContactPage() {
                         className="group w-full inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg text-white transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                         style={{ background: "#2563eb", fontSize: "14px", fontWeight: 600 }}
                       >
-                        <PaperAirplaneIcon className="w-4 h-4" /> {submitting ? "Odesílám..." : "Odeslat zprávu"} <ArrowRightIcon className="w-4 h-4 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300" />
+                        <PaperAirplaneIcon className="w-4 h-4" /> {submitting ? tr("Odesílám...") : tr("Odeslat zprávu")} <ArrowRightIcon className="w-4 h-4 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300" />
                       </button>
                     </form>
                   )}
@@ -229,15 +230,9 @@ export default function ContactPage() {
               </Reveal>
 
               <div className="rounded-[12px] p-4 md:p-5 mt-6" style={{ background: "#f0f2f7", border: "1px solid #dfe3f0" }}>
-                <h3 className="font-[family-name:var(--font-display)] text-foreground mb-2" style={{ fontSize: "16px", fontWeight: 600, lineHeight: 1.08 }}>
-                  Kontakt pro malování bytů, kanceláří a SVJ v Praze
-                </h3>
-                <p className="font-sans mb-2" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>
-                  Kontaktní formulář slouží pro rychlou poptávku malování bytu, pokoje, kanceláře nebo společných prostor domu. Pokud už víte základní rozměry a rozsah prací, doporučujeme nejdřív navštívit <a href="/kalkulacka" className="text-accent underline underline-offset-2">kalkulačku malování</a>, kde si spočítáte orientační cenu.
-                </p>
-                <p className="font-sans" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>
-                  U větších realizací pro kanceláře, SVJ, restaurace nebo developery nám stačí stručný popis zakázky a kontakt. Ozveme se zpět a navrhneme další postup, termín i přesnější rozpočet.
-                </p>
+                <h3 className="font-[family-name:var(--font-display)] text-foreground mb-2" style={{ fontSize: "16px", fontWeight: 600, lineHeight: 1.08 }}>{tr("Kontakt pro malování bytů, kanceláří a SVJ v Praze")}</h3>
+                <p className="font-sans mb-2" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>{tr("Kontaktní formulář slouží pro rychlou poptávku malování bytu, pokoje, kanceláře nebo společných prostor domu. Pokud už víte základní rozměry a rozsah prací, doporučujeme nejdřív navštívit")}{" "}<a href="/kalkulacka" className="text-accent underline underline-offset-2">{tr("kalkulačku malování")}</a>{tr(", kde si spočítáte orientační cenu.")}</p>
+                <p className="font-sans" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>{tr("U větších realizací pro kanceláře, SVJ, restaurace nebo developery nám stačí stručný popis zakázky a kontakt. Ozveme se zpět a navrhneme další postup, termín i přesnější rozpočet.")}</p>
               </div>
             </div>
 
@@ -245,9 +240,9 @@ export default function ContactPage() {
               <div className="lg:sticky lg:top-[96px]">
                 <Reveal delay={0.15}>
                   <div className="p-8 rounded-[12px] mb-5" style={{ background: "#e9ecf2", border: "1px solid #d8dceb" }}>
-                    <h4 className="font-[family-name:var(--font-display)] text-foreground mb-4" style={{ fontFamily: "'Sora', sans-serif", fontSize: "20px", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.03em" }}>Proč nás kontaktovat?</h4>
+                    <h4 className="font-[family-name:var(--font-display)] text-foreground mb-4" style={{ fontFamily: "'Sora', sans-serif", fontSize: "20px", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.03em" }}>{tr("Proč nás kontaktovat?")}</h4>
                     <div className="flex flex-col gap-3">
-                      {["Bezplatná konzultace a prohlídka", "Přesná kalkulace do 24 hodin", "Pojištění odpovědnosti do 5 mil. Kč", "Více než 1 500 dokončených zakázek"].map((item) => (
+                      {[tr("Bezplatná konzultace a prohlídka"), tr("Přesná kalkulace do 24 hodin"), tr("Pojištění odpovědnosti do 5 mil. Kč"), tr("Více než 1 500 dokončených zakázek")].map((item) => (
                         <div key={item} className="flex items-center gap-3">
                           <div className="w-5 h-5 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0"><CheckCircleIcon className="w-2.5 h-2.5 text-accent" strokeWidth={3} /></div>
                           <span className="font-sans" style={{ fontSize: "13px", color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 600 }}>{item}</span>
@@ -259,10 +254,9 @@ export default function ContactPage() {
                 <Reveal delay={0.25}>
                   <div className="p-8 rounded-[12px] overflow-hidden relative" style={{ background: "#e9ecf2", border: "1px solid #d8dceb" }}>
                     <div className="relative z-10">
-                      <h4 className="mb-3" style={{ fontSize: "18px", fontWeight: 600 }}>Rychlá kalkulace</h4>
-                      <p className="font-sans mb-6" style={{ fontSize: "14px", lineHeight: 1.68, color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}>Spočítejte si orientační cenu online ihned.</p>
-                      <a href="/kalkulacka" className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:opacity-90" style={{ background: "#2563eb", fontSize: "13px", fontWeight: 700, fontFamily: "'Manrope', var(--font-sans)", letterSpacing: "0.03em" }}>
-                        Online kalkulačka <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <h4 className="mb-3" style={{ fontSize: "18px", fontWeight: 600 }}>{tr("Rychlá kalkulace")}</h4>
+                      <p className="font-sans mb-6" style={{ fontSize: "14px", lineHeight: 1.68, color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}>{tr("Spočítejte si orientační cenu online ihned.")}</p>
+                      <a href="/kalkulacka" className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:opacity-90" style={{ background: "#2563eb", fontSize: "13px", fontWeight: 700, fontFamily: "'Manrope', var(--font-sans)", letterSpacing: "0.03em" }}>{tr("Online kalkulačka")}{" "}<ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </a>
                     </div>
                   </div>

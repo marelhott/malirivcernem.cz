@@ -1,3 +1,4 @@
+import { getLocale, tr, perLocale } from "../../i18n";
 import { webPrice } from "@/lib/pricing";
 import { useEffect, useState } from "react";
 import { CountUp, Reveal } from "../design/motion";
@@ -12,72 +13,72 @@ import { trackConversion } from "@/lib/analytics";
 
 const builder = (id: string) => `https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F${id}`;
 
-const services = [
-  { slug: "malovani-bytu", tag: "Rezidenční", title: "Malování bytů a domů", desc: "Kompletní malování bytů a rodinných domů – rychle, čistě a bez starostí.", price: "od 85 Kč/m² stěn", image: "/YuSeW8kAj7srJw931dYFVht6BY.avif" },
-  { slug: "malovani-pred-prodejem", tag: "Osobní", title: "Malování před prodejem nebo pronájmem", desc: "Rychlé malování, které pomůže byt či dům připravit na prodej nebo nový pronájem.", price: "od 85 Kč/m² stěn", image: builder("6f785ac818cd4504aa3ddbdcc553358c") },
-  { slug: "malovani-kancelari", tag: "Komerční", title: "Malování kanceláří a komerčních prostor", desc: "Profesionální malování kanceláří a dalších pracovních prostor, i mimo pracovní dobu.", price: "od 85 Kč/m² stěn", image: "/optimized-safe/office.webp" },
-  { slug: "komercni-objekty", tag: "Komerční", title: "Malování restaurací, penzionů a menších hotelů", desc: "Malování pokojů i společných prostor s minimálním omezením provozu.", price: "cena podle prohlídky", image: builder("777a96af1fb9479da463a4976a62771f") },
-  { slug: "malovani-svj", tag: "Odborné", title: "Malování společných prostor domů (SVJ)", desc: "Chodby, schodiště a další prostory bytových domů – od přípravy zdí až po finální úklid.", price: "cena podle prohlídky", image: builder("b9f6d6ba78a64aac8ceef99230e436ae") },
-  { slug: "dekorativni-sterky", tag: "Design", title: "Dekorativní úprava zdí", desc: "Designové úpravy stěn – betonové stěrky, limewash i originální malby.", price: "od 850 Kč/m²", image: builder("ef84eec608ae45b68efe710c13fa7d1a") },
-];
+const services = perLocale(() => ([
+  { slug: "malovani-bytu", tag: tr("Rezidenční"), title: tr("Malování bytů a domů"), desc: tr("Kompletní malování bytů a rodinných domů – rychle, čistě a bez starostí."), price: tr("od 85 Kč/m² stěn"), image: "/YuSeW8kAj7srJw931dYFVht6BY.avif" },
+  { slug: "malovani-pred-prodejem", tag: tr("Osobní"), title: tr("Malování před prodejem nebo pronájmem"), desc: tr("Rychlé malování, které pomůže byt či dům připravit na prodej nebo nový pronájem."), price: tr("od 85 Kč/m² stěn"), image: builder("6f785ac818cd4504aa3ddbdcc553358c") },
+  { slug: "malovani-kancelari", tag: tr("Komerční"), title: tr("Malování kanceláří a komerčních prostor"), desc: tr("Profesionální malování kanceláří a dalších pracovních prostor, i mimo pracovní dobu."), price: tr("od 85 Kč/m² stěn"), image: "/optimized-safe/office.webp" },
+  { slug: "komercni-objekty", tag: tr("Komerční"), title: tr("Malování restaurací, penzionů a menších hotelů"), desc: tr("Malování pokojů i společných prostor s minimálním omezením provozu."), price: tr("cena podle prohlídky"), image: builder("777a96af1fb9479da463a4976a62771f") },
+  { slug: "malovani-svj", tag: tr("Odborné"), title: tr("Malování společných prostor domů (SVJ)"), desc: tr("Chodby, schodiště a další prostory bytových domů – od přípravy zdí až po finální úklid."), price: tr("cena podle prohlídky"), image: builder("b9f6d6ba78a64aac8ceef99230e436ae") },
+  { slug: "dekorativni-sterky", tag: "Design", title: tr("Dekorativní úprava zdí"), desc: tr("Designové úpravy stěn – betonové stěrky, limewash i originální malby."), price: tr("od 850 Kč/m²"), image: builder("ef84eec608ae45b68efe710c13fa7d1a") },
+]));
 
-const reasons = [
-  { title: "Specializujeme se na interiéry", text: "Byty, domy, chodby SVJ i menší komerční prostory. Přijedeme připraveni na běžnou i náročnější zakázku." },
-  { title: "Cenu znáte předem", text: "Přes kalkulačku získáte rychlou orientační cenu. Když je zakázka specifická, vše si potvrdíme osobně bez zbytečných překvapení." },
-  { title: "Rychlý nástup i víkendy", text: "Když spěcháte, hledáme nejbližší možný termín. Umíme se přizpůsobit domácnosti i provozu firmy bez zbytečného zdržení." },
-];
+const reasons = perLocale(() => ([
+  { title: tr("Specializujeme se na interiéry"), text: tr("Byty, domy, chodby SVJ i menší komerční prostory. Přijedeme připraveni na běžnou i náročnější zakázku.") },
+  { title: tr("Cenu znáte předem"), text: tr("Přes kalkulačku získáte rychlou orientační cenu. Když je zakázka specifická, vše si potvrdíme osobně bez zbytečných překvapení.") },
+  { title: tr("Rychlý nástup i víkendy"), text: tr("Když spěcháte, hledáme nejbližší možný termín. Umíme se přizpůsobit domácnosti i provozu firmy bez zbytečného zdržení.") },
+]));
 
-const details: Record<string, string[]> = {
-  "malovani-bytu": ["Zakrytí nábytku a podlah", "Tmelení, broušení, penetrace", "Poradenství s barvami zdarma"],
-  "malovani-pred-prodejem": ["Přemalování výrazných barev", "Drobné opravy a zatmelení", "Byt připravený na prohlídky"],
-  "malovani-kancelari": ["Plán s ohledem na provoz", "Korporátní barvy", "Pojištění odpovědnosti do 5 mil. Kč"],
-  "malovani-svj": ["Etapy v obydleném domě", "Koordinace s výborem", "Fotodokumentace"],
-  "komercni-objekty": ["Společné prostory i pokoje", "Etapová realizace", "Fotodokumentace"],
-  "dekorativni-sterky": ["Microcement a beton ciré", "Benátský štuk", "Vzorky a vizualizace zdarma"],
-};
+const details: Record<string, string[]> = perLocale(() => ({
+  "malovani-bytu": [tr("Zakrytí nábytku a podlah"), tr("Tmelení, broušení, penetrace"), tr("Poradenství s barvami zdarma")],
+  "malovani-pred-prodejem": [tr("Přemalování výrazných barev"), tr("Drobné opravy a zatmelení"), tr("Byt připravený na prohlídky")],
+  "malovani-kancelari": [tr("Plán s ohledem na provoz"), tr("Korporátní barvy"), tr("Pojištění odpovědnosti do 5 mil. Kč")],
+  "malovani-svj": [tr("Etapy v obydleném domě"), tr("Koordinace s výborem"), tr("Fotodokumentace")],
+  "komercni-objekty": [tr("Společné prostory i pokoje"), tr("Etapová realizace"), tr("Fotodokumentace")],
+  "dekorativni-sterky": [tr("Microcement a beton ciré"), tr("Benátský štuk"), tr("Vzorky a vizualizace zdarma")],
+}));
 
-const techniques = [
-  ["Microcement", "Stěny, podlahy i koupelny bez spár."],
-  ["Benátský štuk", "Hladký, hluboký lesk ve více vrstvách."],
-  ["Betonový efekt", "Surový vzhled betonu bez bourání."],
-  ["Metalické povrchy", "Perleťové a kovové odstíny na akcentní stěnu."],
-  ["Malby a tapetové motivy", "Krajiny, květiny a originální motivy na míru."],
-];
+const techniques = perLocale(() => ([
+  ["Microcement", tr("Stěny, podlahy i koupelny bez spár.")],
+  [tr("Benátský štuk"), tr("Hladký, hluboký lesk ve více vrstvách.")],
+  [tr("Betonový efekt"), tr("Surový vzhled betonu bez bourání.")],
+  [tr("Metalické povrchy"), tr("Perleťové a kovové odstíny na akcentní stěnu.")],
+  [tr("Malby a tapetové motivy"), tr("Krajiny, květiny a originální motivy na míru.")],
+]));
 
-const team = [
-  ["marek", "Marek", "zakladatel"], ["albert", "Albert", "malíř"], ["vincent", "Vincent", "malíř"], ["lenka", "Lenka", "koordinace"], ["pavel", "Pavel", "malíř"],
-];
+const team = perLocale(() => ([
+  ["marek", "Marek", "zakladatel"], ["albert", "Albert", tr("malíř")], ["vincent", "Vincent", tr("malíř")], ["lenka", "Lenka", "koordinace"], ["pavel", "Pavel", tr("malíř")],
+]));
 
-const history = [
-  ["~1995", "Marek začíná s malbou."],
-  ["~2015", "Vzniká rodinná firma Malíři v černém."],
-  ["2018", "Přidávají se synové Albert a Vincent."],
-  ["2020", "Tým doplňují Lenka a Pavel."],
-  ["2023", "Překonáváme 1500 dokončených zakázek."],
-  ["2026", "Online kalkulačka a digitální procesy."],
-];
+const history = perLocale(() => ([
+  ["~1995", tr("Marek začíná s malbou.")],
+  ["~2015", tr("Vzniká rodinná firma Malíři v černém.")],
+  ["2018", tr("Přidávají se synové Albert a Vincent.")],
+  ["2020", tr("Tým doplňují Lenka a Pavel.")],
+  ["2023", tr("Překonáváme 1500 dokončených zakázek.")],
+  ["2026", tr("Online kalkulačka a digitální procesy.")],
+]));
 
-const flatPrices = [
-  ["1+kk, 30 m²", webPrice(30)],
-  ["2+kk, 50 m²", webPrice(50)],
-  ["3+kk, 75 m²", webPrice(75)],
-  ["4+kk a větší", "spočítáme individuálně"],
-];
+const flatPrices = perLocale(() => ([
+  ["1+kk, 30 m²", webPrice(30, {}, getLocale())],
+  ["2+kk, 50 m²", webPrice(50, {}, getLocale())],
+  ["3+kk, 75 m²", webPrice(75, {}, getLocale())],
+  [tr("4+kk a větší"), tr("spočítáme individuálně")],
+]));
 
-const steps = [
-  { title: "Spočítáte si cenu a pošlete poptávku", text: "V kalkulačce vyplníte pár údajů. Ozveme se telefonicky nebo e-mailem, obvykle do 24 hodin.", you: "Plochu, stav zdí a termín." },
-  { title: "Potvrdíme cenu a termín", text: "U specifických zakázek se přijedeme podívat. Probereme barvy a domluvíme, kdy začneme.", you: "Ukážete nám prostor." },
-  { title: "Zakryjeme a připravíme", text: "Zakryjeme nábytek a podlahy, opravíme praskliny a díry, podle potřeby napenetrujeme.", you: "Uklidíte osobní věci z polic a stěn." },
-  { title: "Vymalujeme", text: "Malujeme kvalitními barvami. Běžný byt zvládneme často za jeden den.", you: "Nic, jen počkáte." },
-  { title: "Uklidíme, projdeme a předáme", text: "Společně zkontrolujeme výsledek, doladíme detaily a až potom zakázku uzavřeme.", you: "Zkontrolujete a zaplatíte fakturu." },
-];
+const steps = perLocale(() => ([
+  { title: tr("Spočítáte si cenu a pošlete poptávku"), text: tr("V kalkulačce vyplníte pár údajů. Ozveme se telefonicky nebo e-mailem, obvykle do 24 hodin."), you: tr("Plochu, stav zdí a termín.") },
+  { title: tr("Potvrdíme cenu a termín"), text: tr("U specifických zakázek se přijedeme podívat. Probereme barvy a domluvíme, kdy začneme."), you: tr("Ukážete nám prostor.") },
+  { title: tr("Zakryjeme a připravíme"), text: tr("Zakryjeme nábytek a podlahy, opravíme praskliny a díry, podle potřeby napenetrujeme."), you: tr("Uklidíte osobní věci z polic a stěn.") },
+  { title: tr("Vymalujeme"), text: tr("Malujeme kvalitními barvami. Běžný byt zvládneme často za jeden den."), you: tr("Nic, jen počkáte.") },
+  { title: tr("Uklidíme, projdeme a předáme"), text: tr("Společně zkontrolujeme výsledek, doladíme detaily a až potom zakázku uzavřeme."), you: tr("Zkontrolujete a zaplatíte fakturu.") },
+]));
 
-const reviews = [
-  { text: "Profesionální přístup od začátku do konce. Precizně dodrželi termín a po sobě uklidili.", name: "Ing. Martin Krejčí", role: "předseda SVJ, Praha 7" },
-  { text: "Hledali jsme spolehlivou firmu pro celou kancelář. Skvělá práce – rychle, čistě a za férovou cenu.", name: "Petra Novotná", role: "office manager" },
-  { text: "Dekorativní stěrka v obýváku předčila naše očekávání. Výsledek vypadá jako z designového časopisu.", name: "Tomáš a Lucie Dvořákovi", role: "byt, Praha 5" },
-  { text: "Spolupracujeme opakovaně. Vždy precizní práce, dodržení harmonogramu a perfektní komunikace.", name: "Jakub Horák", role: "project manager, development" },
-];
+const reviews = perLocale(() => ([
+  { text: tr("Profesionální přístup od začátku do konce. Precizně dodrželi termín a po sobě uklidili."), name: "Ing. Martin Krejčí", role: tr("předseda SVJ, Praha 7") },
+  { text: tr("Hledali jsme spolehlivou firmu pro celou kancelář. Skvělá práce – rychle, čistě a za férovou cenu."), name: tr("Petra Novotná"), role: "office manager" },
+  { text: tr("Dekorativní stěrka v obýváku předčila naše očekávání. Výsledek vypadá jako z designového časopisu."), name: tr("Tomáš a Lucie Dvořákovi"), role: "byt, Praha 5" },
+  { text: tr("Spolupracujeme opakovaně. Vždy precizní práce, dodržení harmonogramu a perfektní komunikace."), name: "Jakub Horák", role: "project manager, development" },
+]));
 
 const decor = [
   "/optimized-safe/home/deco-1.webp", "/optimized-safe/home/deco-2.webp", "/optimized-safe/home/deco-3.webp",
@@ -86,14 +87,14 @@ const decor = [
 
 const link = (to: string, text: string) => <Link to={to} className="text-[#2563eb] underline underline-offset-4">{text}</Link>;
 
-const faq: [string, React.ReactNode][] = [
-  ["Musím před malováním vystěhovat nábytek?", "Nábytek většinou přesuneme doprostřed místnosti a vše pečlivě zakryjeme. Prosíme ale, aby před naším příjezdem byly z polic, skříněk a stěn uklizené osobní věci a dekorace. Díky tomu můžeme s přípravou prostoru začít hned a práce proběhne rychleji."],
-  ["Jak dlouho trvá výmalba bytu?", "Většinu bytů zvládneme vymalovat během jednoho až dvou dnů. Záleží na rozsahu zakázky. Rádi se přijedeme na byt podívat a vše s vámi probereme osobně."],
-  ["Jak rychle můžete nastoupit na zakázku?", "Termín závisí na aktuální vytíženosti, ale často dokážeme nabídnout i expresní termín."],
-  ["Co a kde nejčastěji malujeme?", <>Nejčastěji realizujeme {link("/sluzby/malovani-bytu", "malování bytů a pokojů")}, {link("/sluzby/malovani-kancelari", "malování kanceláří")}, zakázky pro {link("/sluzby/malovani-svj", "SVJ a bytové domy")} i {link("/sluzby/dekorativni-sterky", "dekorativní stěrky")}. Pracujeme v Praze 1 až 10, v Praze-západ a Praze-východ. Orientační cenu spočítá {link("/kalkulacka", "naše kalkulačka")} a hotové práce najdete v {link("/realizace", "ukázkách realizací")}.</>],
-  ["Používáte vlastní barvy?", "Ano, používáme kvalitní osvědčené barvy. Pokud máte vlastní preferenci, rádi se přizpůsobíme."],
-  ["Pomůžete mi s výběrem barev?", "Ano. Rádi vám pomůžeme vybrat vhodný odstín tak, aby v interiéru dobře fungoval. V případě zájmu dokážeme připravit také jednoduchou vizualizaci."],
-];
+const faq: [string, React.ReactNode][] = perLocale(() => ([
+  [tr("Musím před malováním vystěhovat nábytek?"), tr("Nábytek většinou přesuneme doprostřed místnosti a vše pečlivě zakryjeme. Prosíme ale, aby před naším příjezdem byly z polic, skříněk a stěn uklizené osobní věci a dekorace. Díky tomu můžeme s přípravou prostoru začít hned a práce proběhne rychleji.")],
+  [tr("Jak dlouho trvá výmalba bytu?"), tr("Většinu bytů zvládneme vymalovat během jednoho až dvou dnů. Záleží na rozsahu zakázky. Rádi se přijedeme na byt podívat a vše s vámi probereme osobně.")],
+  [tr("Jak rychle můžete nastoupit na zakázku?"), tr("Termín závisí na aktuální vytíženosti, ale často dokážeme nabídnout i expresní termín.")],
+  [tr("Co a kde nejčastěji malujeme?"), <>{tr("Nejčastěji realizujeme")}{" "}{link("/sluzby/malovani-bytu", tr("malování bytů a pokojů"))}, {link("/sluzby/malovani-kancelari", tr("malování kanceláří"))}{tr(", zakázky pro")}{" "}{link("/sluzby/malovani-svj", tr("SVJ a bytové domy"))} i {link("/sluzby/dekorativni-sterky", tr("dekorativní stěrky"))}{tr(". Pracujeme v Praze 1 až 10, v Praze-západ a Praze-východ. Orientační cenu spočítá")}{" "}{link("/kalkulacka", tr("naše kalkulačka"))}{" "}{tr("a hotové práce najdete v")}{" "}{link("/realizace", tr("ukázkách realizací"))}.</>],
+  [tr("Používáte vlastní barvy?"), tr("Ano, používáme kvalitní osvědčené barvy. Pokud máte vlastní preferenci, rádi se přizpůsobíme.")],
+  [tr("Pomůžete mi s výběrem barev?"), tr("Ano. Rádi vám pomůžeme vybrat vhodný odstín tak, aby v interiéru dobře fungoval. V případě zájmu dokážeme připravit také jednoduchou vizualizaci.")],
+]));
 
 const reasonIcons = [PaintBrushIcon, ShieldCheckIcon, ClockIcon];
 const stepImages = [
@@ -114,7 +115,7 @@ function Faq() {
     <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
       <Reveal from="left">
         <div className="relative aspect-[16/15] overflow-hidden rounded-[12px] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.45)]">
-          <Image src={faqPhoto} alt="Tým Malířů v černém" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
+          <Image src={faqPhoto} alt={tr("Tým Malířů v černém")} fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
         </div>
       </Reveal>
       <Reveal from="right">
@@ -156,13 +157,13 @@ export default function HomePage() {
       <div className="border-y border-[#101014]/8 text-[13px] text-[#52525b]">
         <div className={`${wrap} flex min-h-11 items-center justify-between gap-4`}>
           <ul className="flex gap-6">
-            <li>Praha a okolí</li>
-            <li className="hidden md:block">Víkendy po domluvě</li>
-            <li className="hidden lg:block">Po práci uklidíme</li>
+            <li>{tr("Praha a okolí")}</li>
+            <li className="hidden md:block">{tr("Víkendy po domluvě")}</li>
+            <li className="hidden lg:block">{tr("Po práci uklidíme")}</li>
           </ul>
           <p className="whitespace-nowrap">
             <a href={`tel:${SITE.phoneE164}`} onClick={call("home_strip")} className={`inline-flex min-h-11 items-center font-semibold text-[#101014] ${focus}`}>{SITE.phoneDisplay}</a>
-            <span className="hidden sm:inline">, denně 7–22</span>
+            <span className="hidden sm:inline">{tr(", denně 7–22")}</span>
           </p>
         </div>
       </div>
@@ -173,21 +174,19 @@ export default function HomePage() {
           <HeroPhotos />
           <div className="pointer-events-none relative p-6 text-center md:p-10 [&_a]:pointer-events-auto lg:flex lg:h-full lg:w-[52%] lg:flex-col lg:justify-center lg:p-8 lg:pr-0 lg:text-left xl:p-14 xl:pr-0">
             <h1 id="hero-title" className={`${display} text-[31px] font-bold leading-[1.08] tracking-[-0.04em] md:text-[56px] lg:text-[40px] xl:text-[54px]`}>
-              <span style={{ animationDelay: "50ms" }} className="hero-rise mb-5 block text-[11px] font-semibold uppercase leading-normal tracking-[0.16em] text-[#1d4ed8] md:text-[12px]">Malování bytů a domů v Praze</span>{" "}
-              <span className="hero-paint" style={{ animationDelay: "150ms" }}>Vymalováno čistě.</span>{" "}
-              <span className={`hero-paint ${serif} mt-1 text-[1.12em] text-[#2563eb]`} style={{ animationDelay: "500ms" }}>Často za jediný den.</span>
+              <span style={{ animationDelay: "50ms" }} className="hero-rise mb-5 block text-[11px] font-semibold uppercase leading-normal tracking-[0.16em] text-[#1d4ed8] md:text-[12px]">{tr("Malování bytů a domů v Praze")}</span>{" "}
+              <span className="hero-paint" style={{ animationDelay: "150ms" }}>{tr("Vymalováno čistě.")}</span>{" "}
+              <span className={`hero-paint ${serif} mt-1 text-[1.12em] text-[#2563eb]`} style={{ animationDelay: "500ms" }}>{tr("Často za jediný den.")}</span>
             </h1>
-            <p style={{ animationDelay: "950ms" }} className="hero-rise mx-auto mt-5 max-w-[34ch] text-[17px] leading-relaxed text-[#3f3f46] lg:mx-0 lg:max-w-[29ch] xl:max-w-[36ch]">
-              Byty, domy a společné prostory v Praze. Zakryjeme nábytek, opravíme drobnosti a uklidíme po sobě.
-            </p>
+            <p style={{ animationDelay: "950ms" }} className="hero-rise mx-auto mt-5 max-w-[34ch] text-[17px] leading-relaxed text-[#3f3f46] lg:mx-0 lg:max-w-[29ch] xl:max-w-[36ch]">{tr("Byty, domy a společné prostory v Praze. Zakryjeme nábytek, opravíme drobnosti a uklidíme po sobě.")}</p>
             <div data-cta style={{ animationDelay: "1100ms" }} className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link to="/kalkulacka" className={primary}>Spočítat cenu</Link>
-              <a href={`tel:${SITE.phoneE164}`} onClick={call("home_hero")} className={secondary}><PhoneIcon className="h-4 w-4" aria-hidden="true" />Zavolat</a>
+              <Link to="/kalkulacka" className={primary}>{tr("Spočítat cenu")}</Link>
+              <a href={`tel:${SITE.phoneE164}`} onClick={call("home_hero")} className={secondary}><PhoneIcon className="h-4 w-4" aria-hidden="true" />{tr("Zavolat")}</a>
             </div>
           </div>
         </div>
         <dl className="grid grid-cols-2 gap-y-8 pt-9 text-center md:grid-cols-4 md:pt-14">
-          {([[30, "+", "let zkušeností"], [1500, "+", "hotových zakázek"], [98, " %", "spokojených klientů"], [24, " h", "do odpovědi na poptávku"]] as const).map(([to, suffix, label]) => (
+          {([[30, "+", tr("let zkušeností")], [1500, "+", tr("hotových zakázek")], [98, " %", tr("spokojených klientů")], [24, " h", tr("do odpovědi na poptávku")]] as const).map(([to, suffix, label]) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="mt-2 text-[14px] text-[#52525b]">{label}</dt>
               <dd className={`${display} text-[clamp(40px,6vw,76px)] leading-none tracking-[-0.04em] text-[#2563eb]`}><CountUp to={to} suffix={suffix} /></dd>
@@ -197,7 +196,7 @@ export default function HomePage() {
       </section>
 
       <Band labelledBy="why-title">
-        <SectionHead id="why-title" label="Proč my" title="Proč si nás lidé" accent="objednávají" />
+        <SectionHead id="why-title" label={tr("Proč my")} title={tr("Proč si nás lidé")} accent={tr("objednávají")} />
         <ul className="grid gap-6 md:grid-cols-3">
           {reasons.map((r, i) => {
             const Icon = reasonIcons[i];
@@ -217,7 +216,7 @@ export default function HomePage() {
       </Band>
 
       <Band tint labelledBy="services-title">
-        <SectionHead id="services-title" label="Služby" title="Co pro vás" accent="můžeme udělat" />
+        <SectionHead id="services-title" label={tr("Služby")} title={tr("Co pro vás")} accent={tr("můžeme udělat")} />
         <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           {services.map((s, i) => (
             <li key={s.slug}>
@@ -237,7 +236,7 @@ export default function HomePage() {
                     </ul>
                     <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-3 pt-5">
                       <span className="text-[17px] font-semibold">{s.price}</span>
-                      <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#334155] px-5 text-[14px] font-semibold text-white transition-colors group-hover:bg-[#2563eb]">Více info <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                      <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#334155] px-5 text-[14px] font-semibold text-white transition-colors group-hover:bg-[#2563eb]">{tr("Více info")}{" "}<ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
                     </div>
                   </div>
                 </Link>
@@ -248,20 +247,20 @@ export default function HomePage() {
       </Band>
 
       <Band labelledBy="projects-title">
-        <SectionHead id="projects-title" label="Realizace" title="Zakázky s cenou a" accent="dobou trvání" lead="Ať si uděláte představu, kolik to stálo a jak dlouho to trvalo." />
+        <SectionHead id="projects-title" label={tr("Realizace")} title={tr("Zakázky s cenou a")} accent={tr("dobou trvání")} lead={tr("Ať si uděláte představu, kolik to stálo a jak dlouho to trvalo.")} />
         <Projects />
       </Band>
 
       <Band tint labelledBy="price-title">
-        <SectionHead id="price-title" label="Cena" title="Kolik stojí" accent="malování?" />
+        <SectionHead id="price-title" label={tr("Cena")} title={tr("Kolik stojí")} accent={tr("malování?")} />
         <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
           <Reveal from="left" className="h-full">
             <div className="relative aspect-[4/3] h-full w-full overflow-hidden rounded-[12px] lg:aspect-auto lg:min-h-[560px]">
-              <Image src={pricePhoto} alt="Výpočet ceny malování na kalkulačce" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
+              <Image src={pricePhoto} alt={tr("Výpočet ceny malování na kalkulačce")} fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
             </div>
           </Reveal>
           <div className="flex flex-col">
-            <p className="text-[16px] leading-relaxed text-[#3d3d47]">Cena malování závisí na velikosti bytu, stavu zdí a rozsahu přípravných prací. Ceny níže počítá naše kalkulačka: s barvou, posunem nábytku, zakrytím, úklidem a malými opravami, strop 250 cm.</p>
+            <p className="text-[16px] leading-relaxed text-[#3d3d47]">{tr("Cena malování závisí na velikosti bytu, stavu zdí a rozsahu přípravných prací. Ceny níže počítá naše kalkulačka: s barvou, posunem nábytku, zakrytím, úklidem a malými opravami, strop 250 cm.")}</p>
             <dl className="mt-6">
               {flatPrices.map(([size, price], i) => (
                 <div key={size} className="border-b border-[#dbdad9]">
@@ -273,21 +272,21 @@ export default function HomePage() {
               ))}
             </dl>
             <div className="mt-8 text-center">
-              <p className="mb-4 text-[16px] text-[#3d3d47]">Přesnou cenu si spočítáte podle velikosti bytu a stavu zdí.</p>
-              <Link to="/kalkulacka" className={primary}>Spočítat cenu <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
+              <p className="mb-4 text-[16px] text-[#3d3d47]">{tr("Přesnou cenu si spočítáte podle velikosti bytu a stavu zdí.")}</p>
+              <Link to="/kalkulacka" className={primary}>{tr("Spočítat cenu")}{" "}<ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
         </div>
         <div className="mt-12 md:mt-16">
           <Reveal>
-            <h3 className={`${display} mb-8 text-center text-[28px] font-bold tracking-[-0.03em] md:text-[36px]`}>Vyzkoušejte si to <em className={`${serif} text-[#2563eb]`}>hned</em></h3>
+            <h3 className={`${display} mb-8 text-center text-[28px] font-bold tracking-[-0.03em] md:text-[36px]`}>{tr("Vyzkoušejte si to")}{" "}<em className={`${serif} text-[#2563eb]`}>{tr("hned")}</em></h3>
             <div className="rounded-[24px] shadow-[0_30px_70px_-35px_rgba(15,23,42,0.45)]"><Estimator /></div>
           </Reveal>
         </div>
       </Band>
 
       <Band labelledBy="steps-title">
-        <SectionHead id="steps-title" label="Proces" title="Jak to" accent="funguje?" />
+        <SectionHead id="steps-title" label={tr("Proces")} title={tr("Jak to")} accent="funguje?" />
         <ol className="flex flex-wrap justify-center gap-6">
           {steps.map((s, i) => (
             <li key={s.title} className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
@@ -299,7 +298,7 @@ export default function HomePage() {
                   <div className="flex flex-1 flex-col p-7">
                     <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.03em] text-balance">{s.title}</h3>
                     <p className="mt-4 flex-1 text-[14px] leading-relaxed text-slate-300">{s.text}</p>
-                    <p className="mt-5 border-t border-white/15 pt-4 text-[14px]"><strong className="font-semibold text-[#8fb4ff]">Od vás:</strong> {s.you}</p>
+                    <p className="mt-5 border-t border-white/15 pt-4 text-[14px]"><strong className="font-semibold text-[#8fb4ff]">{tr("Od vás:")}</strong> {s.you}</p>
                   </div>
                 </div>
               </Reveal>
@@ -309,19 +308,19 @@ export default function HomePage() {
       </Band>
 
       <Band tint labelledBy="compare-title">
-        <SectionHead id="compare-title" label="Proměny" title="Před" accent="a po" lead="Vyberte zakázku a posuňte dělicí čáru." />
+        <SectionHead id="compare-title" label={tr("Proměny")} title={tr("Před")} accent="a po" lead={tr("Vyberte zakázku a posuňte dělicí čáru.")} />
         <Reveal><Compare /></Reveal>
       </Band>
 
       <section className="bg-[#101014] py-12 text-white md:py-20" aria-labelledby="decor-title">
         <div className={wrap}>
-          <SectionHead dark id="decor-title" label="Nadstandard" title="Dekorativní a umělecká" accent="úprava stěn" lead="Když nechcete jen čistou výmalbu. Navrhneme a zrealizujeme výraznější řešení pro byty, domy, showroomy i reprezentativní prostory. Od 850 Kč/m²." />
+          <SectionHead dark id="decor-title" label={tr("Nadstandard")} title={tr("Dekorativní a umělecká")} accent={tr("úprava stěn")} lead={tr("Když nechcete jen čistou výmalbu. Navrhneme a zrealizujeme výraznější řešení pro byty, domy, showroomy i reprezentativní prostory. Od 850 Kč/m².")} />
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {decor.map((src, i) => (
               <li key={src}>
                 <Reveal delay={i * 100}>
                   <div className="relative aspect-[3/4] overflow-hidden rounded-[16px] lg:aspect-[3/5]">
-                    <Image src={src} alt={`Ukázka dekorativní úpravy stěny ${i + 1}`} fill sizes="(min-width: 768px) 340px, 50vw" className="object-cover transition-transform duration-700 hover:scale-[1.05] motion-reduce:transition-none" />
+                    <Image src={src} alt={tr(`Ukázka dekorativní úpravy stěny ${i + 1}`, `Decorative wall finish example ${i + 1}`)} fill sizes="(min-width: 768px) 340px, 50vw" className="object-cover transition-transform duration-700 hover:scale-[1.05] motion-reduce:transition-none" />
                   </div>
                 </Reveal>
               </li>
@@ -339,12 +338,12 @@ export default function HomePage() {
               </div>
             ))}
           </dl>
-          <div className="mt-10 text-center"><Link to="/sluzby/dekorativni-sterky" className={primary}>Chci vědět víc</Link></div>
+          <div className="mt-10 text-center"><Link to="/sluzby/dekorativni-sterky" className={primary}>{tr("Chci vědět víc")}</Link></div>
         </div>
       </section>
 
       <Band labelledBy="team-title">
-        <SectionHead id="team-title" label="Náš tým" title="Kdo k vám" accent="přijde" lead="Rodinná firma: Marek, jeho synové Albert a Vincent a blízcí přátelé Lenka a Pavel." />
+        <SectionHead id="team-title" label={tr("Náš tým")} title={tr("Kdo k vám")} accent={tr("přijde")} lead={tr("Rodinná firma: Marek, jeho synové Albert a Vincent a blízcí přátelé Lenka a Pavel.")} />
         <ul className="grid grid-cols-2 gap-4 text-center sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
           {team.map(([file, name, role], i) => (
             <li key={file}>
@@ -368,18 +367,18 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10 text-center"><Link to="/o-nas" className={secondary}>Víc o nás</Link></div>
+        <div className="mt-10 text-center"><Link to="/o-nas" className={secondary}>{tr("Víc o nás")}</Link></div>
       </Band>
 
       <Band tint labelledBy="reviews-title">
-        <SectionHead id="reviews-title" label="Reference" title="Co říkají" accent="naši klienti" lead="Lidé si nás objednávají hlavně proto, že dorazíme včas, pracujeme čistě a výsledek odpovídá tomu, co jsme slíbili." />
+        <SectionHead id="reviews-title" label={tr("Reference")} title={tr("Co říkají")} accent={tr("naši klienti")} lead={tr("Lidé si nás objednávají hlavně proto, že dorazíme včas, pracujeme čistě a výsledek odpovídá tomu, co jsme slíbili.")} />
         <ul className="grid gap-6 md:grid-cols-2">
           {reviews.map((r, i) => (
             <li key={r.name}>
               <Reveal from={i % 2 ? "right" : "left"} className="h-full">
                 <figure className={`${card} flex h-full flex-col justify-between gap-6 p-7 md:p-9`}>
                   <div>
-                    <p className="mb-4 text-[18px] tracking-[0.2em] text-[#2563eb]" role="img" aria-label="Hodnocení 5 z 5">★★★★★</p>
+                    <p className="mb-4 text-[18px] tracking-[0.2em] text-[#2563eb]" role="img" aria-label={tr("Hodnocení 5 z 5")}>★★★★★</p>
                     <blockquote className="text-[18px] leading-relaxed text-[#27272a]">„{r.text}“</blockquote>
                   </div>
                   <figcaption className="flex items-center gap-3 border-t border-[#0f172a]/8 pt-5 text-[13px] text-[#52525b]">
@@ -394,30 +393,30 @@ export default function HomePage() {
       </Band>
 
       <Band id="faq" labelledBy="faq-title">
-        <SectionHead id="faq-title" label="Otázky & odpovědi" title="Často se nás" accent="ptáte?" />
+        <SectionHead id="faq-title" label={tr("Otázky & odpovědi")} title={tr("Často se nás")} accent={tr("ptáte?")} />
         <Faq />
       </Band>
 
       <section className={`${wrap} pb-12 pt-6`} aria-labelledby="cta-title">
         <Reveal>
           <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#0f172a_0%,#1e3a8a_60%,#2563eb_130%)] px-6 py-14 text-center text-white md:px-14 md:py-24">
-            <h2 id="cta-title" className={`${display} mx-auto max-w-[18ch] text-[clamp(34px,5vw,60px)] font-bold leading-[1.08] tracking-[-0.04em] text-balance`}>Pošlete nám, co chcete <em className={`${serif} text-[#bfd3ff]`}>vymalovat</em></h2>
-            <p className="mx-auto mt-5 max-w-[46ch] text-[16px] leading-relaxed text-white/80">Ozveme se obvykle do 24 hodin a domluvíme termín.</p>
+            <h2 id="cta-title" className={`${display} mx-auto max-w-[18ch] text-[clamp(34px,5vw,60px)] font-bold leading-[1.08] tracking-[-0.04em] text-balance`}>{tr("Pošlete nám, co chcete")}{" "}<em className={`${serif} text-[#bfd3ff]`}>{tr("vymalovat")}</em></h2>
+            <p className="mx-auto mt-5 max-w-[46ch] text-[16px] leading-relaxed text-white/80">{tr("Ozveme se obvykle do 24 hodin a domluvíme termín.")}</p>
             <div data-cta className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link to="/kalkulacka" className={primary}>Spočítat cenu</Link>
+              <Link to="/kalkulacka" className={primary}>{tr("Spočítat cenu")}</Link>
               <a href={`tel:${SITE.phoneE164}`} onClick={call("home_footer_cta")} className={secondary}>{SITE.phoneDisplay}</a>
             </div>
           </div>
         </Reveal>
       </section>
 
-      <section className={`${wrap} pb-16`} aria-label="Kontaktní údaje">
+      <section className={`${wrap} pb-16`} aria-label={tr("Kontaktní údaje")}>
         <dl className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Telefon", SITE.phoneDisplay, `tel:${SITE.phoneE164}`],
+            [tr("Telefon"), SITE.phoneDisplay, `tel:${SITE.phoneE164}`],
             ["E-mail", SITE.email, `mailto:${SITE.email}`],
-            ["Pracovní doba", "Po–Ne 7:00–22:00", ""],
-            ["Kde působíme", "Praha, Praha-západ a Praha-východ", ""],
+            [tr("Pracovní doba"), tr("Po–Ne 7:00–22:00"), ""],
+            [tr("Kde působíme"), tr("Praha, Praha-západ a Praha-východ"), ""],
           ].map(([k, v, href]) => (
             <div key={k} className="border-t border-[#101014]/10 pt-4">
               <dt className="text-[14px] text-[#52525b]">{k}</dt>
@@ -427,7 +426,7 @@ export default function HomePage() {
         </dl>
       </section>
 
-      {!ctaVisible && <Link to="/kalkulacka" aria-label="Spočítat cenu v kalkulačce" className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#101014] text-white shadow-lg ${focus}`}>
+      {!ctaVisible && <Link to="/kalkulacka" aria-label={tr("Spočítat cenu v kalkulačce")} className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#101014] text-white shadow-lg ${focus}`}>
         <CalculatorIcon className="h-6 w-6" aria-hidden="true" />
       </Link>}
     </div>

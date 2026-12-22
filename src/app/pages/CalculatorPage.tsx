@@ -1,3 +1,5 @@
+import { getLocale, tr, perLocale } from "../../i18n";
+import { CZK_PER_EUR, money } from "../../lib/money";
 import { SectionHead } from "../design/design";
 import { ComponentType, SVGProps, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, useInView, AnimatePresence } from "motion/react";
@@ -34,20 +36,20 @@ interface FormState {
   website: string;
 }
 
-const faqItems = [
+const faqItems = perLocale(() => ([
   {
-    q: "Je cena z kalkulačky finální?",
-    a: "Ne. Kalkulačka slouží pro orientační nacenění. Přesnou cenu potvrzujeme po upřesnění detailů zakázky a stavu povrchů.",
+    q: tr("Je cena z kalkulačky finální?"),
+    a: tr("Ne. Kalkulačka slouží pro orientační nacenění. Přesnou cenu potvrzujeme po upřesnění detailů zakázky a stavu povrchů."),
   },
   {
-    q: "Za jak dlouho dostanu odpověď na poptávku?",
-    a: "Poptávky zpracováváme průběžně a ve většině případů reagujeme nejpozději do 24 hodin telefonicky nebo emailem.",
+    q: tr("Za jak dlouho dostanu odpověď na poptávku?"),
+    a: tr("Poptávky zpracováváme průběžně a ve většině případů reagujeme nejpozději do 24 hodin telefonicky nebo emailem."),
   },
   {
-    q: "Co když se formulář nepodaří odeslat?",
-    a: "Na stránce se zobrazí záložní kontakt. Můžete ihned zavolat nebo poslat email s předvyplněnou poptávkou.",
+    q: tr("Co když se formulář nepodaří odeslat?"),
+    a: tr("Na stránce se zobrazí záložní kontakt. Můžete ihned zavolat nebo poslat email s předvyplněnou poptávkou."),
   },
-];
+]));
 
 /* ─── HELPERS ─── */
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -81,7 +83,8 @@ function AnimatedPrice({ value }: { value: number }) {
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
   }, [value]);
-  return <><b>{display.toLocaleString("cs-CZ")}</b></>;
+  const shown = getLocale() === "en" ? Math.round(display / CZK_PER_EUR).toLocaleString("en-GB") : display.toLocaleString("cs-CZ");
+  return <><b>{shown}</b></>;
 }
 
 /* ─── SUB-COMPONENTS ─── */
@@ -325,10 +328,28 @@ export default function CalculatorPage() {
 
   /* ─── MAILTO FALLBACK ─── */
   const createMailtoLink = useCallback(() => {
-    const subject = encodeURIComponent(`Poptávka malířských prací - ${form.name || "Nový zákazník"}`);
-    const body = encodeURIComponent(
-      `Nová poptávka malířských prací\n\nZÁKAZNÍK:\nJméno: ${form.name || "Neuvedeno"}\nEmail: ${form.email}\nTelefon: ${form.phone}\nAdresa: ${form.address || "Neuvedeno"}\nTermín: ${form.realizationDate ? new Date(form.realizationDate).toLocaleDateString("cs-CZ") : "Neuvedeno"}\n\nPROJEKT:\nTyp plochy: ${form.selectedWork === "Půdorys" ? "Podlahová plocha" : "Stěnová plocha"}\nCelková plocha: ${form.totalArea || "0"} m²\n${form.selectedWork === "Půdorys" ? `Výška stropu: ${form.ceilingHeightForPrice} cm\n` : ""}Barvu zajistí: ${form.material === "Ano" ? "Malíř" : "Zákazník"}\nTyp barvy: ${form.paintType}\nPosunutí nábytku: ${form.furnitureMoving}\nZakrývání: ${form.covering}\nÚklid: ${form.cleaning}\nTyp opravy: ${form.repairType}\nPočet místností: ${form.roomCount || "Neuvedeno"}\nTyp prostoru: ${form.spaceType}\nPrázdný prostor: ${form.emptySpace}\nKoberce: ${form.carpets}\n\nPŘIBLIŽNÁ CENA: ${totalPrice.toLocaleString("cs-CZ")} Kč\n\nDODATEČNÉ INFO:\n${form.additionalInfo || "Žádné"}\n\n---\nOdesláno z kalkulačky\nDatum: ${new Date().toLocaleString("cs-CZ")}`
-    );
+    const yn = (v: string) => tr(v, v === "Ano" ? "Yes" : "No");
+    const none = tr("Neuvedeno", "Not given");
+    const rows = [
+      tr("Nová poptávka malířských prací", "New painting enquiry"), "",
+      `${tr("Jméno")}: ${form.name || none}`, `E-mail: ${form.email}`, `${tr("Telefon")}: ${form.phone}`,
+      `${tr("Adresa", "Address")}: ${form.address || none}`,
+      `${tr("Termín")}: ${form.realizationDate ? new Date(form.realizationDate).toLocaleDateString(tr("cs-CZ", "en-GB")) : none}`, "",
+      `${tr("Typ plochy")}: ${form.selectedWork === "Půdorys" ? tr("Podlahová plocha") : tr("Stěnová plocha")}`,
+      `${tr("Celková plocha", "Total area")}: ${form.totalArea || "0"} m²`,
+      ...(form.selectedWork === "Půdorys" ? [`${tr("Výška stropu")}: ${form.ceilingHeightForPrice} cm`] : []),
+      `${tr("Barvu zajistí", "Paint supplied by")}: ${form.material === "Ano" ? tr("Malíř", "Painter") : tr("Zákazník")}`,
+      `${tr("Typ barvy", "Paint")}: ${tr(form.paintType, ({ "Bílá na bílou": "White on white", "Tónovaná barva na bílou": "Tinted on white", "Bílá na tónovanou barvu": "White over tinted" } as Record<string, string>)[form.paintType])}`,
+      `${tr("Posunutí nábytku")}: ${yn(form.furnitureMoving)}`, `${tr("Zakrývání", "Covering")}: ${yn(form.covering)}`,
+      `${tr("Úklid", "Clean-up")}: ${tr(form.cleaning, form.cleaning === "Potřebuji" ? "Yes" : "No")}`,
+      `${tr("Typ opravy")}: ${tr(form.repairType, ({ "Malé": "Minor", "Střední": "Medium", "Velké": "Major", "Žádné": "None" } as Record<string, string>)[form.repairType])}`,
+      `${tr("Počet místností")}: ${form.roomCount || none}`, `${tr("Typ prostoru")}: ${tr(form.spaceType)}`,
+      `${tr("Prázdný prostor", "Empty space")}: ${yn(form.emptySpace)}`, `${tr("Koberce", "Carpets")}: ${yn(form.carpets)}`, "",
+      `${tr("Orientační cena")}: ${money(totalPrice, getLocale())}`, "",
+      `${tr("Doplňující informace")}: ${form.additionalInfo || none}`,
+    ];
+    const subject = encodeURIComponent(`${tr("Poptávka malířských prací", "Painting enquiry")} - ${form.name || tr("Nový zákazník")}`);
+    const body = encodeURIComponent(rows.join("\n"));
     return `mailto:info@malirivcernem.cz?subject=${subject}&body=${body}`;
   }, [form, totalPrice]);
 
@@ -338,7 +359,7 @@ export default function CalculatorPage() {
 
     if (!hasAreaValid) {
       setAreaErr(true);
-      setSubmitMsg({ text: "Před odesláním vyplňte prosím plochu v m².", type: "error" });
+      setSubmitMsg({ text: tr("Před odesláním vyplňte prosím plochu v m²."), type: "error" });
       setShowFallback(false);
       return;
     }
@@ -361,17 +382,18 @@ export default function CalculatorPage() {
         body: JSON.stringify({
           ...form,
           totalPrice,
+          locale: getLocale(),
         }),
       });
 
       const data = (await response.json()) as { ok?: boolean; message?: string };
       if (!response.ok || !data.ok) {
-        throw new Error(data.message || "Odeslání se nepodařilo.");
+        throw new Error((data.message && tr(data.message)) || tr("Odeslání se nepodařilo."));
       }
 
       setSubmitProgress(100);
       setSubmitted(true);
-      setSubmitMsg({ text: data.message || "Poptávka byla odeslána.", type: "success" });
+      setSubmitMsg({ text: (data.message && tr(data.message)) || tr("Poptávka byla odeslána."), type: "success" });
       trackConversion("calculator_inquiry_submitted", {
         areaType: form.selectedWork,
         area: Number(form.totalArea) || 0,
@@ -379,7 +401,7 @@ export default function CalculatorPage() {
       });
       submissionIdRef.current = null;
     } catch {
-      setSubmitMsg({ text: "Automatické odesílání není momentálně dostupné. Použijte prosím přímý kontakt:", type: "error" });
+      setSubmitMsg({ text: tr("Automatické odesílání není momentálně dostupné. Použijte prosím přímý kontakt:"), type: "error" });
       setShowFallback(true);
     } finally {
       setSubmitting(false);
@@ -419,10 +441,8 @@ export default function CalculatorPage() {
 
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <div>
-            <SectionHead h1 id="page-title" label="Online kalkulačka" title="Kalkulačka a" accent="poptávka" lead="Online kalkulačka malování v Praze slouží pro rychlé orientační nacenění malování bytu, pokoje, kanceláře nebo společných prostor domu." />
-            <p className="mx-auto max-w-3xl text-center font-sans text-[#52525b]" style={{ fontSize: "13px", lineHeight: 1.6 }}>
-              Ceny jsou přibližné. Přesnou cenu upřesníme vždy až osobně na místě. Pokud jste s orientační cenou spokojeni, vyplňte prosím povinné údaje a klikněte na odeslat. Ozveme se vám nejpozději do 24 hodin a domluvíme podrobnosti.
-            </p>
+            <SectionHead h1 id="page-title" label={tr("Online kalkulačka")} title={tr("Kalkulačka a")} accent={tr("poptávka")} lead={tr("Online kalkulačka malování v Praze slouží pro rychlé orientační nacenění malování bytu, pokoje, kanceláře nebo společných prostor domu.")} />
+            <p className="mx-auto max-w-3xl text-center font-sans text-[#52525b]" style={{ fontSize: "13px", lineHeight: 1.6 }}>{tr("Ceny jsou přibližné. Přesnou cenu upřesníme vždy až osobně na místě. Pokud jste s orientační cenou spokojeni, vyplňte prosím povinné údaje a klikněte na odeslat. Ozveme se vám nejpozději do 24 hodin a domluvíme podrobnosti.")}</p>
           </div>
         </div>
       </section>
@@ -434,29 +454,27 @@ export default function CalculatorPage() {
             {/* ─── LEFT COLUMN ─── */}
             <div className="flex flex-col gap-7">
               {/* CARD 1: Typ plochy */}
-              <SectionCard icon={HomeIcon} title="Typ plochy" delay={0}>
+              <SectionCard icon={HomeIcon} title={tr("Typ plochy")} delay={0}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
                   <RadioCard
                     selected={form.selectedWork === "Půdorys"}
                     onClick={() => set("selectedWork", "Půdorys")}
-                    label="Podlahová plocha"
-                    descriptions={["rozměr podlahy —", "např. 5×4m = 20 m²"]}
+                    label={tr("Podlahová plocha")}
+                    descriptions={[tr("rozměr podlahy —"), tr("např. 5×4m = 20 m²")]}
                   />
                   <RadioCard
                     selected={form.selectedWork === "Stěna"}
                     onClick={() => set("selectedWork", "Stěna")}
-                    label="Stěnová plocha"
-                    descriptions={["každá stěna i strop", "počítána a sečtena"]}
+                    label={tr("Stěnová plocha")}
+                    descriptions={[tr("každá stěna i strop"), tr("počítána a sečtena")]}
                   />
                 </div>
 
                 <div className="mb-6">
-                  <label className="block text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "14px", fontWeight: 600 }}>
-                    Celková plocha (m²)
-                  </label>
+                  <label className="block text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "14px", fontWeight: 600 }}>{tr("Celková plocha (m²)")}</label>
                   <input
                     type="number"
-                    placeholder="Zadejte plochu v m²"
+                    placeholder={tr("Zadejte plochu v m²")}
                     value={form.totalArea}
                     onChange={(e) => {
                       set("totalArea", e.target.value);
@@ -470,7 +488,7 @@ export default function CalculatorPage() {
                   {areaErr && (
                     <div className="flex items-center gap-2 mt-2 text-red-400" style={{ fontSize: "12px" }}>
                       <ExclamationTriangleIcon className="w-3.5 h-3.5" />
-                      <span>Pro odeslání je potřeba vyplnit plochu v m².</span>
+                      <span>{tr("Pro odeslání je potřeba vyplnit plochu v m².")}</span>
                     </div>
                   )}
                 </div>
@@ -485,8 +503,7 @@ export default function CalculatorPage() {
                       className="overflow-hidden"
                     >
                       <div className="p-4 rounded-xl bg-foreground/[0.02] border border-foreground/5">
-                        <label className="block text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "14px", fontWeight: 600 }}>
-                          Výška stropu <span className="text-foreground/30 font-sans" style={{ fontSize: "12px", fontWeight: 400 }}>(ovlivňuje cenu)</span>
+                        <label className="block text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "14px", fontWeight: 600 }}>{tr("Výška stropu")}{" "}<span className="text-foreground/30 font-sans" style={{ fontSize: "12px", fontWeight: 400 }}>{tr("(ovlivňuje cenu)")}</span>
                         </label>
                         <select
                           value={form.ceilingHeightForPrice}
@@ -494,9 +511,9 @@ export default function CalculatorPage() {
                           className={`${inputNormal} cursor-pointer appearance-none py-3`}
                           style={{ fontSize: "14px" }}
                         >
-                          <option value="250">250 cm - standardní</option>
-                          <option value="350">350 cm - vyšší</option>
-                          <option value="450">450 cm - velmi vysoký</option>
+                          <option value="250">{tr("250 cm - standardní")}</option>
+                          <option value="350">{tr("350 cm - vyšší")}</option>
+                          <option value="450">{tr("450 cm - velmi vysoký")}</option>
                         </select>
                       </div>
                     </motion.div>
@@ -505,31 +522,27 @@ export default function CalculatorPage() {
               </SectionCard>
 
               {/* CARD 2: Materiál a služby */}
-              <SectionCard icon={Square3Stack3DIcon} title="Materiál a služby" subtitle="ovlivňující cenu" delay={0.05}>
+              <SectionCard icon={Square3Stack3DIcon} title={tr("Materiál a služby")} subtitle={tr("ovlivňující cenu")} delay={0.05}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:items-stretch">
                   <div className="flex flex-col gap-8 h-full">
                     <div>
                       <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>
-                        <PaintBrushIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />
-                        Barvu zajistí malíř?
-                      </h3>
+                        <PaintBrushIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />{tr("Barvu zajistí malíř?")}</h3>
                       <div className="flex flex-col gap-2.5">
-                        <ServiceToggle selected={form.material === "Ano"} onClick={() => set("material", "Ano")} label="Ano, malíř zajistí" isPositive />
-                        <ServiceToggle selected={form.material === "Ne"} onClick={() => set("material", "Ne")} label="Ne, mám vlastní" isPositive={false} />
+                        <ServiceToggle selected={form.material === "Ano"} onClick={() => set("material", "Ano")} label={tr("Ano, malíř zajistí")} isPositive />
+                        <ServiceToggle selected={form.material === "Ne"} onClick={() => set("material", "Ne")} label={tr("Ne, mám vlastní")} isPositive={false} />
                       </div>
                     </div>
 
                     <div>
                       <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>
-                        <PaintBrushIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />
-                        Jakou barvou budeme malovat?
-                      </h3>
+                        <PaintBrushIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />{tr("Jakou barvou budeme malovat?")}</h3>
                       <div className="flex flex-col gap-2.5">
                         <RadioCard
                           selected={form.paintType === "Bílá na bílou"}
                           onClick={() => set("paintType", "Bílá na bílou")}
                           label="Bílá na bílou"
-                          descriptions={["v ceně"]}
+                          descriptions={[tr("v ceně")]}
                         />
                         <RadioCard
                           selected={form.paintType === "Tónovaná barva na bílou"}
@@ -541,7 +554,7 @@ export default function CalculatorPage() {
                           selected={form.paintType === "Bílá na tónovanou barvu"}
                           onClick={() => set("paintType", "Bílá na tónovanou barvu")}
                           label="Bílá na tónovanou barvu"
-                          descriptions={["barva v ceně + 30 %"]}
+                          descriptions={[tr("barva v ceně + 30 %")]}
                         />
                       </div>
                     </div>
@@ -550,31 +563,25 @@ export default function CalculatorPage() {
                   <div className="flex flex-col gap-4 md:justify-between h-full">
                     <div>
                       <h3 className="text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "15px", fontWeight: 500 }}>
-                        <ArrowsPointingOutIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />
-                        Posunutí nábytku?
-                      </h3>
+                        <ArrowsPointingOutIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />{tr("Posunutí nábytku?")}</h3>
                       <div className="flex flex-col gap-2.5">
-                        <ServiceToggle selected={form.furnitureMoving === "Ano"} onClick={() => set("furnitureMoving", "Ano")} label="Ano, potřebuji" isPositive />
-                        <ServiceToggle selected={form.furnitureMoving === "Ne"} onClick={() => set("furnitureMoving", "Ne")} label="Ne, vyřeším sám" isPositive={false} />
+                        <ServiceToggle selected={form.furnitureMoving === "Ano"} onClick={() => set("furnitureMoving", "Ano")} label={tr("Ano, potřebuji")} isPositive />
+                        <ServiceToggle selected={form.furnitureMoving === "Ne"} onClick={() => set("furnitureMoving", "Ne")} label={tr("Ne, vyřeším sám")} isPositive={false} />
                       </div>
                     </div>
 
                     <div>
                       <h3 className="text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "15px", fontWeight: 500 }}>
-                        <ShieldCheckIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />
-                        Zakrývání, oblepování?
-                      </h3>
+                        <ShieldCheckIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />{tr("Zakrývání, oblepování?")}</h3>
                       <div className="flex flex-col gap-2.5">
-                        <ServiceToggle selected={form.covering === "Ano"} onClick={() => set("covering", "Ano")} label="Ano, chci" isPositive />
-                        <ServiceToggle selected={form.covering === "Ne"} onClick={() => set("covering", "Ne")} label="Není potřeba" isPositive={false} />
+                        <ServiceToggle selected={form.covering === "Ano"} onClick={() => set("covering", "Ano")} label={tr("Ano, chci")} isPositive />
+                        <ServiceToggle selected={form.covering === "Ne"} onClick={() => set("covering", "Ne")} label={tr("Není potřeba")} isPositive={false} />
                       </div>
                     </div>
 
                     <div>
                       <h3 className="text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "15px", fontWeight: 500 }}>
-                        <SparklesIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />
-                        Úklid po práci?
-                      </h3>
+                        <SparklesIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />{tr("Úklid po práci?")}</h3>
                       <div className="flex flex-col gap-2.5">
                         <ServiceToggle selected={form.cleaning === "Potřebuji"} onClick={() => set("cleaning", "Potřebuji")} label="Potřebuji" isPositive />
                         <ServiceToggle selected={form.cleaning === "Nepotřebuji"} onClick={() => set("cleaning", "Nepotřebuji")} label="Nepotřebuji" isPositive={false} />
@@ -585,66 +592,60 @@ export default function CalculatorPage() {
               </SectionCard>
 
               {/* CARD 3: Typ opravy */}
-              <SectionCard icon={Cog6ToothIcon} title="Typ opravy" delay={0.1}>
+              <SectionCard icon={Cog6ToothIcon} title={tr("Typ opravy")} delay={0.1}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <RadioCard
                     selected={form.repairType === "Malé"}
                     onClick={() => set("repairType", "Malé")}
-                    label="Malé opravy"
-                    descriptions={["malé dírky, vyplnění otvorů", "a opravu drobných trhlin"]}
+                    label={tr("Malé opravy")}
+                    descriptions={[tr("malé dírky, vyplnění otvorů"), tr("a opravu drobných trhlin")]}
                   />
                   <RadioCard
                     selected={form.repairType === "Střední"}
                     onClick={() => set("repairType", "Střední")}
-                    label="Střední opravy"
-                    descriptions={["lokální škrábání menších", "ploch, rozsáhlejší trhliny"]}
+                    label={tr("Střední opravy")}
+                    descriptions={[tr("lokální škrábání menších"), tr("ploch, rozsáhlejší trhliny")]}
                   />
                   <RadioCard
                     selected={form.repairType === "Velké"}
                     onClick={() => set("repairType", "Velké")}
-                    label="Velké opravy"
-                    descriptions={["rozsáhlejší škrábání", "a opravy na větších plochách"]}
+                    label={tr("Velké opravy")}
+                    descriptions={[tr("rozsáhlejší škrábání"), tr("a opravy na větších plochách")]}
                   />
                   <RadioCard
                     selected={form.repairType === "Žádné"}
                     onClick={() => set("repairType", "Žádné")}
-                    label="Žádné opravy"
-                    descriptions={["pouze malování", "bez přípravných prací"]}
+                    label={tr("Žádné opravy")}
+                    descriptions={[tr("pouze malování"), tr("bez přípravných prací")]}
                   />
                 </div>
               </SectionCard>
 
               {/* CARD 4: Další údaje */}
-              <SectionCard icon={Cog6ToothIcon} title="Další údaje" delay={0.15}>
+              <SectionCard icon={Cog6ToothIcon} title={tr("Další údaje")} delay={0.15}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Empty space */}
                   <div>
-                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>
-                      Prázdný prostor?
-                    </h3>
+                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>{tr("Prázdný prostor?")}</h3>
                     <div className="flex flex-col gap-2.5">
-                      <ServiceToggle selected={form.emptySpace === "Ano"} onClick={() => set("emptySpace", "Ano")} label="Ano, prázdný" isPositive />
-                      <ServiceToggle selected={form.emptySpace === "Ne"} onClick={() => set("emptySpace", "Ne")} label="Ne, zařízený" isPositive={false} />
+                      <ServiceToggle selected={form.emptySpace === "Ano"} onClick={() => set("emptySpace", "Ano")} label={tr("Ano, prázdný")} isPositive />
+                      <ServiceToggle selected={form.emptySpace === "Ne"} onClick={() => set("emptySpace", "Ne")} label={tr("Ne, zařízený")} isPositive={false} />
                     </div>
                   </div>
                   {/* Carpets */}
                   <div>
-                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>
-                      Koberce na podlaze?
-                    </h3>
+                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>{tr("Koberce na podlaze?")}</h3>
                     <div className="flex flex-col gap-2.5">
-                      <ServiceToggle selected={form.carpets === "Ano"} onClick={() => set("carpets", "Ano")} label="Ano, jsou koberce" isPositive />
-                      <ServiceToggle selected={form.carpets === "Ne"} onClick={() => set("carpets", "Ne")} label="Ne, holá podlaha" isPositive={false} />
+                      <ServiceToggle selected={form.carpets === "Ano"} onClick={() => set("carpets", "Ano")} label={tr("Ano, jsou koberce")} isPositive />
+                      <ServiceToggle selected={form.carpets === "Ne"} onClick={() => set("carpets", "Ne")} label={tr("Ne, holá podlaha")} isPositive={false} />
                     </div>
                   </div>
                   {/* Room count */}
                   <div>
-                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>
-                      Počet místností
-                    </h3>
+                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>{tr("Počet místností")}</h3>
                     <input
                       type="number"
-                      placeholder="Např. 3"
+                      placeholder={tr("Např. 3")}
                       value={form.roomCount}
                       onChange={(e) => set("roomCount", e.target.value)}
                       className={inputNormal}
@@ -654,31 +655,29 @@ export default function CalculatorPage() {
                   </div>
                   {/* Space type */}
                   <div>
-                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>
-                      Typ prostoru
-                    </h3>
+                    <h3 className="text-foreground font-[family-name:var(--font-display)] mb-3" style={{ fontSize: "15px", fontWeight: 500 }}>{tr("Typ prostoru")}</h3>
                     <select
                       value={form.spaceType}
                       onChange={(e) => set("spaceType", e.target.value)}
                       className={`${inputNormal} cursor-pointer appearance-none`}
                       style={{ fontSize: "15px" }}
                     >
-                      <option value="Pokoj">Pokoj</option>
-                      <option value="Byt">Byt</option>
-                      <option value="Dům">Dům</option>
-                      <option value="Společné prostory">Společné prostory</option>
-                      <option value="Obchod">Obchod</option>
-                      <option value="Pension">Pension</option>
-                      <option value="Kancelář">Kancelář</option>
+                      <option value="Pokoj">{tr("Pokoj")}</option>
+                      <option value="Byt">{tr("Byt")}</option>
+                      <option value="Dům">{tr("Dům")}</option>
+                      <option value="Společné prostory">{tr("Společné prostory")}</option>
+                      <option value="Obchod">{tr("Obchod")}</option>
+                      <option value="Pension">{tr("Pension")}</option>
+                      <option value="Kancelář">{tr("Kancelář")}</option>
                     </select>
                   </div>
                 </div>
               </SectionCard>
 
               {/* CARD 5: Doplňující informace */}
-              <SectionCard icon={ChatBubbleLeftIcon} title="Doplňující informace" delay={0.2}>
+              <SectionCard icon={ChatBubbleLeftIcon} title={tr("Doplňující informace")} delay={0.2}>
                 <textarea
-                  placeholder="Zde můžete napsat jakékoli dodatečné informace o práci..."
+                  placeholder={tr("Zde můžete napsat jakékoli dodatečné informace o práci...")}
                   value={form.additionalInfo}
                   onChange={(e) => set("additionalInfo", e.target.value)}
                   className={`${inputNormal} resize-vertical min-h-[120px]`}
@@ -703,11 +702,11 @@ export default function CalculatorPage() {
                   <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(135deg, rgba(184,168,138,0.06), rgba(192,128,80,0.06))" }} />
 
                   <div className="relative z-10">
-                    <p className="text-white/50 font-sans mb-4" style={{ fontSize: "15px", fontWeight: 300 }}>Orientační cena pro standardní bílý nátěr</p>
+                    <p className="text-white/50 font-sans mb-4" style={{ fontSize: "15px", fontWeight: 300 }}>{tr("Orientační cena pro standardní bílý nátěr")}</p>
                     <div className="font-[family-name:var(--font-display)] text-white mb-3" style={{ fontSize: "clamp(48px, 8vw, 72px)", fontWeight: 300, letterSpacing: "-0.02em" }}>
                       <AnimatedPrice value={totalPrice} />
                     </div>
-                    <p style={{ fontSize: "28px", fontWeight: 300, color: "var(--accent)" }}>Kč</p>
+                    <p style={{ fontSize: "28px", fontWeight: 300, color: "var(--accent)" }}>{tr("Kč")}</p>
                   </div>
                 </div>
               </Reveal>
@@ -717,14 +716,12 @@ export default function CalculatorPage() {
                 <div className="p-7 rounded-[28px]" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.96))", border: "1px solid rgba(15,23,42,0.08)", boxShadow: "0 18px 48px rgba(15,23,42,0.05)" }}>
                   <div className="flex items-center gap-3 mb-6">
                     <UserIcon className="w-5 h-5 text-foreground flex-shrink-0" />
-                    <h2 className="text-foreground font-[family-name:var(--font-display)]" style={{ fontSize: "18px", fontWeight: 600 }}>
-                      Kontaktní údaje
-                    </h2>
+                    <h2 className="text-foreground font-[family-name:var(--font-display)]" style={{ fontSize: "18px", fontWeight: 600 }}>{tr("Kontaktní údaje")}</h2>
                   </div>
 
                   <div className="flex flex-col gap-5">
                     <div className="hidden" aria-hidden="true">
-                      <label htmlFor="calculator-website">Webová stránka</label>
+                      <label htmlFor="calculator-website">{tr("Webová stránka")}</label>
                       <input
                         id="calculator-website"
                         type="text"
@@ -736,14 +733,14 @@ export default function CalculatorPage() {
                     </div>
                     {/* Name */}
                     <div>
-                      <label htmlFor="calculator-name" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>Jméno</label>
+                      <label htmlFor="calculator-name" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>{tr("Jméno")}</label>
                       <input
                         id="calculator-name"
                         name="name"
                         type="text"
                         maxLength={120}
                         autoComplete="name"
-                        placeholder="Vaše jméno"
+                        placeholder={tr("Vaše jméno")}
                         value={form.name}
                         onChange={(e) => set("name", e.target.value)}
                         className={inputNormal}
@@ -754,8 +751,7 @@ export default function CalculatorPage() {
 
                     {/* Phone */}
                     <div>
-                      <label htmlFor="calculator-phone" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>
-                        Telefon {!form.phone.trim() || !phoneRegex.test(form.phone) ? <span className="text-red-400 italic" style={{ fontSize: "11px" }}>nutné vyplnit</span> : null}
+                      <label htmlFor="calculator-phone" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>{tr("Telefon")}{" "}{!form.phone.trim() || !phoneRegex.test(form.phone) ? <span className="text-red-400 italic" style={{ fontSize: "11px" }}>{tr("nutné vyplnit")}</span> : null}
                       </label>
                       <input
                         id="calculator-phone"
@@ -772,7 +768,7 @@ export default function CalculatorPage() {
                       {phoneErr && (
                         <div className="flex items-center gap-2 mt-2 text-red-400" style={{ fontSize: "12px" }}>
                           <ExclamationTriangleIcon className="w-3.5 h-3.5" />
-                          <span>Neplatný formát (použijte: +420 123 456 789)</span>
+                          <span>{tr("Neplatný formát (použijte: +420 123 456 789)")}</span>
                         </div>
                       )}
                     </div>
@@ -780,7 +776,7 @@ export default function CalculatorPage() {
                     {/* Email */}
                     <div>
                       <label htmlFor="calculator-email" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>
-                        E-mail {!form.email.trim() || !emailRegex.test(form.email) ? <span className="text-red-400 italic" style={{ fontSize: "11px" }}>nutné vyplnit</span> : null}
+                        E-mail {!form.email.trim() || !emailRegex.test(form.email) ? <span className="text-red-400 italic" style={{ fontSize: "11px" }}>{tr("nutné vyplnit")}</span> : null}
                       </label>
                       <input
                         id="calculator-email"
@@ -798,21 +794,21 @@ export default function CalculatorPage() {
                       {emailErr && (
                         <div className="flex items-center gap-2 mt-2 text-red-400" style={{ fontSize: "12px" }}>
                           <ExclamationTriangleIcon className="w-3.5 h-3.5" />
-                          <span>Neplatný formát emailu</span>
+                          <span>{tr("Neplatný formát emailu")}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Address */}
                     <div>
-                      <label htmlFor="calculator-address" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>Adresa výmalby</label>
+                      <label htmlFor="calculator-address" className="block font-sans mb-2" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>{tr("Adresa výmalby")}</label>
                       <input
                         id="calculator-address"
                         name="address"
                         type="text"
                         maxLength={250}
                         autoComplete="street-address"
-                        placeholder="Ulice, město"
+                        placeholder={tr("Ulice, město")}
                         value={form.address}
                         onChange={(e) => set("address", e.target.value)}
                         className={inputNormal}
@@ -823,9 +819,7 @@ export default function CalculatorPage() {
 
                     {/* Date */}
                     <div>
-                      <label className="block text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "13px", fontWeight: 600 }}>
-                        Termín realizace
-                      </label>
+                      <label className="block text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "13px", fontWeight: 600 }}>{tr("Termín realizace")}</label>
                       <input
                         type="date"
                         value={form.realizationDate}
@@ -847,11 +841,11 @@ export default function CalculatorPage() {
                 >
                   <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(135deg, rgba(184,168,138,0.06), rgba(192,128,80,0.06))" }} />
                   <div className="relative z-10">
-                    <p className="text-white/50 font-sans mb-2" style={{ fontSize: "14px" }}>Orientační cena pro standardní bílý nátěr</p>
+                    <p className="text-white/50 font-sans mb-2" style={{ fontSize: "14px" }}>{tr("Orientační cena pro standardní bílý nátěr")}</p>
                     <div className="font-[family-name:var(--font-display)] text-white" style={{ fontSize: "48px", fontWeight: 300 }}>
                       <AnimatedPrice value={totalPrice} />
                     </div>
-                    <p style={{ fontSize: "24px", fontWeight: 300, color: "var(--accent)" }}>Kč</p>
+                    <p style={{ fontSize: "24px", fontWeight: 300, color: "var(--accent)" }}>{tr("Kč")}</p>
                   </div>
                 </div>
               </div>
@@ -878,19 +872,13 @@ export default function CalculatorPage() {
                 >
                   {submitted ? (
                     <>
-                      <CheckCircleIcon className="w-5.5 h-5.5" />
-                      POPTÁVKA ODESLÁNA
-                    </>
+                      <CheckCircleIcon className="w-5.5 h-5.5" />{tr("POPTÁVKA ODESLÁNA")}</>
                   ) : submitting ? (
                     <>
-                      <ArrowPathIcon className="w-5.5 h-5.5 animate-spin" />
-                      ODESÍLÁM POPTÁVKU
-                    </>
+                      <ArrowPathIcon className="w-5.5 h-5.5 animate-spin" />{tr("ODESÍLÁM POPTÁVKU")}</>
                   ) : (
                     <>
-                      <PaperAirplaneIcon className="w-5 h-5" />
-                      ODESLAT POPTÁVKU
-                    </>
+                      <PaperAirplaneIcon className="w-5 h-5" />{tr("ODESLAT POPTÁVKU")}</>
                   )}
                 </button>
               </Reveal>
@@ -904,9 +892,7 @@ export default function CalculatorPage() {
                     className="overflow-hidden rounded-xl border border-accent/15 bg-accent/5 px-4 py-3"
                   >
                     <div className="mb-2 flex items-center justify-between gap-4">
-                      <span className="font-sans text-foreground/70" style={{ fontSize: "13px", fontWeight: 600 }}>
-                        Odesílání poptávky
-                      </span>
+                      <span className="font-sans text-foreground/70" style={{ fontSize: "13px", fontWeight: 600 }}>{tr("Odesílání poptávky")}</span>
                       <span className="font-sans text-accent" style={{ fontSize: "13px", fontWeight: 700 }}>
                         {submitProgress}%
                       </span>
@@ -954,9 +940,7 @@ export default function CalculatorPage() {
                     className="overflow-hidden"
                   >
                     <div className="p-5 rounded-xl bg-blue-500/8 border border-blue-400/15">
-                      <p className="text-blue-400 font-sans text-center mb-4" style={{ fontSize: "14px", fontWeight: 500 }}>
-                        Přímý kontakt s poptávkou:
-                      </p>
+                      <p className="text-blue-400 font-sans text-center mb-4" style={{ fontSize: "14px", fontWeight: 500 }}>{tr("Přímý kontakt s poptávkou:")}</p>
                       <div className="flex flex-col gap-3">
                         <a
                           href={createMailtoLink()}
@@ -964,7 +948,7 @@ export default function CalculatorPage() {
                         >
                           <EnvelopeIcon className="w-4.5 h-4.5 text-accent flex-shrink-0" />
                           <div className="flex-1 min-w-0">
-                            <p className="text-foreground font-sans" style={{ fontSize: "14px", fontWeight: 500 }}>Odeslat poptávku emailem</p>
+                            <p className="text-foreground font-sans" style={{ fontSize: "14px", fontWeight: 500 }}>{tr("Odeslat poptávku emailem")}</p>
                             <p className="text-accent font-sans" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>info@malirivcernem.cz</p>
                           </div>
                           <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 text-foreground/30 flex-shrink-0" />
@@ -975,15 +959,13 @@ export default function CalculatorPage() {
                         >
                           <PhoneIcon className="w-4.5 h-4.5 text-accent flex-shrink-0" />
                           <div className="flex-1 min-w-0">
-                            <p className="text-foreground font-sans" style={{ fontSize: "14px", fontWeight: 500 }}>Zavolat</p>
+                            <p className="text-foreground font-sans" style={{ fontSize: "14px", fontWeight: 500 }}>{tr("Zavolat")}</p>
                             <p className="text-accent font-sans" style={{ fontSize: "13px", color: "#6b7785", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 700 }}>+420 732 333 550</p>
                           </div>
                           <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 text-foreground/30 flex-shrink-0" />
                         </a>
                       </div>
-                      <p className="text-foreground/25 font-sans text-center mt-4" style={{ fontSize: "11px" }}>
-                        Kliknutím na email se otevře emailový klient s předvyplněnou poptávkou
-                      </p>
+                      <p className="text-foreground/25 font-sans text-center mt-4" style={{ fontSize: "11px" }}>{tr("Kliknutím na email se otevře emailový klient s předvyplněnou poptávkou")}</p>
                     </div>
                   </motion.div>
                 )}
@@ -993,11 +975,11 @@ export default function CalculatorPage() {
               <Reveal delay={0.25}>
                 <div className="p-6 rounded-[24px]" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.96))", border: "1px solid rgba(15,23,42,0.08)", boxShadow: "0 14px 36px rgba(15,23,42,0.05)" }}>
                   <div className="flex flex-col gap-3 text-foreground/35 font-sans" style={{ fontSize: "12px", lineHeight: 1.6 }}>
-                    <p className="text-foreground/60" style={{ fontWeight: 500 }}>Důležité informace:</p>
-                    <p>• Podkladová penetrace není součástí kalkulace a bude zaceněna jen v případě, že bude potřeba (zjistíme až na místě)</p>
-                    <p>• Cena počítá se standardním bílým nátěrem. Tónované barvy a přemalba z tmavé na bílou nebo z bílé na tónovanou barvu mohou cenu navýšit kvůli více vrstvám a dražší míchané barvě.</p>
-                    <p>• Doprava po Praze je v ceně, okolí Prahy bude zpoplatněno dle vzdálenosti.</p>
-                    <p>• Speciální opravy (strhávání tapet, odstraňování skvrn, celoplošný štuk, stěrkování) jsou naceňovány navíc až na místě.</p>
+                    <p className="text-foreground/60" style={{ fontWeight: 500 }}>{tr("Důležité informace:")}</p>
+                    <p>{tr("• Podkladová penetrace není součástí kalkulace a bude zaceněna jen v případě, že bude potřeba (zjistíme až na místě)")}</p>
+                    <p>{tr("• Cena počítá se standardním bílým nátěrem. Tónované barvy a přemalba z tmavé na bílou nebo z bílé na tónovanou barvu mohou cenu navýšit kvůli více vrstvám a dražší míchané barvě.")}</p>
+                    <p>{tr("• Doprava po Praze je v ceně, okolí Prahy bude zpoplatněno dle vzdálenosti.")}</p>
+                    <p>{tr("• Speciální opravy (strhávání tapet, odstraňování skvrn, celoplošný štuk, stěrkování) jsou naceňovány navíc až na místě.")}</p>
                   </div>
                 </div>
               </Reveal>
@@ -1008,9 +990,7 @@ export default function CalculatorPage() {
                     <span className="text-accent font-[family-name:var(--font-display)] tracking-widest uppercase block mb-3" style={{ fontSize: "11px", fontWeight: 600 }}>
                       FAQ
                     </span>
-                    <h2 className="text-foreground font-[family-name:var(--font-display)]" style={{ fontSize: "22px", fontWeight: 700 }}>
-                      Časté dotazy ke kalkulačce
-                    </h2>
+                    <h2 className="text-foreground font-[family-name:var(--font-display)]" style={{ fontSize: "22px", fontWeight: 700 }}>{tr("Časté dotazy ke kalkulačce")}</h2>
                   </div>
                   <div className="flex flex-col gap-4">
                     {faqItems.map((item) => (

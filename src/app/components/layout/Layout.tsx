@@ -1,3 +1,4 @@
+import { tr, perLocale } from "../../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { logoDarkUrl, logoLightUrl } from "../Logo";
 import { Outlet, Link, useLocation } from "react-router";
@@ -6,25 +7,26 @@ import {
   Bars3Icon, XMarkIcon, ArrowTopRightOnSquareIcon, PhoneIcon, EnvelopeIcon, MapPinIcon,
   ClockIcon, ChevronRightIcon
 } from "@heroicons/react/24/outline";
+import { LanguageSwitch } from "../../design/LanguageSwitch";
 import { SITE } from "../../seo/site";
 import { trackConversion } from "@/lib/analytics";
 
-const navLinks = [
-  { label: "Domů", href: "/" },
-  { label: "Kalkulačka", href: "/kalkulacka" },
-  { label: "Služby", href: "/sluzby" },
-  { label: "Realizace", href: "/realizace" },
-  { label: "O nás", href: "/o-nas" },
-  { label: "Kontakt", href: "/kontakt" },
-];
+const navLinks = perLocale(() => ([
+  { label: tr("Domů"), href: "/" },
+  { label: tr("Kalkulačka"), href: "/kalkulacka" },
+  { label: tr("Služby"), href: "/sluzby" },
+  { label: tr("Realizace"), href: "/realizace" },
+  { label: tr("O nás"), href: "/o-nas" },
+  { label: tr("Kontakt"), href: "/kontakt" },
+]));
 
-const footerServices = [
-  { label: "Malování bytů", href: "/sluzby/malovani-bytu" },
-  { label: "Malování kanceláří", href: "/sluzby/malovani-kancelari" },
-  { label: "Dekorativní stěrky", href: "/sluzby/dekorativni-sterky" },
-  { label: "Malování před prodejem", href: "/sluzby/malovani-pred-prodejem" },
-  { label: "Komerční objekty", href: "/sluzby/komercni-objekty" },
-];
+const footerServices = perLocale(() => ([
+  { label: tr("Malování bytů"), href: "/sluzby/malovani-bytu" },
+  { label: tr("Malování kanceláří"), href: "/sluzby/malovani-kancelari" },
+  { label: tr("Dekorativní stěrky"), href: "/sluzby/dekorativni-sterky" },
+  { label: tr("Malování před prodejem"), href: "/sluzby/malovani-pred-prodejem" },
+  { label: tr("Komerční objekty"), href: "/sluzby/komercni-objekty" },
+]));
 
 function ScrollProgress() {
   const scaleX = useSpring(0, { stiffness: 100, damping: 30 });
@@ -146,7 +148,7 @@ function Navbar() {
               <Link
                 key={link.href}
                 to={link.href}
-                className={`relative px-5 py-2.5 rounded-full transition-all duration-300 ${isActive(link.href)
+                className={`relative px-3 xl:px-5 py-2.5 rounded-full whitespace-nowrap transition-all duration-300 ${isActive(link.href)
                     ? "bg-black text-white"
                     : link.href === "/kalkulacka"
                       ? "text-accent hover:text-accent hover:bg-black/5"
@@ -159,25 +161,24 @@ function Navbar() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
+            <LanguageSwitch />
             <Link
               to="/kalkulacka"
-              className="hidden md:inline-flex items-center gap-2 px-5 h-9 rounded-full text-background transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 hover:scale-[1.02]"
+              className="hidden md:inline-flex lg:hidden xl:inline-flex whitespace-nowrap items-center gap-2 px-5 h-9 rounded-full text-background transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 hover:scale-[1.02]"
               style={{
                 fontSize: "13px", fontWeight: 500,
                 background: "linear-gradient(135deg, var(--foreground) 0%, #1a1a2e 100%)",
               }}
-            >
-              Online kalkulace
-              <ArrowTopRightOnSquareIcon className="w-3 h-3" />
+            >{tr("Online kalkulace")}<ArrowTopRightOnSquareIcon className="w-3 h-3" />
             </Link>
 
             <button
               onClick={() => setMobileOpen((open) => !open)}
-              className="lg:hidden w-9 h-9 flex items-center justify-center cursor-pointer hover:bg-foreground/5 rounded-full transition-colors"
+              className="lg:hidden w-11 h-11 flex items-center justify-center cursor-pointer hover:bg-foreground/5 rounded-full transition-colors"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              aria-label={mobileOpen ? "Zavřít navigaci" : "Otevřít navigaci"}
+              aria-label={mobileOpen ? tr("Zavřít navigaci") : tr("Otevřít navigaci")}
             >
               {mobileOpen ? <XMarkIcon className="w-5 h-5" /> : <Bars3Icon className="w-5 h-5" />}
             </button>
@@ -240,9 +241,7 @@ function Navbar() {
                   fontSize: "16px", fontWeight: 500,
                   background: "linear-gradient(135deg, var(--foreground) 0%, #1a1a2e 100%)",
                 }}
-              >
-                Online kalkulace
-              </Link>
+              >{tr("Online kalkulace")}</Link>
             </motion.div>
           </div>
         </div>
@@ -261,15 +260,11 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
             <img src={logoLightUrl} alt="Malíři v černém" className="h-10 w-auto opacity-90 mb-6" />
-            <p className="opacity-40 font-sans mb-6" style={{ fontSize: "14px", lineHeight: 1.7 }}>
-              Malování bytů, pokojů, kanceláří a dekorativních stěrek v Praze a okolí. Precizní realizace, čistá práce a férová komunikace.
-            </p>
+            <p className="opacity-40 font-sans mb-6" style={{ fontSize: "14px", lineHeight: 1.7 }}>{tr("Malování bytů, pokojů, kanceláří a dekorativních stěrek v Praze a okolí. Precizní realizace, čistá práce a férová komunikace.")}</p>
           </div>
 
           <div>
-            <h4 className="font-[family-name:var(--font-display)] mb-6 opacity-40 tracking-widest uppercase" style={{ fontSize: "11px", fontWeight: 600 }}>
-              Služby
-            </h4>
+            <h4 className="font-[family-name:var(--font-display)] mb-6 opacity-40 tracking-widest uppercase" style={{ fontSize: "11px", fontWeight: 600 }}>{tr("Služby")}</h4>
             <div className="flex flex-col gap-3">
               {footerServices.map((s) => (
                 <Link
@@ -286,9 +281,7 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="font-[family-name:var(--font-display)] mb-6 opacity-40 tracking-widest uppercase" style={{ fontSize: "11px", fontWeight: 600 }}>
-              Kontakt
-            </h4>
+            <h4 className="font-[family-name:var(--font-display)] mb-6 opacity-40 tracking-widest uppercase" style={{ fontSize: "11px", fontWeight: 600 }}>{tr("Kontakt")}</h4>
             <div className="flex flex-col gap-4">
               <a href={`tel:${SITE.phoneE164}`} onClick={() => trackConversion("phone_clicked", { placement: "footer" })} className="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
                 <PhoneIcon className="w-3.5 h-3.5" />
@@ -300,25 +293,23 @@ function Footer() {
               </a>
               <div className="flex items-center gap-3 opacity-50">
                 <MapPinIcon className="w-3.5 h-3.5" />
-                <span className="font-sans" style={{ fontSize: "14px" }}>Praha, Česká republika</span>
+                <span className="font-sans" style={{ fontSize: "14px" }}>{tr("Praha, Česká republika")}</span>
               </div>
               <div className="flex items-center gap-3 opacity-50">
                 <ClockIcon className="w-3.5 h-3.5" />
-                <span className="font-sans" style={{ fontSize: "14px" }}>Po–Ne: 7:00 – 22:00</span>
+                <span className="font-sans" style={{ fontSize: "14px" }}>{tr("Po–Ne: 7:00 – 22:00")}</span>
               </div>
             </div>
           </div>
 
           <div>
-            <h4 className="font-[family-name:var(--font-display)] mb-6 opacity-40 tracking-widest uppercase" style={{ fontSize: "11px", fontWeight: 600 }}>
-              Rychlé odkazy
-            </h4>
+            <h4 className="font-[family-name:var(--font-display)] mb-6 opacity-40 tracking-widest uppercase" style={{ fontSize: "11px", fontWeight: 600 }}>{tr("Rychlé odkazy")}</h4>
             <div className="flex flex-col gap-3">
               {[
-                { label: "Portfolio realizací", href: "/realizace" },
-                { label: "Online kalkulačka", href: "/kalkulacka" },
-                { label: "O společnosti", href: "/o-nas" },
-                { label: "Kariéra", href: "/kontakt" },
+                { label: tr("Portfolio realizací"), href: "/realizace" },
+                { label: tr("Online kalkulačka"), href: "/kalkulacka" },
+                { label: tr("O společnosti"), href: "/o-nas" },
+                { label: tr("Kariéra"), href: "/kontakt" },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -335,8 +326,7 @@ function Footer() {
 
         <div className="border-t border-white/8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="opacity-30 font-sans" style={{ fontSize: "13px" }}>
-            © {new Date().getFullYear()} Malíři v černém. Všechna práva vyhrazena.
-          </p>
+            © {new Date().getFullYear()}{" "}{tr("Malíři v černém. Všechna práva vyhrazena.")}</p>
         </div>
       </div>
     </footer>

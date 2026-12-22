@@ -1,6 +1,6 @@
 import type { GetServerSideProps } from "next";
 import { portfolioProjects } from "@/app/data/portfolioProjects";
-import { SERVICE_SLUGS, SITE } from "@/app/seo/site";
+import { absoluteUrl, SERVICE_SLUGS } from "@/app/seo/site";
 
 const staticPaths = [
   "/",
@@ -29,13 +29,16 @@ function createSitemap() {
     ...portfolioProjects.map((project) => `/realizace/${project.slug}`),
   ];
 
-  const entries = paths.map((path) => {
+  const entries = paths.flatMap((path) => {
     const priority = path === "/" ? "1.0" : path === "/kalkulacka" || path === "/kontakt" ? "0.9" : "0.7";
     const changefreq = path === "/" || path === "/realizace" ? "weekly" : "monthly";
-    return `  <url>\n    <loc>${escapeXml(`${SITE.baseUrl}${path}`)}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+    const alternates = ["cs", "en"]
+      .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escapeXml(absoluteUrl(path, l))}" />`)
+      .join("\n");
+    return ["cs", "en"].map((l) => `  <url>\n    <loc>${escapeXml(absoluteUrl(path, l))}</loc>\n${alternates}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`);
   });
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>`;
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {

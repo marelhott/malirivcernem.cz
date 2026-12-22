@@ -3,6 +3,8 @@ import path from "path";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Čeština bez předpony, angličtina pod /en.
+  i18n: { locales: ["cs", "en"], defaultLocale: "cs", localeDetection: false },
   poweredByHeader: false,
   images: {
     remotePatterns: [
@@ -46,6 +48,7 @@ const nextConfig = {
     return [
       { source: "/dashboard", destination: `${origin}/` },
       { source: "/dashboard/:path*", destination: `${origin}/:path*` },
+      { source: "/en/dashboard", destination: `${origin}/`, locale: false },
     ];
   },
   async headers() {

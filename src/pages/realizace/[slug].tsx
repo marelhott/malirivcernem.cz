@@ -3,20 +3,16 @@ import PortfolioDetailPage from "../../app/pages/PortfolioDetailPage";
 import {
   PORTFOLIO_PROJECT_SLUGS,
   getPortfolioProjectBySlug,
-  type PortfolioProject,
 } from "../../app/data/portfolioProjects";
 
-export default function PortfolioDetailNextPage({
-  project,
-}: {
-  project: PortfolioProject;
-}) {
-  return <PortfolioDetailPage project={project} />;
+export default function PortfolioDetailNextPage({ slug }: { slug: string }) {
+  // Data se vybírají až při vykreslení, aby odpovídala jazyku stránky.
+  return <PortfolioDetailPage project={getPortfolioProjectBySlug(slug)!} />;
 }
 
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => {
   return {
-    paths: PORTFOLIO_PROJECT_SLUGS.map((slug) => ({ params: { slug } })),
+    paths: locales.flatMap((locale) => PORTFOLIO_PROJECT_SLUGS.map((slug) => ({ params: { slug }, locale }))),
     fallback: false,
   };
 };
@@ -30,9 +26,5 @@ export const getStaticProps: GetStaticProps = async (context) => {
     return { notFound: true };
   }
 
-  return {
-    props: {
-      project,
-    },
-  };
+  return { props: { slug: project.slug } };
 };

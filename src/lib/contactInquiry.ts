@@ -5,6 +5,7 @@ export interface ContactInquiryPayload {
   type: string;
   message: string;
   website?: string;
+  locale?: string;
 }
 
 export const contactEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

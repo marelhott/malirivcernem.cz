@@ -88,6 +88,18 @@ ${payload.message}`;
 }
 
 export function createCustomerContactConfirmationEmail(payload: ContactInquiryPayload): EmailContent {
+  if (payload.locale === "en") {
+    const kind = ({ byt: "Flat painting", kancelar: "Office painting", sterky: "Decorative plasters", svj: "Owners' association", jine: "Other" } as Record<string, string>)[payload.type] ?? "Not specified";
+    const intro = `Dear ${payload.name}, we have received your message and will reply as soon as we can, usually within 24 hours.`;
+    return {
+      subject: "We have received your message",
+      html: wrapEmail("Thank you for your message", intro, [
+        renderSection("Summary", [["Type of enquiry", kind], ["E-mail", payload.email], ["Phone", payload.phone.trim() || "Not given"], ["Message", payload.message]]),
+        renderSection("Contact", [["E-mail", "info@malirivcernem.cz"], ["Phone", "+420 732 333 550"]]),
+      ]),
+      text: `${intro}\n\nType of enquiry: ${kind}\nPhone: ${payload.phone.trim() || "Not given"}\n\nMessage:\n${payload.message}\n\nContact:\ninfo@malirivcernem.cz\n+420 732 333 550`,
+    };
+  }
   const type = contactTypeLabel(payload.type);
   const subject = "Potvrzení přijetí zprávy";
   const html = wrapEmail(

@@ -1,3 +1,4 @@
+import { tr, perLocale } from "../../i18n";
 import { SectionHead } from "../design/design";
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
@@ -15,51 +16,51 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
 }
 
 /* Real team members matching the Figma design */
-const team = [
+const team = perLocale(() => ([
   {
     name: "MAREK",
-    role: "Zakladatel",
+    role: tr("Zakladatel"),
     image: "/optimized-safe/team/marek.webp",
   },
   {
     name: "ALBERT",
-    role: "Malíř",
+    role: tr("Malíř"),
     image: "/optimized-safe/team/albert.webp",
   },
   {
     name: "VINCENT",
-    role: "Malíř",
+    role: tr("Malíř"),
     image: "/optimized-safe/team/vincent.webp",
   },
   {
     name: "LENKA",
-    role: "Koordinace",
+    role: tr("Koordinace"),
     image: "/optimized-safe/team/lenka.webp",
   },
   {
     name: "PAVEL",
-    role: "Malíř",
+    role: tr("Malíř"),
     image: "/optimized-safe/team/pavel.webp",
   },
-];
+]));
 
-const timeline = [
-  { year: "~1995", title: "Začátky Marka", desc: "Zakladatel firmy Marek začíná s malbou – postupně získává zkušenosti, které dnes čítají přes 30 let." },
-  { year: "~2015", title: "Založení firmy", desc: "Marek zakládá firmu Malíři v černém s vizí rodinného podniku a moderního přístupu k tradičnímu řemeslu." },
-  { year: "2018", title: "Synové se přidávají", desc: "Albert a Vincent, Markovi synové, se postupně zapojují do firmy a přinášejí novou energii." },
-  { year: "2020", title: "Rozšíření týmu", desc: "K rodinné firmě se přidávají blízcí přátelé – Lenka a Pavel. Tým roste a kapacita se zvyšuje." },
-  { year: "2023", title: "1500+ zakázek", desc: "Překonáváme hranici 1500 úspěšně dokončených zakázek. Důkaz poctivé manuální práce." },
-  { year: "2026", title: "Nová éra", desc: "Online kalkulačka, digitální procesy a neustálý růst. Za námi je přes 30 let zkušeností." },
-];
+const timeline = perLocale(() => ([
+  { year: "~1995", title: tr("Začátky Marka"), desc: tr("Zakladatel firmy Marek začíná s malbou – postupně získává zkušenosti, které dnes čítají přes 30 let.") },
+  { year: "~2015", title: tr("Založení firmy"), desc: tr("Marek zakládá firmu Malíři v černém s vizí rodinného podniku a moderního přístupu k tradičnímu řemeslu.") },
+  { year: "2018", title: tr("Synové se přidávají"), desc: tr("Albert a Vincent, Markovi synové, se postupně zapojují do firmy a přinášejí novou energii.") },
+  { year: "2020", title: tr("Rozšíření týmu"), desc: tr("K rodinné firmě se přidávají blízcí přátelé – Lenka a Pavel. Tým roste a kapacita se zvyšuje.") },
+  { year: "2023", title: tr("1500+ zakázek"), desc: tr("Překonáváme hranici 1500 úspěšně dokončených zakázek. Důkaz poctivé manuální práce.") },
+  { year: "2026", title: tr("Nová éra"), desc: tr("Online kalkulačka, digitální procesy a neustálý růst. Za námi je přes 30 let zkušeností.") },
+]));
 
-const values = [
-  { icon: CogIcon, title: "Preciznost", desc: "Každý detail se počítá.", gradient: "from-[#1e3a5f]/25" },
-  { icon: HeartIcon, title: "Vášeň", desc: "Poctivá manuální práce nás baví.", gradient: "from-[#c08050]/25" },
-  { icon: UserGroupIcon, title: "Rodinné hodnoty", desc: "Jsme rodina — a tak přistupujeme i ke klientům.", gradient: "from-[#8a9a7a]/25" },
-  { icon: ShieldCheckIcon, title: "Spolehlivost", desc: "Na naše slovo se můžete spolehnout.", gradient: "from-accent/25" },
-  { icon: SparklesIcon, title: "Kvalita", desc: "Pouze ověřené materiály a profesionální vybavení.", gradient: "from-[#1e3a5f]/25" },
-  { icon: CheckCircleIcon, title: "Tradice", desc: "Přes 30 let zkušeností zakladatele.", gradient: "from-[#c08050]/25" },
-];
+const values = perLocale(() => ([
+  { icon: CogIcon, title: tr("Preciznost"), desc: tr("Každý detail se počítá."), gradient: "from-[#1e3a5f]/25" },
+  { icon: HeartIcon, title: tr("Vášeň"), desc: tr("Poctivá manuální práce nás baví."), gradient: "from-[#c08050]/25" },
+  { icon: UserGroupIcon, title: tr("Rodinné hodnoty"), desc: tr("Jsme rodina — a tak přistupujeme i ke klientům."), gradient: "from-[#8a9a7a]/25" },
+  { icon: ShieldCheckIcon, title: tr("Spolehlivost"), desc: tr("Na naše slovo se můžete spolehnout."), gradient: "from-accent/25" },
+  { icon: SparklesIcon, title: tr("Kvalita"), desc: tr("Pouze ověřené materiály a profesionální vybavení."), gradient: "from-[#1e3a5f]/25" },
+  { icon: CheckCircleIcon, title: tr("Tradice"), desc: tr("Přes 30 let zkušeností zakladatele."), gradient: "from-[#c08050]/25" },
+]));
 
 export default function AboutPage() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -87,7 +88,7 @@ export default function AboutPage() {
         <div className="absolute w-[700px] h-[700px] -top-[200px] -right-[200px] rounded-full blur-[200px] animate-float-slow pointer-events-none" style={{ background: "rgba(37,99,235,0.10)" }} />
         <div className="absolute w-[400px] h-[400px] bottom-0 -left-[100px] rounded-full blur-[150px] animate-float-reverse pointer-events-none" style={{ background: "rgba(124,58,237,0.08)" }} />
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <SectionHead h1 id="page-title" label="O nás" title="Česká rodinná firma, která společně" accent="má přes 30 let zkušeností" lead={<>Naše firma se věnuje tradičnímu řemeslu. Zakladatel firmy, Marek, má s malbou jako takovou zkušenosti už přes 30 let. Jeho dva synové Albert a Vincent a blízcí přátelé se postupně přidali. Poctivá, manuální práce nás baví a důkazem toho je přes 1500 úspěšně dokončených zakázek.</>} />
+          <SectionHead h1 id="page-title" label={tr("O nás")} title={tr("Česká rodinná firma, která společně")} accent={tr("má přes 30 let zkušeností")} lead={<>{tr("Naše firma se věnuje tradičnímu řemeslu. Zakladatel firmy, Marek, má s malbou jako takovou zkušenosti už přes 30 let. Jeho dva synové Albert a Vincent a blízcí přátelé se postupně přidali. Poctivá, manuální práce nás baví a důkazem toho je přes 1500 úspěšně dokončených zakázek.")}</>} />
         </div>
       </section>
 
@@ -124,7 +125,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="mt-12 md:mt-16"><SectionHead id="about-team" label="Náš tým" title="Jsme Malíři" accent="v černém" /></div>
+            <div className="mt-12 md:mt-16"><SectionHead id="about-team" label={tr("Náš tým")} title={tr("Jsme Malíři")} accent={tr("v černém")} /></div>
           </Reveal>
         </div>
       </section>
@@ -133,7 +134,7 @@ export default function AboutPage() {
       <section className="relative py-12 md:py-20 noise-overlay" ref={timelineRef} style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 50%, var(--s2) 100%)" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="about-path" label="Naše cesta" title="Přes 30 let" accent="vývoje" />
+            <SectionHead id="about-path" label={tr("Naše cesta")} title={tr("Přes 30 let")} accent={tr("vývoje")} />
           </Reveal>
           <div className="relative max-w-3xl mx-auto">
             <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[1px] bg-foreground/8">
@@ -162,7 +163,7 @@ export default function AboutPage() {
       <section className="relative py-12 md:py-20 noise-overlay" style={{ background: "linear-gradient(180deg, var(--s2) 0%, var(--s1) 100%)" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="about-values" label="Hodnoty" title="Na čem" accent="stavíme" />
+            <SectionHead id="about-values" label={tr("Hodnoty")} title={tr("Na čem")} accent={tr("stavíme")} />
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {values.map((v, i) => (

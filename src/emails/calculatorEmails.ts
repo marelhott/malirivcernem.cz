@@ -1,4 +1,5 @@
 import { CalculatorInquiryPayload, formatCalculatorInquiry } from "@/lib/calculatorInquiry";
+import { CZK_PER_EUR, money } from "@/lib/money";
 import { escapeHtml, escapeHtmlWithLineBreaks } from "@/lib/html";
 
 type EmailContent = {
@@ -9,7 +10,7 @@ type EmailContent = {
 
 const logoLightUrl = "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2F1033b565b9b2400284607f0fc2d667a4";
 
-function createEmailShell(title: string, intro: string, body: string, variant: "business" | "customer") {
+function createEmailShell(title: string, intro: string, body: string, variant: "business" | "customer", label = "Kalkulačka poptávky") {
   const leftPanelBackground =
     variant === "business"
       ? "linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%)"
@@ -25,7 +26,7 @@ function createEmailShell(title: string, intro: string, body: string, variant: "
                 <img src="${logoLightUrl}" alt="Malíři v černém" style="display:block;height:38px;width:auto;max-width:260px;" />
               </div>
               <div style="margin-top:28px;">
-                <div style="font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.74);">Kalkulačka poptávky</div>
+                <div style="font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.74);">${escapeHtml(label)}</div>
                 <h1 style="margin:14px 0 0;font-size:42px;line-height:1.05;font-weight:600;letter-spacing:-0.04em;color:#ffffff;">${escapeHtml(title)}</h1>
                 <p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:rgba(255,255,255,0.9);max-width:28ch;">${escapeHtml(intro)}</p>
               </div>
@@ -172,6 +173,7 @@ ${data.additionalInfo}`;
 }
 
 export function createCustomerConfirmationEmail(payload: CalculatorInquiryPayload): EmailContent {
+  if (payload.locale === "en") return createEnglishConfirmationEmail(payload);
   const data = formatCalculatorInquiry(payload);
   const subject = "Potvrzení přijetí poptávky";
 
@@ -227,5 +229,58 @@ Kontakt:
 info@malirivcernem.cz
 +420 732 333 550`;
 
+  return { subject, html, text };
+}
+
+const english: Record<string, string> = {
+  "Malé": "Minor", "Střední": "Medium", "Velké": "Major", "Žádné": "None",
+  "Bílá na bílou": "White on white", "Tónovaná barva na bílou": "Tinted on white", "Bílá na tónovanou barvu": "White over tinted",
+  "Ano": "Yes", "Ne": "No", "Potřebuji": "Yes", "Nepotřebuji": "No",
+};
+
+function createEnglishConfirmationEmail(payload: CalculatorInquiryPayload): EmailContent {
+  const price = money(payload.totalPrice, "en");
+  const note = `Indicative price, converted at ${CZK_PER_EUR.toFixed(2)} CZK/€. We invoice in Czech crowns (${money(payload.totalPrice, "cs")}).`;
+  const date = new Date(payload.realizationDate).toLocaleDateString("en-GB");
+  const rows: Array<[string, string]> = [
+    ["Type of area", payload.selectedWork === "Půdorys" ? "Floor area" : "Wall area"],
+    ["Area", `${payload.totalArea} m²`],
+    ["Repairs", english[payload.repairType]],
+    ["Paint", english[payload.paintType]],
+    ["Moving furniture", english[payload.furnitureMoving]],
+    ["Covering", english[payload.covering]],
+    ["Clean-up", english[payload.cleaning]],
+    ["Address", payload.address],
+    ["Preferred date", date],
+  ];
+  const subject = "We have received your enquiry";
+  const intro = `Thank you, ${payload.name}. We will get back to you within 24 hours.`;
+  const html = createEmailShell(
+    "We have your enquiry",
+    intro,
+    `
+      ${renderInfoCard("Estimated price", price, { large: true, dark: true })}
+      ${renderNoteCard("About the price", note)}
+      ${renderInfoCard("Phone", "+420 732 333 550", { large: true })}
+      ${renderGridCard("Your enquiry", rows)}
+      ${renderGridCard("Contact us", [["E-mail", "info@malirivcernem.cz"], ["Phone", "+420 732 333 550"]])}
+    `,
+    "customer",
+    "Calculator enquiry"
+  );
+  const text = `Dear ${payload.name},
+
+thank you for your enquiry. We will get back to you within 24 hours.
+
+ESTIMATED PRICE
+${price}
+${note}
+
+YOUR ENQUIRY
+${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}
+
+Contact:
+info@malirivcernem.cz
++420 732 333 550`;
   return { subject, html, text };
 }

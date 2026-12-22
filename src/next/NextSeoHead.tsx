@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { resolveSeo, SITE } from "../app/seo/site";
+import { absoluteUrl, resolveSeo, SITE } from "../app/seo/site";
 
 function normalizePath(asPath: string) {
   const path = asPath.split("#")[0].split("?")[0] || "/";
@@ -11,7 +11,8 @@ export default function NextSeoHead() {
   const router = useRouter();
   const path = normalizePath(router.asPath || router.pathname || "/");
   const seo = resolveSeo(path);
-  const canonical = `${SITE.baseUrl}${seo.path}`;
+  const canonical = absoluteUrl(seo.path);
+  const english = router.locale === "en";
   const image = seo.image || SITE.defaultOgImage;
   const robots = seo.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
 
@@ -33,9 +34,9 @@ export default function NextSeoHead() {
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="shortcut icon" href="/favicon.svg" />
       <link rel="manifest" href="/site.webmanifest" />
-      <meta name="language" content="cs" />
+      <meta name="language" content={english ? "en" : "cs"} />
       <meta property="og:type" content="website" />
-      <meta property="og:locale" content="cs_CZ" />
+      <meta property="og:locale" content={english ? "en_GB" : "cs_CZ"} />
       <meta property="og:site_name" content={SITE.name} />
       <meta property="og:title" content={seo.title} />
       <meta property="og:description" content={seo.description} />
@@ -53,9 +54,9 @@ export default function NextSeoHead() {
       <link rel="dns-prefetch" href="https://images.unsplash.com" />
       <link rel="dns-prefetch" href="https://images.pexels.com" />
       <link rel="canonical" href={canonical} />
-      <link rel="alternate" hrefLang="cs-CZ" href={canonical} />
-      <link rel="alternate" hrefLang="cs" href={canonical} />
-      <link rel="alternate" hrefLang="x-default" href={canonical} />
+      <link rel="alternate" hrefLang="cs" href={absoluteUrl(seo.path, "cs")} />
+      <link rel="alternate" hrefLang="en" href={absoluteUrl(seo.path, "en")} />
+      <link rel="alternate" hrefLang="x-default" href={absoluteUrl(seo.path, "cs")} />
       {seo.jsonLd?.map((item, idx) => (
         <script
           key={`jsonld-${idx}`}

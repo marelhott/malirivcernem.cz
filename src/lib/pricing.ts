@@ -1,3 +1,4 @@
+import { money } from "./money.ts";
 export type PricingInput = {
   selectedWork: string;
   totalArea: string;
@@ -57,8 +58,8 @@ export const DEFAULT_PRICING: Omit<PricingInput, "totalArea"> = {
   cleaning: "Potřebuji",
 };
 
-/** Orientační cena pro podlahovou plochu, zaokrouhlená na stovky. */
-export function webPrice(floorArea: number, overrides: Partial<PricingInput> = {}): string {
+/** Orientační cena pro podlahovou plochu, zaokrouhlená na stovky Kč; v angličtině přepočtená na eura. */
+export function webPrice(floorArea: number, overrides: Partial<PricingInput> = {}, lang: "cs" | "en" = "cs"): string {
   const price = calculatePaintingPrice({ ...DEFAULT_PRICING, ...overrides, totalArea: String(floorArea) });
-  return `${(Math.round(price / 100) * 100).toLocaleString("cs-CZ")} Kč`;
+  return money(Math.round(price / 100) * 100, lang);
 }

@@ -27,6 +27,7 @@ export interface CalculatorInquiryPayload {
   realizationDate: string;
   totalPrice: number;
   website?: string;
+  locale?: string;
 }
 
 export const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

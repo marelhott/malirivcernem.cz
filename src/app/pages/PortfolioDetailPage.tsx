@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { Link } from "react-router";
 import { MapPin, Banknote, Calendar, CheckCircle2, ArrowRight } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
@@ -18,9 +19,7 @@ export default function PortfolioDetailPage({
       >
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 relative z-10">
           <div className="mb-8 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-500">
-            <Link to="/realizace" className="hover:text-[#2563eb] transition-colors">
-              Realizace
-            </Link>
+            <Link to="/realizace" className="hover:text-[#2563eb] transition-colors">{tr("Realizace")}</Link>
             <span>/</span>
             <span className="text-slate-900">{project.title}</span>
           </div>
@@ -32,7 +31,7 @@ export default function PortfolioDetailPage({
             <div className="overflow-hidden rounded-2xl">
               <ImageWithFallback
                 src={project.cover}
-                alt={`${project.title} - hlavní fotografie realizace ${project.location}`}
+                alt={tr(`${project.title} - hlavní fotografie realizace ${project.location}`, `${project.title} - main project photo, ${project.location}`)}
                 className="w-full h-full object-cover aspect-[4/5] lg:h-[500px]"
               />
             </div>
@@ -77,9 +76,9 @@ export default function PortfolioDetailPage({
 
                 <div className="flex flex-wrap gap-4 pt-2">
                   {[
-                    { icon: MapPin, label: "Lokalita", value: project.location },
-                    { icon: Banknote, label: "Cena dle kalkulačky", value: project.price },
-                    { icon: Calendar, label: "Termín", value: project.date },
+                    { icon: MapPin, label: tr("Lokalita"), value: project.location },
+                    { icon: Banknote, label: tr("Cena dle kalkulačky"), value: project.price },
+                    { icon: Calendar, label: tr("Termín"), value: project.date },
                   ].map((item) => (
                     <div key={item.label} className="flex items-center gap-3">
                       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
@@ -116,9 +115,7 @@ export default function PortfolioDetailPage({
                 <h2
                   className="font-[family-name:var(--font-display)] text-foreground mb-5"
                   style={{ fontSize: "clamp(24px, 4vw, 36px)", fontWeight: 500, lineHeight: 1.08 }}
-                >
-                  Jak realizace probíhala
-                </h2>
+                >{tr("Jak realizace probíhala")}</h2>
                 <p
                   className="font-sans"
                   style={{ fontSize: "16px", lineHeight: 1.8, color: "#526071", fontWeight: 500 }}
@@ -134,9 +131,7 @@ export default function PortfolioDetailPage({
                 <h2
                   className="font-[family-name:var(--font-display)] text-foreground mb-5"
                   style={{ fontSize: "clamp(24px, 3vw, 34px)", fontWeight: 500, lineHeight: 1.1 }}
-                >
-                  Rozsah provedených prací
-                </h2>
+                >{tr("Rozsah provedených prací")}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.tasks.map((task) => (
                     <div key={task} className="flex items-start gap-3">
@@ -163,41 +158,29 @@ export default function PortfolioDetailPage({
                 <h2
                   className="font-[family-name:var(--font-display)] text-foreground mb-5"
                   style={{ fontSize: "clamp(24px, 3vw, 34px)", fontWeight: 500, lineHeight: 1.1 }}
-                >
-                  Související služba
-                </h2>
+                >{tr("Související služba")}</h2>
                 <p
                   className="font-sans mb-6"
                   style={{ fontSize: "15px", lineHeight: 1.75, color: "#526071", fontWeight: 500 }}
-                >
-                  Tato reference nejlépe odpovídá službě{" "}
-                  <strong>{project.relatedServiceLabel}</strong>. Pokud řešíte
-                  podobný typ prostoru, najdete tam další informace, průběh i
-                  návaznost na kalkulaci.
-                </p>
+                >{tr("Tato reference nejlépe odpovídá službě")}{" "}
+                  <strong>{project.relatedServiceLabel}</strong>{tr(". Pokud řešíte podobný typ prostoru, najdete tam další informace, průběh i návaznost na kalkulaci.")}</p>
                 <div className="flex flex-col gap-3">
                   <Link
                     to={`/sluzby/${project.relatedServiceSlug}`}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:opacity-90"
                     style={{ background: "#2563eb", fontSize: "14px", fontWeight: 700 }}
-                  >
-                    Detail služby
-                    <ArrowRight size={15} />
+                  >{tr("Detail služby")}<ArrowRight size={15} />
                   </Link>
                   <Link
                     to="/kalkulacka"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg transition-all duration-300"
                     style={{ background: "rgba(255,255,255,0.86)", border: "1px solid rgba(15,23,42,0.08)", color: "#334155", fontSize: "14px", fontWeight: 700 }}
-                  >
-                    Spočítat cenu
-                  </Link>
+                  >{tr("Spočítat cenu")}</Link>
                   <Link
                     to="/realizace"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg transition-all duration-300"
                     style={{ background: "rgba(255,255,255,0.82)", border: "1px solid rgba(15,23,42,0.08)", color: "#334155", fontSize: "14px", fontWeight: 700 }}
-                  >
-                    Všechny reference
-                  </Link>
+                  >{tr("Všechny reference")}</Link>
                 </div>
               </div>
 

@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { Link } from "react-router";
 
 export default function NotFoundPage() {
@@ -13,27 +14,19 @@ export default function NotFoundPage() {
         <h1
           className="font-[family-name:var(--font-display)] text-foreground mb-5"
           style={{ fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 700, lineHeight: 1.05 }}
-        >
-          Stránka nebyla nalezena
-        </h1>
-        <p className="text-foreground/50 font-sans mb-8" style={{ fontSize: "16px", lineHeight: 1.7 }}>
-          Tato adresa neexistuje nebo byla přesunuta. Pokračujte na hlavní stránku nebo nás kontaktujte.
-        </p>
+        >{tr("Stránka nebyla nalezena")}</h1>
+        <p className="text-foreground/50 font-sans mb-8" style={{ fontSize: "16px", lineHeight: 1.7 }}>{tr("Tato adresa neexistuje nebo byla přesunuta. Pokračujte na hlavní stránku nebo nás kontaktujte.")}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
             className="inline-flex items-center px-6 py-3 rounded-full text-white"
             style={{ background: "linear-gradient(135deg, var(--accent), var(--copper))", fontSize: "14px", fontWeight: 600 }}
-          >
-            Zpět na domů
-          </Link>
+          >{tr("Zpět na domů")}</Link>
           <Link
             to="/kontakt"
             className="inline-flex items-center px-6 py-3 rounded-full border border-foreground/10 text-foreground/80 hover:text-foreground hover:bg-foreground/5 transition-colors"
             style={{ fontSize: "14px", fontWeight: 500 }}
-          >
-            Kontakt
-          </Link>
+          >{tr("Kontakt")}</Link>
         </div>
       </div>
     </section>

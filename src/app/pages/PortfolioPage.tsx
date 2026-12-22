@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { SectionHead } from "../design/design";
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
@@ -122,9 +123,7 @@ export default function PortfolioPage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <SectionHead h1 id="page-title" label="Portfolio" title="Vyberte si reference" accent="podle typu zakázky" lead={<>Projděte si skutečné realizace podle typu prostoru, lokality a
-              rozsahu. Rychle si uděláte představu, jak podobná zakázka může
-              vypadat časově, cenově i výsledkem.</>} />
+          <SectionHead h1 id="page-title" label="Portfolio" title={tr("Vyberte si reference")} accent={tr("podle typu zakázky")} lead={<>{tr("Projděte si skutečné realizace podle typu prostoru, lokality a rozsahu. Rychle si uděláte představu, jak podobná zakázka může vypadat časově, cenově i výsledkem.")}</>} />
 
         </div>
       </section>
@@ -138,7 +137,7 @@ export default function PortfolioPage() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="pf-featured" label="Výběr realizací" title="Tři typy zakázek, podle kterých se" accent="lidé rozhodují" />
+            <SectionHead id="pf-featured" label={tr("Výběr realizací")} title={tr("Tři typy zakázek, podle kterých se")} accent={tr("lidé rozhodují")} />
           </Reveal>
 
           <div className="grid gap-5 lg:grid-cols-3">
@@ -151,7 +150,7 @@ export default function PortfolioPage() {
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <ImageWithFallback
                       src={project.cover}
-                      alt={`${project.title} - reference malování ${project.location}`}
+                      alt={tr(`${project.title} - reference malování ${project.location}`, `${project.title} - painting project, ${project.location}`)}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -175,15 +174,15 @@ export default function PortfolioPage() {
                     </p>
                     <div className="grid grid-cols-3 gap-3 border-t border-slate-200 pt-4">
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Plocha</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">{tr("Plocha")}</div>
                         <div className="mt-1 text-[13px] font-semibold text-slate-800">{project.area}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Doba</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">{tr("Doba")}</div>
                         <div className="mt-1 text-[13px] font-semibold text-slate-800">{project.duration}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Dle kalkulačky</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">{tr("Dle kalkulačky")}</div>
                         <div className="mt-1 text-[13px] font-semibold text-[#2563eb]">{project.price}</div>
                       </div>
                     </div>
@@ -204,7 +203,7 @@ export default function PortfolioPage() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="pf-all" label="Všechny reference" title="Kompletní přehled" accent="realizací" lead={<>Počet referencí: {filtered.length}</>} />
+            <SectionHead id="pf-all" label={tr("Všechny reference")} title={tr("Kompletní přehled")} accent={tr("realizací")} lead={<>{tr("Počet referencí:")}{" "}{filtered.length}</>} />
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedProjects.map((project, index) => (
@@ -217,7 +216,7 @@ export default function PortfolioPage() {
                     <div className="aspect-[4/3] overflow-hidden relative">
                       <ImageWithFallback
                         src={project.cover}
-                        alt={`${project.title} - reference malování ${project.location}`}
+                        alt={tr(`${project.title} - reference malování ${project.location}`, `${project.title} - painting project, ${project.location}`)}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
@@ -288,9 +287,7 @@ export default function PortfolioPage() {
                             <span
                               className="text-foreground/30 block font-sans"
                               style={{ fontSize: "10px" }}
-                            >
-                              PLOCHA
-                            </span>
+                            >{tr("PLOCHA")}</span>
                             <span
                               className="text-foreground font-[family-name:var(--font-display)]"
                               style={{ fontSize: "13px", fontWeight: 600 }}
@@ -302,9 +299,7 @@ export default function PortfolioPage() {
                             <span
                               className="text-foreground/30 block font-sans"
                               style={{ fontSize: "10px" }}
-                            >
-                              DOBA
-                            </span>
+                            >{tr("DOBA")}</span>
                             <span
                               className="text-foreground font-[family-name:var(--font-display)]"
                               style={{ fontSize: "13px", fontWeight: 600 }}
@@ -317,9 +312,7 @@ export default function PortfolioPage() {
                           <span
                             className="text-foreground/30 block font-sans"
                             style={{ fontSize: "10px" }}
-                          >
-                            DLE KALKULAČKY
-                          </span>
+                          >{tr("DLE KALKULAČKY")}</span>
                           <span
                             className="text-accent font-[family-name:var(--font-display)]"
                             style={{ fontSize: "14px", fontWeight: 700 }}
@@ -333,9 +326,7 @@ export default function PortfolioPage() {
                         <span
                           className="font-[family-name:var(--font-display)]"
                           style={{ fontSize: "12px", fontWeight: 600 }}
-                        >
-                          Zobrazit detail realizace
-                        </span>
+                        >{tr("Zobrazit detail realizace")}</span>
                         <ArrowUpRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
@@ -350,9 +341,7 @@ export default function PortfolioPage() {
               <p
                 className="text-foreground/30 font-sans"
                 style={{ fontSize: "16px" }}
-              >
-                V této kategorii zatím nemáme realizace.
-              </p>
+              >{tr("V této kategorii zatím nemáme realizace.")}</p>
             </div>
           )}
         </div>
@@ -367,13 +356,13 @@ export default function PortfolioPage() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="pf-numbers" label="V číslech" title="Co se opakuje napříč našimi" accent="realizacemi" />
+            <SectionHead id="pf-numbers" label={tr("V číslech")} title={tr("Co se opakuje napříč našimi")} accent="realizacemi" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                { value: "1 500+", label: "Dokončených projektů" },
-                { value: "98 %", label: "Spokojených klientů" },
-                { value: "30+", label: "Let zkušeností" },
-                { value: "85 000+", label: "Natřených m²" },
+                { value: "1 500+", label: tr("Dokončených projektů") },
+                { value: "98 %", label: tr("Spokojených klientů") },
+                { value: "30+", label: tr("Let zkušeností") },
+                { value: "85 000+", label: tr("Natřených m²") },
               ].map((item) => (
                 <div key={item.label} className="text-center p-6 rounded-[12px]" style={{ background: "#e9ecf2", border: "1px solid #d8dceb" }}>
                   <span
@@ -417,29 +406,18 @@ export default function PortfolioPage() {
                   <h2
                     className="text-foreground mb-2"
                     style={{ ...compactSectionTitleStyle, fontSize: "clamp(24px, 3vw, 32px)", lineHeight: 1.08 }}
-                  >
-                    Chcete podobný výsledek u své zakázky?
-                  </h2>
+                  >{tr("Chcete podobný výsledek u své zakázky?")}</h2>
                   <p
                     className="font-sans"
                     style={{ margin: 0, fontSize: "13px", lineHeight: 1.7, color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}
-                  >
-                    Vyberte si odpovídající službu nebo si rovnou spočítejte orientační cenu. Pro srovnání si můžete projít také{" "}
-                    <Link to="/sluzby/malovani-bytu" className="text-accent underline underline-offset-4">
-                      malování bytů
-                    </Link>
+                  >{tr("Vyberte si odpovídající službu nebo si rovnou spočítejte orientační cenu. Pro srovnání si můžete projít také")}{" "}
+                    <Link to="/sluzby/malovani-bytu" className="text-accent underline underline-offset-4">{tr("malování bytů")}</Link>
                     ,{" "}
-                    <Link to="/sluzby/malovani-kancelari" className="text-accent underline underline-offset-4">
-                      malování kanceláří
-                    </Link>
+                    <Link to="/sluzby/malovani-kancelari" className="text-accent underline underline-offset-4">{tr("malování kanceláří")}</Link>
                     ,{" "}
-                    <Link to="/sluzby/malovani-svj" className="text-accent underline underline-offset-4">
-                      malování SVJ
-                    </Link>{" "}
+                    <Link to="/sluzby/malovani-svj" className="text-accent underline underline-offset-4">{tr("malování SVJ")}</Link>{" "}
                     a{" "}
-                    <Link to="/sluzby/dekorativni-sterky" className="text-accent underline underline-offset-4">
-                      dekorativní stěrky
-                    </Link>
+                    <Link to="/sluzby/dekorativni-sterky" className="text-accent underline underline-offset-4">{tr("dekorativní stěrky")}</Link>
                     .
                   </p>
                 </div>
@@ -449,16 +427,12 @@ export default function PortfolioPage() {
                     to="/sluzby"
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-white transition-all duration-300 hover:shadow-lg hover:shadow-accent/20"
                     style={{ background: "linear-gradient(135deg, #2563eb, #4f46e5)", fontSize: "13px", fontWeight: 700 }}
-                  >
-                    Zobrazit služby
-                  </Link>
+                  >{tr("Zobrazit služby")}</Link>
                   <Link
                     to="/kalkulacka"
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full transition-all duration-300"
                     style={{ background: "rgba(255,255,255,0.82)", border: "1px solid rgba(15,23,42,0.08)", color: "#334155", fontSize: "13px", fontWeight: 700 }}
-                  >
-                    Spočítat cenu
-                  </Link>
+                  >{tr("Spočítat cenu")}</Link>
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { tr, perLocale } from "../../i18n";
 import { SectionHead } from "../design/design";
 import React, { useRef } from "react";
 import { Link } from "react-router";
@@ -13,20 +14,20 @@ import {
 } from "@heroicons/react/24/outline";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
-const faqItems = [
+const faqItems = perLocale(() => ([
   {
-    q: "Jak vybrat správnou službu, když si nejsem jistý?",
-    a: "Když váháte, začněte kalkulačkou nebo nám pošlete poptávku. Podle prostoru, stavu zdí a termínu vám doporučíme nejvhodnější řešení.",
+    q: tr("Jak vybrat správnou službu, když si nejsem jistý?"),
+    a: tr("Když váháte, začněte kalkulačkou nebo nám pošlete poptávku. Podle prostoru, stavu zdí a termínu vám doporučíme nejvhodnější řešení."),
   },
   {
-    q: "Děláte i komerční zakázky a SVJ?",
-    a: "Ano. Realizujeme kanceláře, společné prostory, komerční objekty i zakázky pro SVJ a developery včetně etapového postupu.",
+    q: tr("Děláte i komerční zakázky a SVJ?"),
+    a: tr("Ano. Realizujeme kanceláře, společné prostory, komerční objekty i zakázky pro SVJ a developery včetně etapového postupu."),
   },
   {
-    q: "Je možné domluvit prohlídku a přesnější nacenění?",
-    a: "Ano. U větších nebo specifických zakázek si domluvíme prohlídku, upřesníme rozsah prací a připravíme konkrétní nabídku.",
+    q: tr("Je možné domluvit prohlídku a přesnější nacenění?"),
+    a: tr("Ano. U větších nebo specifických zakázek si domluvíme prohlídku, upřesníme rozsah prací a připravíme konkrétní nabídku."),
   },
-];
+]));
 
 /* ─── Icon helper ─── */
 const getServiceIcon = (iconName: string) => {
@@ -66,134 +67,134 @@ function Reveal({
 }
 
 /* ─── Services data ─── */
-const allServices = [
+const allServices = perLocale(() => ([
   {
-    title: "Malování bytů a domů",
+    title: tr("Malování bytů a domů"),
     slug: "malovani-bytu",
-    tag: "Rezidenční",
+    tag: tr("Rezidenční"),
     iconName: "home",
-    eyebrow: "Nejčastější volba pro domácnosti",
-    desc: "Ideální, když chcete čistě a rychle vymalovat byt nebo dům bez starostí s přípravou a úklidem.",
+    eyebrow: tr("Nejčastější volba pro domácnosti"),
+    desc: tr("Ideální, když chcete čistě a rychle vymalovat byt nebo dům bez starostí s přípravou a úklidem."),
     features: [
-      "Kompletní zakrytí nábytku a podlah",
-      "Prémiové barvy Dulux / Caparol",
-      "Poradenství při výběru barev zdarma",
+      tr("Kompletní zakrytí nábytku a podlah"),
+      tr("Prémiové barvy Dulux / Caparol"),
+      tr("Poradenství při výběru barev zdarma"),
     ],
-    price: "Od 85 Kč/m² stěn",
-    priceNote: "podle stavu zdí a rozsahu přípravy",
-    cta: "Zjistit cenu",
+    price: tr("Od 85 Kč/m² stěn"),
+    priceNote: tr("podle stavu zdí a rozsahu přípravy"),
+    cta: tr("Zjistit cenu"),
     featured: true,
     color: "#2563eb",
     image:
       "/YuSeW8kAj7srJw931dYFVht6BY.avif",
   },
   {
-    title: "Malování před prodejem nebo pronájmem",
+    title: tr("Malování před prodejem nebo pronájmem"),
     slug: "malovani-pred-prodejem",
-    tag: "Osobní",
+    tag: tr("Osobní"),
     iconName: "home",
-    eyebrow: "Když potřebujete byt rychle připravit",
-    desc: "Rychlé osvěžení interiéru před focením, prodejem nebo novým nájemníkem. Cíl je čistý, neutrální a dobře prezentovatelný prostor.",
+    eyebrow: tr("Když potřebujete byt rychle připravit"),
+    desc: tr("Rychlé osvěžení interiéru před focením, prodejem nebo novým nájemníkem. Cíl je čistý, neutrální a dobře prezentovatelný prostor."),
     features: [
-      "Neutralizace intenzivních barev",
-      "Rychlá realizace — 1–2 dny",
-      "Zvýšíme atraktivitu na trhu",
+      tr("Neutralizace intenzivních barev"),
+      tr("Rychlá realizace — 1–2 dny"),
+      tr("Zvýšíme atraktivitu na trhu"),
     ],
-    price: "Od 85 Kč/m² stěn",
-    priceNote: "u standardně připravených ploch",
-    cta: "Chci tuto službu",
+    price: tr("Od 85 Kč/m² stěn"),
+    priceNote: tr("u standardně připravených ploch"),
+    cta: tr("Chci tuto službu"),
     color: "#4f9fb8",
     image:
       "https://cdn.builder.io/api/v1/image/assets%2Fac4f22b6755541c6871d8f6adda59355%2F6f785ac818cd4504aa3ddbdcc553358c",
   },
   {
-    title: "Malování kanceláří a komerčních prostor",
+    title: tr("Malování kanceláří a komerčních prostor"),
     slug: "malovani-kancelari",
-    tag: "Komerční",
+    tag: tr("Komerční"),
     iconName: "building",
-    eyebrow: "Pro firmy, které nechtějí brzdit provoz",
-    desc: "Malování kanceláří, ordinací a provozoven v časech, které co nejméně omezí váš běžný chod.",
+    eyebrow: tr("Pro firmy, které nechtějí brzdit provoz"),
+    desc: tr("Malování kanceláří, ordinací a provozoven v časech, které co nejméně omezí váš běžný chod."),
     features: [
-      "Realizace mimo pracovní dobu",
-      "Korporátní barvy dle CI",
-      "Pojištění do 5 mil. Kč",
+      tr("Realizace mimo pracovní dobu"),
+      tr("Korporátní barvy dle CI"),
+      tr("Pojištění do 5 mil. Kč"),
     ],
-    price: "Od 85 Kč/m² stěn",
-    priceNote: "podle rozsahu a režimu prací",
-    cta: "Nechat nacenit",
+    price: tr("Od 85 Kč/m² stěn"),
+    priceNote: tr("podle rozsahu a režimu prací"),
+    cta: tr("Nechat nacenit"),
     featured: true,
     color: "#6b8f71",
     image:
       "/optimized-safe/office.webp",
   },
   {
-    title: "Malování penzionů, restaurací a menších hotelů",
+    title: tr("Malování penzionů, restaurací a menších hotelů"),
     slug: "komercni-objekty",
-    tag: "Provozovny",
+    tag: tr("Provozovny"),
     iconName: "store",
-    eyebrow: "Když je důležitý vzhled i termín",
-    desc: "Pomůžeme vám upravit interiér tak, aby působil čistě na hosty i zákazníky a zároveň zbytečně neomezil provoz.",
+    eyebrow: tr("Když je důležitý vzhled i termín"),
+    desc: tr("Pomůžeme vám upravit interiér tak, aby působil čistě na hosty i zákazníky a zároveň zbytečně neomezil provoz."),
     features: [
-      "Flexibilní termíny bez příplatků",
-      "Odolné a omyvatelné nátěry",
-      "Kompletní fotodokumentace",
+      tr("Flexibilní termíny bez příplatků"),
+      tr("Odolné a omyvatelné nátěry"),
+      tr("Kompletní fotodokumentace"),
     ],
-    price: "Od 85 Kč/m² stěn",
-    priceNote: "u běžných provozních prostor",
-    cta: "Zjistit možnosti",
+    price: tr("Od 85 Kč/m² stěn"),
+    priceNote: tr("u běžných provozních prostor"),
+    cta: tr("Zjistit možnosti"),
     color: "#c9982d",
     image:
       "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2F813e356566e0424cbba8f945a4b5a0bc",
   },
   {
-    title: "Společné prostory (SVJ)",
+    title: tr("Společné prostory (SVJ)"),
     slug: "malovani-svj",
-    tag: "SVJ a domy",
+    tag: tr("SVJ a domy"),
     iconName: "users",
-    eyebrow: "Pro SVJ a správce domů",
-    desc: "Chodby a schodiště řešíme tak, aby práce fungovala i v obydleném domě a komunikace byla jednoduchá.",
+    eyebrow: tr("Pro SVJ a správce domů"),
+    desc: tr("Chodby a schodiště řešíme tak, aby práce fungovala i v obydleném domě a komunikace byla jednoduchá."),
     features: [
-      "Etapová realizace v domě",
-      "Hromadné slevy pro SVJ",
-      "Koordinace s výborem SVJ",
+      tr("Etapová realizace v domě"),
+      tr("Hromadné slevy pro SVJ"),
+      tr("Koordinace s výborem SVJ"),
     ],
-    price: "Individuální",
+    price: tr("Individuální"),
     priceNote: "podle velikosti domu",
-    cta: "Nechat si poradit",
+    cta: tr("Nechat si poradit"),
     featured: true,
     color: "#6b8f71",
     image:
       "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2Ffe0d5ae8e8b3454e951a42634b8be26d",
   },
   {
-    title: "Dekorativní úprava zdí",
+    title: tr("Dekorativní úprava zdí"),
     slug: "dekorativni-sterky",
-    tag: "Speciální",
+    tag: tr("Speciální"),
     iconName: "palette",
-    eyebrow: "Když chcete výraznější výsledek než klasickou výmalbu",
-    desc: "Stěrky, dekorativní techniky a autorské úpravy pro interiéry, které mají působit originálně a reprezentativně.",
+    eyebrow: tr("Když chcete výraznější výsledek než klasickou výmalbu"),
+    desc: tr("Stěrky, dekorativní techniky a autorské úpravy pro interiéry, které mají působit originálně a reprezentativně."),
     features: [
-      "Microcement a benátský štuk",
-      "Vzorky a vizualizace zdarma",
-      "Voděodolné úpravy pro wellness",
+      tr("Microcement a benátský štuk"),
+      tr("Vzorky a vizualizace zdarma"),
+      tr("Voděodolné úpravy pro wellness"),
     ],
-    price: "Od 850 Kč/m²",
+    price: tr("Od 850 Kč/m²"),
     priceNote: "podle typu techniky a podkladu",
-    cta: "Chci návrh",
+    cta: tr("Chci návrh"),
     color: "#b8a88a",
     image:
       "https://cdn.builder.io/api/v1/image/assets%2Fa5554564c4f74e77865d4ed815b30c3c%2Fc56ff688f14e45aabf5bbee2d3fe87bc",
   },
-];
+]));
 
-const quickLinks = [
-  { label: "Byty a domy", slug: "malovani-bytu" },
-  { label: "Před prodejem", slug: "malovani-pred-prodejem" },
-  { label: "Kanceláře", slug: "malovani-kancelari" },
-  { label: "Penziony a restaurace", slug: "komercni-objekty" },
-  { label: "SVJ a domy", slug: "malovani-svj" },
-  { label: "Dekorativní stěny", slug: "dekorativni-sterky" },
-];
+const quickLinks = perLocale(() => ([
+  { label: tr("Byty a domy"), slug: "malovani-bytu" },
+  { label: tr("Před prodejem"), slug: "malovani-pred-prodejem" },
+  { label: tr("Kanceláře"), slug: "malovani-kancelari" },
+  { label: tr("Penziony a restaurace"), slug: "komercni-objekty" },
+  { label: tr("SVJ a domy"), slug: "malovani-svj" },
+  { label: tr("Dekorativní stěny"), slug: "dekorativni-sterky" },
+]));
 
 /* ─── Page ─── */
 export default function ServicesPage() {
@@ -276,9 +277,7 @@ export default function ServicesPage() {
         />
 
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
-          <SectionHead h1 id="page-title" label="Naše služby" title="Vyberte si službu" accent="podle typu zakázky" lead={<>Ať řešíte běžné malování bytu, přípravu nemovitosti před prodejem,
-              kanceláře nebo společné prostory domu, tady rychle poznáte, co je
-              pro vás nejvhodnější a s jakou cenou zhruba počítat.</>} />
+          <SectionHead h1 id="page-title" label={tr("Naše služby")} title={tr("Vyberte si službu")} accent={tr("podle typu zakázky")} lead={<>{tr("Ať řešíte běžné malování bytu, přípravu nemovitosti před prodejem, kanceláře nebo společné prostory domu, tady rychle poznáte, co je pro vás nejvhodnější a s jakou cenou zhruba počítat.")}</>} />
         </div>
       </section>
 
@@ -338,9 +337,7 @@ export default function ServicesPage() {
                             </span>
                           </div>
                           {s.featured && (
-                            <div className="inline-flex rounded-full border border-[#2563eb]/15 bg-[#2563eb]/8 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563eb]">
-                              Doporučeno
-                            </div>
+                            <div className="inline-flex rounded-full border border-[#2563eb]/15 bg-[#2563eb]/8 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563eb]">{tr("Doporučeno")}</div>
                           )}
                         </div>
 
@@ -388,9 +385,7 @@ export default function ServicesPage() {
                                 fontWeight: 700,
                                 marginBottom: "4px",
                               }}
-                            >
-                              ORIENTAČNÍ CENA
-                            </span>
+                            >{tr("ORIENTAČNÍ CENA")}</span>
                             <span
                               style={{ fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: 500, color: "#0f172a", letterSpacing: "-0.02em" }}
                             >
@@ -437,23 +432,15 @@ export default function ServicesPage() {
               <div className="flex flex-col justify-center">
                 <span
                   className="mb-3 inline-flex w-fit rounded-full bg-slate-950 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white"
-                >
-                  Další krok
-                </span>
+                >{tr("Další krok")}</span>
                 <h2
                   className="text-foreground mb-5"
                   style={compactSectionTitleStyle}
-                >
-                  Nevíte, kterou službu zvolit?
-                </h2>
+                >{tr("Nevíte, kterou službu zvolit?")}</h2>
                 <p
                   className="max-w-[58ch] font-sans text-slate-600"
                   style={{ fontSize: "14px", lineHeight: 1.68, fontWeight: 500 }}
-                >
-                  Když už víte typ prostoru, spočítejte si orientační cenu.
-                  Pokud je zakázka specifičtější nebo potřebujete potvrdit postup,
-                  ozvěte se a navrhneme nejlepší řešení.
-                </p>
+                >{tr("Když už víte typ prostoru, spočítejte si orientační cenu. Pokud je zakázka specifičtější nebo potřebujete potvrdit postup, ozvěte se a navrhneme nejlepší řešení.")}</p>
               </div>
               <div className="grid gap-4 md:grid-cols-1">
                 <Link
@@ -461,17 +448,11 @@ export default function ServicesPage() {
                   className="group flex min-h-[126px] flex-col justify-between rounded-[22px] border border-[#2563eb]/10 bg-[linear-gradient(145deg,#2449a5_0%,#3264ea_68%,#5a4df0_100%)] p-4 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(37,99,235,0.18)]"
                 >
                   <div>
-                    <div className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/70">
-                      Doporučeno
-                    </div>
-                    <div style={{ ...compactSectionTitleStyle, color: "#ffffff", fontSize: "clamp(22px, 3vw, 34px)", lineHeight: 1.02 }}>
-                      Spočítat orientační cenu
-                    </div>
+                    <div className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/70">{tr("Doporučeno")}</div>
+                    <div style={{ ...compactSectionTitleStyle, color: "#ffffff", fontSize: "clamp(22px, 3vw, 34px)", lineHeight: 1.02 }}>{tr("Spočítat orientační cenu")}</div>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-white/84">
-                      Vyplníte pár údajů a hned víte, od čeho se odpíchnout.
-                    </span>
+                    <span className="text-[12px] font-semibold text-white/84">{tr("Vyplníte pár údajů a hned víte, od čeho se odpíchnout.")}</span>
                     <ArrowRightIcon className="h-5 w-5 flex-shrink-0 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
@@ -480,17 +461,11 @@ export default function ServicesPage() {
                   className="group flex min-h-[126px] flex-col justify-between rounded-[22px] border border-slate-200 bg-white p-4 text-slate-900 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_42px_rgba(15,23,42,0.06)]"
                 >
                   <div>
-                    <div className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                      Osobní konzultace
-                    </div>
-                    <div style={{ ...compactSectionTitleStyle, fontSize: "clamp(22px, 3vw, 34px)", lineHeight: 1.02 }}>
-                      Chci poradit s výběrem
-                    </div>
+                    <div className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500">{tr("Osobní konzultace")}</div>
+                    <div style={{ ...compactSectionTitleStyle, fontSize: "clamp(22px, 3vw, 34px)", lineHeight: 1.02 }}>{tr("Chci poradit s výběrem")}</div>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-slate-600">
-                      Pro složitější prostory, SVJ nebo když chcete přesnější nabídku.
-                    </span>
+                    <span className="text-[12px] font-semibold text-slate-600">{tr("Pro složitější prostory, SVJ nebo když chcete přesnější nabídku.")}</span>
                     <ArrowRightIcon className="h-5 w-5 flex-shrink-0 text-slate-700 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
@@ -506,7 +481,7 @@ export default function ServicesPage() {
       >
         <div className="max-w-[1000px] mx-auto px-6 md:px-10 relative z-10">
           <Reveal>
-            <SectionHead id="services-faq" label="FAQ" title="Časté dotazy" accent="ke službám" lead="To hlavní, co lidé řeší ještě před odesláním poptávky nebo před prvním telefonátem." />
+            <SectionHead id="services-faq" label="FAQ" title={tr("Časté dotazy")} accent={tr("ke službám")} lead={tr("To hlavní, co lidé řeší ještě před odesláním poptávky nebo před prvním telefonátem.")} />
           </Reveal>
           <div className="grid gap-4">
             {faqItems.map((item, i) => (
