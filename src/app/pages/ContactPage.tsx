@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { getLocale, tr, perLocale } from "../../i18n";
 import { SectionHead } from "../design/design";
 import { useState, useRef, useMemo } from "react";
@@ -231,7 +232,7 @@ export default function ContactPage() {
 
               <div className="rounded-[12px] p-4 md:p-5 mt-6" style={{ background: "#f0f2f7", border: "1px solid #dfe3f0" }}>
                 <h3 className="font-[family-name:var(--font-display)] text-foreground mb-2" style={{ fontSize: "16px", fontWeight: 600, lineHeight: 1.08 }}>{tr("Kontakt pro malování bytů, kanceláří a SVJ v Praze")}</h3>
-                <p className="font-sans mb-2" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>{tr("Kontaktní formulář slouží pro rychlou poptávku malování bytu, pokoje, kanceláře nebo společných prostor domu. Pokud už víte základní rozměry a rozsah prací, doporučujeme nejdřív navštívit")}{" "}<a href="/kalkulacka" className="text-accent underline underline-offset-2">{tr("kalkulačku malování")}</a>{tr(", kde si spočítáte orientační cenu.")}</p>
+                <p className="font-sans mb-2" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>{tr("Kontaktní formulář slouží pro rychlou poptávku malování bytu, pokoje, kanceláře nebo společných prostor domu. Pokud už víte základní rozměry a rozsah prací, doporučujeme nejdřív navštívit")}{" "}<Link to="/kalkulacka" className="text-accent underline underline-offset-2">{tr("kalkulačku malování")}</Link>{tr(", kde si spočítáte orientační cenu.")}</p>
                 <p className="font-sans" style={{ fontSize: "13px", lineHeight: 1.6, color: "rgba(74, 74, 74, 1)", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 400 }}>{tr("U větších realizací pro kanceláře, SVJ, restaurace nebo developery nám stačí stručný popis zakázky a kontakt. Ozveme se zpět a navrhneme další postup, termín i přesnější rozpočet.")}</p>
               </div>
             </div>
@@ -256,8 +257,8 @@ export default function ContactPage() {
                     <div className="relative z-10">
                       <h4 className="mb-3" style={{ fontSize: "18px", fontWeight: 600 }}>{tr("Rychlá kalkulace")}</h4>
                       <p className="font-sans mb-6" style={{ fontSize: "14px", lineHeight: 1.68, color: "#526071", fontFamily: "'Manrope', var(--font-sans)", fontWeight: 500 }}>{tr("Spočítejte si orientační cenu online ihned.")}</p>
-                      <a href="/kalkulacka" className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:opacity-90" style={{ background: "#2563eb", fontSize: "13px", fontWeight: 700, fontFamily: "'Manrope', var(--font-sans)", letterSpacing: "0.03em" }}>{tr("Online kalkulačka")}{" "}<ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                      </a>
+                      <Link to="/kalkulacka" className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:opacity-90" style={{ background: "#2563eb", fontSize: "13px", fontWeight: 700, fontFamily: "'Manrope', var(--font-sans)", letterSpacing: "0.03em" }}>{tr("Online kalkulačka")}{" "}<ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </Link>
                     </div>
                   </div>
                 </Reveal>
