@@ -541,19 +541,19 @@ export default function CalculatorPage() {
                         <RadioCard
                           selected={form.paintType === "Bílá na bílou"}
                           onClick={() => set("paintType", "Bílá na bílou")}
-                          label="Bílá na bílou"
+                          label={tr("Bílá na bílou")}
                           descriptions={[tr("v ceně")]}
                         />
                         <RadioCard
                           selected={form.paintType === "Tónovaná barva na bílou"}
                           onClick={() => set("paintType", "Tónovaná barva na bílou")}
-                          label="Tónovaná barva na bílou"
+                          label={tr("Tónovaná barva na bílou")}
                           descriptions={["+ cena barvy + 30 %"]}
                         />
                         <RadioCard
                           selected={form.paintType === "Bílá na tónovanou barvu"}
                           onClick={() => set("paintType", "Bílá na tónovanou barvu")}
-                          label="Bílá na tónovanou barvu"
+                          label={tr("Bílá na tónovanou barvu")}
                           descriptions={[tr("barva v ceně + 30 %")]}
                         />
                       </div>
@@ -583,8 +583,8 @@ export default function CalculatorPage() {
                       <h3 className="text-foreground font-[family-name:var(--font-display)] mb-2" style={{ fontSize: "15px", fontWeight: 500 }}>
                         <SparklesIcon className="w-3.5 h-3.5 inline mr-2 text-[#2563eb]" />{tr("Úklid po práci?")}</h3>
                       <div className="flex flex-col gap-2.5">
-                        <ServiceToggle selected={form.cleaning === "Potřebuji"} onClick={() => set("cleaning", "Potřebuji")} label="Potřebuji" isPositive />
-                        <ServiceToggle selected={form.cleaning === "Nepotřebuji"} onClick={() => set("cleaning", "Nepotřebuji")} label="Nepotřebuji" isPositive={false} />
+                        <ServiceToggle selected={form.cleaning === "Potřebuji"} onClick={() => set("cleaning", "Potřebuji")} label={tr("Potřebuji")} isPositive />
+                        <ServiceToggle selected={form.cleaning === "Nepotřebuji"} onClick={() => set("cleaning", "Nepotřebuji")} label={tr("Nepotřebuji")} isPositive={false} />
                       </div>
                     </div>
                   </div>

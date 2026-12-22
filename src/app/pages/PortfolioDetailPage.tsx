@@ -189,7 +189,7 @@ export default function PortfolioDetailPage({
                   <div key={`${image}-${index}`} className="overflow-hidden rounded-2xl">
                     <ImageWithFallback
                       src={image}
-                      alt={`${project.title} - fotografie realizace ${index + 1}`}
+                      alt={tr(`${project.title} - fotografie realizace ${index + 1}`, `${project.title} - project photo ${index + 1}`)}
                       className="w-full h-full object-cover aspect-[4/3]"
                       loading="lazy"
                     />

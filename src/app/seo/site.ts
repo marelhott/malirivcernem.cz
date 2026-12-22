@@ -543,7 +543,7 @@ function portfolioDetailSeo(pathname: string): SeoPayload | null {
   if (!project) return null;
 
   const title = tr(`${project.title} | Reference malování ${project.location}`, `${project.title} | Painting project ${project.location}`);
-  const description = `${project.desc} Lokalita ${project.location}, plocha ${project.area}, doba realizace ${project.duration}.`;
+  const description = tr(`${project.desc} Lokalita ${project.location}, plocha ${project.area}, doba realizace ${project.duration}.`, `${project.desc} Location: ${project.location}, area ${project.area}, duration ${project.duration}.`);
   const path = `/realizace/${project.slug}`;
 
   return {

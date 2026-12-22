@@ -853,5 +853,14 @@
  "Zpráva byla odeslána. Potvrzovací e-mail se nepodařilo doručit.": "Your message has been sent. The confirmation e-mail could not be delivered.",
  "Zpráva byla odeslána a potvrzení jsme poslali na váš e-mail.": "Your message has been sent and we e-mailed you a confirmation.",
  "Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo doručit.": "Your enquiry has been sent. The confirmation e-mail could not be delivered.",
- "Poptávka byla odeslána a potvrzení jsme poslali na váš e-mail.": "Your enquiry has been sent and we e-mailed you a confirmation."
+ "Poptávka byla odeslána a potvrzení jsme poslali na váš e-mail.": "Your enquiry has been sent and we e-mailed you a confirmation.",
+ "Žádné": "None",
+ "Malé": "Minor",
+ "Střední": "Medium",
+ "Velké": "Major",
+ "Bílá na bílou": "White on white",
+ "Tónovaná barva na bílou": "Tinted paint on white",
+ "Bílá na tónovanou barvu": "White over tinted",
+ "Potřebuji": "Yes, please",
+ "Nepotřebuji": "Not needed"
 }

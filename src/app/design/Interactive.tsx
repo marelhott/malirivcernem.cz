@@ -72,7 +72,7 @@ export function Estimator() {
         <fieldset>
           <legend className="mb-3 text-[16px] font-semibold">{tr("Opravy zdí")}</legend>
           <div className="flex flex-wrap gap-2">
-            {repairs.map((r) => <button key={r} type="button" aria-pressed={repairType === r} onClick={() => setRepair(r)} className={chip(repairType === r)}>{r}</button>)}
+            {repairs.map((r) => <button key={r} type="button" aria-pressed={repairType === r} onClick={() => setRepair(r)} className={chip(repairType === r)}>{tr(r)}</button>)}
           </div>
         </fieldset>
         <fieldset>
