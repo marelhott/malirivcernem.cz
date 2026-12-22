@@ -60,10 +60,11 @@ function contactTypeLabel(type: string) {
 export function createBusinessContactEmail(payload: ContactInquiryPayload): EmailContent {
   const type = contactTypeLabel(payload.type);
   const phone = payload.phone.trim() || "Neuvedeno";
-  const subject = `Nová zpráva z kontakt formuláře - ${payload.name}`;
+  const language = payload.locale === "en" ? "angličtina" : "čeština";
+  const subject = `${payload.locale === "en" ? "[EN] " : ""}Nová zpráva z kontakt formuláře - ${payload.name}`;
   const html = wrapEmail(
     "Nová zpráva z webového formuláře",
-    "Přišla nová zpráva z kontaktní stránky webu.",
+    `Přišla nová zpráva z kontaktní stránky webu. Jazyk zákazníka: ${language}.`,
     [
       renderSection("Kontakt", [
         ["Jméno", payload.name],
@@ -79,6 +80,7 @@ export function createBusinessContactEmail(payload: ContactInquiryPayload): Emai
 Jméno: ${payload.name}
 Email: ${payload.email}
 Telefon: ${phone}
+Jazyk zákazníka: ${language}
 Typ poptávky: ${type}
 
 Zpráva:

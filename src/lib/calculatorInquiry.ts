@@ -31,7 +31,8 @@ export interface CalculatorInquiryPayload {
 }
 
 export const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export const phoneRegex = /^(\+420\s?)?[0-9]{3}\s?[0-9]{3}\s?[0-9]{3}$/;
+// české číslo, nebo zahraniční s předvolbou
+export const phoneRegex = /^((\+420\s?)?[0-9]{3}\s?[0-9]{3}\s?[0-9]{3}|\+(?!420)[1-9][0-9\s]{6,17})$/;
 
 const allowedValues = {
   selectedWork: ["Půdorys", "Stěna"],

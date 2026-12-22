@@ -58,8 +58,8 @@ export const DEFAULT_PRICING: Omit<PricingInput, "totalArea"> = {
   cleaning: "Potřebuji",
 };
 
-/** Orientační cena pro podlahovou plochu, zaokrouhlená na stovky Kč; v angličtině přepočtená na eura. */
+/** Orientační cena pro podlahovou plochu, stejná jako v kalkulačce; v angličtině přepočtená na eura. */
 export function webPrice(floorArea: number, overrides: Partial<PricingInput> = {}, lang: "cs" | "en" = "cs"): string {
   const price = calculatePaintingPrice({ ...DEFAULT_PRICING, ...overrides, totalArea: String(floorArea) });
-  return money(Math.round(price / 100) * 100, lang);
+  return money(price, lang);
 }

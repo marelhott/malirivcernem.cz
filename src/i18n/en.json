@@ -528,7 +528,7 @@
  "Kč": "€",
  "Jméno": "Name",
  "nutné vyplnit": "required",
- "Neplatný formát (použijte: +420 123 456 789)": "Invalid format (use: +420 123 456 789)",
+ "Neplatný formát (použijte: +420 123 456 789)": "Invalid format (include the country code, e.g. +44 7700 900123)",
  "Neplatný formát emailu": "Invalid e-mail format",
  "Adresa výmalby": "Address of the job",
  "Ulice, město": "Street, town",

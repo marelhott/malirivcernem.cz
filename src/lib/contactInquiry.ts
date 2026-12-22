@@ -9,7 +9,7 @@ export interface ContactInquiryPayload {
 }
 
 export const contactEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export const contactPhoneRegex = /^$|^(\+420\s?)?[0-9]{3}\s?[0-9]{3}\s?[0-9]{3}$/;
+export const contactPhoneRegex = /^$|^((\+420\s?)?[0-9]{3}\s?[0-9]{3}\s?[0-9]{3}|\+(?!420)[1-9][0-9\s]{6,17})$/;
 const contactTypes = ["", "byt", "kancelar", "sterky", "svj", "jine"];
 
 export function isContactInquiryPayload(value: unknown): value is ContactInquiryPayload {

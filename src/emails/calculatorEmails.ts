@@ -93,7 +93,9 @@ function renderNoteCard(title: string, value: string) {
 
 export function createBusinessInquiryEmail(payload: CalculatorInquiryPayload): EmailContent {
   const data = formatCalculatorInquiry(payload);
-  const subject = `Nová poptávka malování - ${data.customerName}`;
+  const english = payload.locale === "en";
+  const subject = `${english ? "[EN] " : ""}Nová poptávka malování - ${data.customerName}`;
+  const language = english ? `angličtina (viděl ${money(payload.totalPrice, "en")})` : "čeština";
 
   const html = createEmailShell(
     "Nová poptávka z kalkulačky",
@@ -107,6 +109,7 @@ export function createBusinessInquiryEmail(payload: CalculatorInquiryPayload): E
         ${renderInfoCard("Termín", data.realizationDate)}
       </div>
       ${renderGridCard("Kontakt zákazníka", [
+        ["Jazyk zákazníka", language],
         ["Jméno", data.customerName],
         ["E-mail", data.customerEmail],
         ["Typ plochy", data.areaType],
@@ -148,6 +151,7 @@ TERMÍN
 ${data.realizationDate}
 
 KONTAKT ZÁKAZNÍKA
+Jazyk zákazníka: ${language}
 Jméno: ${data.customerName}
 E-mail: ${data.customerEmail}
 Typ plochy: ${data.areaType}
@@ -232,7 +236,7 @@ info@malirivcernem.cz
   return { subject, html, text };
 }
 
-const english: Record<string, string> = {
+const englishValues: Record<string, string> = {
   "Malé": "Minor", "Střední": "Medium", "Velké": "Major", "Žádné": "None",
   "Bílá na bílou": "White on white", "Tónovaná barva na bílou": "Tinted on white", "Bílá na tónovanou barvu": "White over tinted",
   "Ano": "Yes", "Ne": "No", "Potřebuji": "Yes", "Nepotřebuji": "No",
@@ -245,11 +249,11 @@ function createEnglishConfirmationEmail(payload: CalculatorInquiryPayload): Emai
   const rows: Array<[string, string]> = [
     ["Type of area", payload.selectedWork === "Půdorys" ? "Floor area" : "Wall area"],
     ["Area", `${payload.totalArea} m²`],
-    ["Repairs", english[payload.repairType]],
-    ["Paint", english[payload.paintType]],
-    ["Moving furniture", english[payload.furnitureMoving]],
-    ["Covering", english[payload.covering]],
-    ["Clean-up", english[payload.cleaning]],
+    ["Repairs", englishValues[payload.repairType]],
+    ["Paint", englishValues[payload.paintType]],
+    ["Moving furniture", englishValues[payload.furnitureMoving]],
+    ["Covering", englishValues[payload.covering]],
+    ["Clean-up", englishValues[payload.cleaning]],
     ["Address", payload.address],
     ["Preferred date", date],
   ];
